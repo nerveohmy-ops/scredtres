@@ -41,7 +41,6 @@ const EMPTY_PRODUCT_FORM = {
   sizes: ['S', 'M', 'L', 'XL'],
   customSizesInput: '',
   images: [],
-  imageUrlInput: '',
   description: '',
   detailsText: ''
 };
@@ -142,7 +141,6 @@ export default function AdminPanel({
       sizes: selectedDefaults,
       customSizesInput: customSizes.join(', '),
       images: p.images || [],
-      imageUrlInput: '',
       description: p.description || '',
       detailsText: (p.details || []).join('\n')
     });
@@ -195,17 +193,6 @@ export default function AdminPanel({
       setIsCompressing(false);
       e.target.value = '';
     }
-  };
-
-  const handleAddImageUrl = () => {
-    const url = editingProduct.imageUrlInput.trim();
-    if (!url) return;
-    haptic.light();
-    setEditingProduct((prev) => ({
-      ...prev,
-      images: [...prev.images, url],
-      imageUrlInput: ''
-    }));
   };
 
   const handleRemoveImage = (index) => {
@@ -846,25 +833,6 @@ export default function AdminPanel({
                       className="hidden"
                     />
                   </label>
-                </div>
-
-                <div className="flex gap-2">
-                  <input
-                    type="url"
-                    value={editingProduct.imageUrlInput}
-                    onChange={(e) =>
-                      setEditingProduct({ ...editingProduct, imageUrlInput: e.target.value })
-                    }
-                    placeholder="Или вставьте ссылку на фото (https://...)"
-                    className="flex-1 bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2 rounded-full outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleAddImageUrl}
-                    className="px-4 py-2 rounded-full border border-[#333333] hover:border-white text-white text-xs cursor-pointer"
-                  >
-                    Добавить
-                  </button>
                 </div>
 
                 {editingProduct.images.length > 0 && (
