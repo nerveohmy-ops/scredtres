@@ -1,6 +1,6 @@
 // Authenticated Admin / Support mutation endpoint: POST /api/admin
 import { authenticateRequest, getAdminInitDataMaxAgeSec, getBotToken, ROLES } from '../lib/auth.js';
-import { getClientIpHash, checkRateLimit } from '../lib/rateLimit.js';
+import { getClientIpHash, checkRateLimitPersistent } from '../lib/rateLimit.js';
 import {
   ALLOWED_CATEGORIES,
   ALLOWED_DELIVERY_METHODS,
@@ -419,7 +419,7 @@ export default async function handler(req, res) {
   }
 
   const rateKey = auth.user?.id ? `admin:uid:${auth.user.id}` : `admin:ip:${getClientIpHash(req)}`;
-  const rate = checkRateLimit(rateKey, { windowMs: 60000, max: 60 });
+  const rate = await checkRateLimitPersistent(rateKey, { windowMs: 60000, max: 60 });
   if (!rate.allowed) {
     res.setHeader('Retry-After', String(Math.ceil(rate.retryAfterMs / 1000)));
     return res.status(429).json({ ok: false, error: 'Слишком много административных запросов. Подождите минуту.' });

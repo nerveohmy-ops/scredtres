@@ -1,5 +1,6 @@
 // Public & authenticated bootstrap endpoint: GET /api/catalog
 import { authenticateRequest, ROLES } from '../lib/auth.js';
+import { getClientIpHash, checkRateLimitPersistent } from '../lib/rateLimit.js';
 import {
   DEFAULT_SETTINGS,
   isTursoConfigured,
@@ -19,6 +20,13 @@ export default async function handler(req, res) {
   }
 
   res.setHeader('Cache-Control', 'no-store');
+
+  const ipHash = getClientIpHash(req);
+  const rate = await checkRateLimitPersistent(`catalog:${ipHash}`, { windowMs: 60000, max: 90 });
+  if (!rate.allowed) {
+    res.setHeader('Retry-After', String(Math.ceil(rate.retryAfterMs / 1000)));
+    return res.status(429).json({ ok: false, error: 'Слишком много запросов каталога. Подождите минуту.' });
+  }
 
   const auth = authenticateRequest(req);
   const viewerId = auth.ok ? Number(auth.user.id) : 0;

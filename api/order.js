@@ -1,7 +1,7 @@
 // Vercel Serverless Function - Order Persistence (Turso) + Telegram Notification
 import crypto from 'node:crypto';
 import { getBotToken, verifyTelegramInitData } from '../lib/auth.js';
-import { getClientIpHash, checkRateLimit } from '../lib/rateLimit.js';
+import { getClientIpHash, checkRateLimitPersistent } from '../lib/rateLimit.js';
 import {
   ALLOWED_DELIVERY_METHODS,
   ALLOWED_PAYMENT_METHODS,
@@ -61,7 +61,7 @@ export default async function handler(req, res) {
   }
 
   const ipHash = getClientIpHash(req);
-  const rate = checkRateLimit(`order:${ipHash}`, { windowMs: 60000, max: 10 });
+  const rate = await checkRateLimitPersistent(`order:${ipHash}`, { windowMs: 60000, max: 10 });
   if (!rate.allowed) {
     res.setHeader('Retry-After', String(Math.ceil(rate.retryAfterMs / 1000)));
     return res.status(429).json({
@@ -97,7 +97,7 @@ export default async function handler(req, res) {
     }
 
     if (hasVerifiedUser) {
-      const userRate = checkRateLimit(`order:uid:${verifiedUserId}`, { windowMs: 60000, max: 10 });
+      const userRate = await checkRateLimitPersistent(`order:uid:${verifiedUserId}`, { windowMs: 60000, max: 10 });
       if (!userRate.allowed) {
         res.setHeader('Retry-After', String(Math.ceil(userRate.retryAfterMs / 1000)));
         return res.status(429).json({
@@ -394,13 +394,33 @@ export default async function handler(req, res) {
         }
       };
 
-      await db.execute(buildOrderStatement(finalOrder));
-
       if (appliedPromoCode) {
-        await db.execute({
-          sql: `UPDATE promos SET used_count = COALESCE(used_count, 0) + 1 WHERE code = ?`,
+        const claimRes = await db.execute({
+          sql: `UPDATE promos
+                SET used_count = COALESCE(used_count, 0) + 1
+                WHERE code = ?
+                  AND (max_uses IS NULL OR COALESCE(used_count, 0) < max_uses)`,
           args: [appliedPromoCode]
         });
+        if (Number(claimRes.rowsAffected || 0) === 0) {
+          return res.status(400).json({
+            ok: false,
+            configured: true,
+            error: 'Лимит использований промокода исчерпан.'
+          });
+        }
+      }
+
+      try {
+        await db.execute(buildOrderStatement(finalOrder));
+      } catch (insertErr) {
+        if (appliedPromoCode) {
+          await db.execute({
+            sql: `UPDATE promos SET used_count = MAX(0, COALESCE(used_count, 0) - 1) WHERE code = ?`,
+            args: [appliedPromoCode]
+          }).catch(() => {});
+        }
+        throw insertErr;
       }
     }
 

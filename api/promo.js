@@ -1,5 +1,5 @@
 // Promo validation endpoint: POST /api/promo
-import { getClientIpHash, checkRateLimit } from '../lib/rateLimit.js';
+import { getClientIpHash, checkRateLimitPersistent } from '../lib/rateLimit.js';
 import {
   isTursoConfigured,
   getTursoDb,
@@ -15,7 +15,7 @@ export default async function handler(req, res) {
   }
 
   const ipHash = getClientIpHash(req);
-  const rate = checkRateLimit(`promo:${ipHash}`, { windowMs: 60000, max: 15 });
+  const rate = await checkRateLimitPersistent(`promo:${ipHash}`, { windowMs: 60000, max: 15 });
   if (!rate.allowed) {
     res.setHeader('Retry-After', String(Math.ceil(rate.retryAfterMs / 1000)));
     return res.status(429).json({
