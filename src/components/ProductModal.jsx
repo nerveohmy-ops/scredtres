@@ -154,12 +154,14 @@ export default function ProductModal({
         {/* Modal Body */}
         <div className="overflow-y-auto flex-1 p-4 sm:p-6 space-y-6">
           
-          {/* Main Visual (swipe + click to zoom) */}
-          <div className="space-y-2">
+          {/* Main Visual (auto-fits exact photo aspect ratio, swipe + click to zoom) */}
+          <div className="space-y-2.5">
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative aspect-[3/4] bg-[radial-gradient(circle_at_50%_45%,#242428_0%,#111113_70%,#08080a_100%)] border border-[#1a1a1a] rounded-xl overflow-hidden flex items-center justify-center group"
+              className={`relative w-full bg-[#0b0b0d] border border-[#1c1c1f] rounded-2xl overflow-hidden flex items-center justify-center group ${
+                currentImg && !brokenImages[activeImageIndex] ? '' : 'aspect-square'
+              }`}
             >
               {currentImg && !brokenImages[activeImageIndex] ? (
                 <>
@@ -171,7 +173,7 @@ export default function ProductModal({
                       setZoomOpen(true);
                     }}
                     onError={() => setBrokenImages((prev) => ({ ...prev, [activeImageIndex]: true }))}
-                    className="w-full h-full object-contain p-4 sm:p-6 drop-shadow-[0_16px_28px_rgba(0,0,0,0.75)] cursor-zoom-in"
+                    className="block w-full h-auto max-h-[65dvh] object-contain cursor-zoom-in"
                   />
                   <button
                     type="button"
@@ -180,7 +182,7 @@ export default function ProductModal({
                       setZoomOpen(true);
                     }}
                     aria-label="Увеличить фото"
-                    className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white transition-colors"
+                    className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white active:scale-90 transition-all"
                   >
                     <ZoomIn className="w-3.5 h-3.5" />
                   </button>
