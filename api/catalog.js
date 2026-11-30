@@ -9,7 +9,8 @@ import {
   mapInfoRow,
   mapOrderRow,
   mapPromoRow,
-  safeJsonParse
+  safeJsonParse,
+  bumpCatalogVersion
 } from '../lib/turso.js';
 
 export default async function handler(req, res) {
@@ -28,17 +29,50 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, configured: false, viewerId, role });
   }
 
+  const rawCv = typeof req.query?.cv === 'string' ? req.query.cv.trim().slice(0, 64) : '';
+  const knownVersion = /^[a-zA-Z0-9_-]{2,64}$/.test(rawCv) ? rawCv : '';
+
   try {
     const db = await getTursoDb();
+    const hasMyOrders = auth.ok && viewerId > 0;
+
+    // Fast path for repeat buyer visits when catalog content has not changed
+    if (knownVersion && !isStaff) {
+      const fastStmts = [
+        { sql: `SELECT value FROM settings WHERE key = 'catalog_version' LIMIT 1`, args: [] }
+      ];
+      if (hasMyOrders) {
+        fastStmts.push({
+          sql: `SELECT * FROM orders WHERE telegram_id = ? ORDER BY timestamp DESC LIMIT 200`,
+          args: [viewerId]
+        });
+      }
+      const fastResults = await db.batch(fastStmts, 'read');
+      const serverVersion = String(fastResults[0]?.rows?.[0]?.value || '').trim();
+      if (serverVersion && serverVersion === knownVersion) {
+        const myOrdersRes = hasMyOrders ? fastResults[1] : null;
+        return res.status(200).json({
+          ok: true,
+          configured: true,
+          viewerId,
+          role,
+          catalogVersion: serverVersion,
+          catalogUnchanged: true,
+          myOrders: myOrdersRes ? myOrdersRes.rows.map(mapOrderRow) : [],
+          adminOrders: null,
+          promos: null
+        });
+      }
+    }
 
     const batchStmts = [
       { sql: `SELECT * FROM products ORDER BY created_at DESC LIMIT 1000`, args: [] },
       { sql: `SELECT * FROM info_items ORDER BY updated_at DESC LIMIT 100`, args: [] },
       { sql: `SELECT COUNT(*) AS cnt FROM promos`, args: [] },
-      { sql: `SELECT value FROM settings WHERE key = 'main' LIMIT 1`, args: [] }
+      { sql: `SELECT value FROM settings WHERE key = 'main' LIMIT 1`, args: [] },
+      { sql: `SELECT value FROM settings WHERE key = 'catalog_version' LIMIT 1`, args: [] }
     ];
 
-    const hasMyOrders = auth.ok && viewerId > 0;
     if (hasMyOrders) {
       batchStmts.push({
         sql: `SELECT * FROM orders WHERE telegram_id = ? ORDER BY timestamp DESC LIMIT 200`,
@@ -57,6 +91,12 @@ export default async function handler(req, res) {
     const infoRes = results[idx++];
     const promoCountRes = results[idx++];
     const settingsRes = results[idx++];
+    const versionRes = results[idx++];
+
+    let catalogVersion = String(versionRes?.rows?.[0]?.value || '').trim();
+    if (!catalogVersion) {
+      catalogVersion = (await bumpCatalogVersion(db)) || '';
+    }
 
     const storedSettings = settingsRes?.rows?.[0]?.value
       ? safeJsonParse(settingsRes.rows[0].value, {})
@@ -100,6 +140,8 @@ export default async function handler(req, res) {
       configured: true,
       viewerId,
       role,
+      catalogVersion,
+      catalogUnchanged: false,
       products: productsRes.rows.map(mapProductRow),
       infoItems: infoRes.rows.map(mapInfoRow),
       settings,

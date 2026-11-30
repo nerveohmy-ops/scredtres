@@ -57,6 +57,7 @@ export const store = {
   saveCatalogCache: (snapshot) => {
     if (!snapshot || typeof snapshot !== 'object') return false;
     return saveJson(STORAGE_KEYS.CATALOG_CACHE, {
+      catalogVersion: typeof snapshot.catalogVersion === 'string' ? snapshot.catalogVersion : '',
       products: Array.isArray(snapshot.products) ? snapshot.products : [],
       infoItems: Array.isArray(snapshot.infoItems) ? snapshot.infoItems : [],
       settings: snapshot.settings || DEFAULT_SETTINGS,
@@ -149,7 +150,7 @@ export const reconcileCartWithProducts = (cartItems, serverProducts) => {
 };
 
 // Compresses uploaded photos cleanly (prefers smaller WebP over JPEG)
-export const compressImageFile = (file, maxDimension = 760, quality = 0.74) => {
+export const compressImageFile = (file, maxDimension = 680, quality = 0.7) => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (event) => {

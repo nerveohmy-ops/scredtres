@@ -82,19 +82,33 @@ function ReviewThumbnail({ src, alt, isVideoNote, videoDuration, onClick, classN
   );
 }
 
+const REVIEWS_CACHE_TTL_MS = 5 * 60 * 1000;
+let cachedReviewsData = null;
+let cachedReviewsAt = 0;
+
 export default function ReviewsView({ onGoToCatalog }) {
+  const hasFreshCache =
+    Array.isArray(cachedReviewsData) && Date.now() - cachedReviewsAt < REVIEWS_CACHE_TTL_MS;
   const [filter, setFilter] = useState('all'); // 'all' | 'with_photo'
   const [lightbox, setLightbox] = useState(null); // { review, index }
-  const [liveReviews, setLiveReviews] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [liveReviews, setLiveReviews] = useState(() => (hasFreshCache ? cachedReviewsData : []));
+  const [isLoading, setIsLoading] = useState(!hasFreshCache);
   const [loadError, setLoadError] = useState(false);
 
-  const loadReviews = useCallback(async (signal) => {
+  const loadReviews = useCallback(async (signal, force = false) => {
+    if (!force && Array.isArray(cachedReviewsData) && Date.now() - cachedReviewsAt < REVIEWS_CACHE_TTL_MS) {
+      setLiveReviews(cachedReviewsData);
+      setIsLoading(false);
+      setLoadError(false);
+      return;
+    }
     setIsLoading(true);
     setLoadError(false);
     const res = await fetchLiveReviews(signal);
     if (signal?.aborted) return;
     if (res.ok && Array.isArray(res.reviews)) {
+      cachedReviewsData = res.reviews;
+      cachedReviewsAt = Date.now();
       setLiveReviews(res.reviews);
     } else {
       setLoadError(true);
@@ -104,7 +118,7 @@ export default function ReviewsView({ onGoToCatalog }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    loadReviews(controller.signal);
+    loadReviews(controller.signal, false);
     return () => controller.abort();
   }, [loadReviews]);
 
@@ -193,7 +207,7 @@ export default function ReviewsView({ onGoToCatalog }) {
             disabled={isLoading}
             onClick={() => {
               haptic.light();
-              loadReviews();
+              loadReviews(undefined, true);
             }}
             className="px-3.5 py-2.5 rounded-full border border-[#222222] hover:border-white text-xs text-[#aaaaaa] hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
             aria-label="Обновить отзывы"
@@ -275,7 +289,7 @@ export default function ReviewsView({ onGoToCatalog }) {
               type="button"
               onClick={() => {
                 haptic.light();
-                loadReviews();
+                loadReviews(undefined, true);
               }}
               className="px-4 py-2 rounded-full bg-white text-black text-xs font-semibold cursor-pointer"
             >

@@ -17,7 +17,8 @@ import {
   buildProductStatement,
   buildInfoStatement,
   buildOrderStatement,
-  recordAuditLog
+  recordAuditLog,
+  bumpCatalogVersion
 } from '../lib/turso.js';
 
 const escapeHtml = (value) =>
@@ -442,6 +443,7 @@ export default async function handler(req, res) {
           return res.status(400).json({ ok: false, error: check.error });
         }
         await db.execute(buildProductStatement(check.value));
+        await bumpCatalogVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'save_product',
@@ -486,6 +488,7 @@ export default async function handler(req, res) {
           await db.batch(stmts, 'write');
         }
 
+        await bumpCatalogVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'sync_products',
@@ -509,6 +512,7 @@ export default async function handler(req, res) {
           sql: `DELETE FROM products WHERE id = ?`,
           args: [idCheck.value]
         });
+        await bumpCatalogVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'delete_product',
@@ -523,6 +527,7 @@ export default async function handler(req, res) {
           return res.status(400).json({ ok: false, error: check.error });
         }
         await db.execute(buildInfoStatement(check.value));
+        await bumpCatalogVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'save_info',
@@ -541,6 +546,7 @@ export default async function handler(req, res) {
           sql: `DELETE FROM info_items WHERE id = ?`,
           args: [idCheck.value]
         });
+        await bumpCatalogVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'delete_info',
@@ -707,6 +713,7 @@ export default async function handler(req, res) {
             check.value.createdAt
           ]
         });
+        await bumpCatalogVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'add_promo',
@@ -732,6 +739,7 @@ export default async function handler(req, res) {
           sql: `DELETE FROM promos WHERE code = ?`,
           args: [cleanCode]
         });
+        await bumpCatalogVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'delete_promo',
@@ -752,6 +760,7 @@ export default async function handler(req, res) {
                 ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
           args: [JSON.stringify(nextSettings)]
         });
+        await bumpCatalogVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'save_settings',
@@ -886,6 +895,7 @@ export default async function handler(req, res) {
         if (statements.length > 0) {
           await db.batch(statements, 'write');
         }
+        await bumpCatalogVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'import_backup',

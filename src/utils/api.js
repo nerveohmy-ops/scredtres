@@ -11,9 +11,10 @@ async function parseJsonSafe(res) {
   }
 }
 
-export async function fetchCatalogBootstrap() {
+export async function fetchCatalogBootstrap({ knownVersion = '' } = {}) {
   try {
-    const res = await fetch('/api/catalog', {
+    const qs = knownVersion ? `?cv=${encodeURIComponent(knownVersion)}` : '';
+    const res = await fetch(`/api/catalog${qs}`, {
       method: 'GET',
       cache: 'no-store',
       headers: {

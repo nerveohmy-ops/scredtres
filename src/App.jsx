@@ -155,15 +155,22 @@ export default function App() {
   const catalogRef = useRef(null);
   const loadMoreRef = useRef(null);
   const lastSyncRef = useRef(0);
+  const catalogVersionRef = useRef(
+    Array.isArray(initialCache?.products) && typeof initialCache?.catalogVersion === 'string'
+      ? initialCache.catalogVersion
+      : ''
+  );
   const cartToastTimerRef = useRef(null);
 
   const syncCatalogFromServer = useCallback(async (force = false) => {
     const now = Date.now();
-    if (!force && now - lastSyncRef.current < 5000) return;
+    if (!force && now - lastSyncRef.current < 120_000) return;
     lastSyncRef.current = now;
 
     setIsRefreshing(true);
-    const data = await fetchCatalogBootstrap();
+    const data = await fetchCatalogBootstrap({
+      knownVersion: catalogVersionRef.current
+    });
     setIsRefreshing(false);
     setBootstrapDone(true);
 
@@ -183,35 +190,43 @@ export default function App() {
 
     setDbError('');
     setServerRole(data.role ?? null);
-    const serverProducts = data.products || [];
-    const serverInfo = data.infoItems || [];
-    const serverSettings = data.settings || settings;
-    const serverHasPromos = Boolean(data.hasPromos);
-    setProducts(serverProducts);
-    setInfoItems(serverInfo);
-    if (data.settings) setSettings(data.settings);
-    setHasPromosServer(serverHasPromos);
-    store.saveCatalogCache({
-      products: serverProducts,
-      infoItems: serverInfo,
-      settings: serverSettings,
-      hasPromos: serverHasPromos
-    });
-    setCart((prevCart) => {
-      if (prevCart.length === 0) return prevCart;
-      const { nextCart, removedNames, priceUpdated } = reconcileCartWithProducts(
-        prevCart,
-        serverProducts
-      );
-      if (removedNames.length > 0) {
-        setCartNotice(
-          `Сняты с продажи и убраны из корзины: ${removedNames.join(', ')}`
+    if (typeof data.catalogVersion === 'string' && data.catalogVersion) {
+      catalogVersionRef.current = data.catalogVersion;
+    }
+
+    if (!data.catalogUnchanged) {
+      const serverProducts = data.products || [];
+      const serverInfo = data.infoItems || [];
+      const serverSettings = data.settings || settings;
+      const serverHasPromos = Boolean(data.hasPromos);
+      setProducts(serverProducts);
+      setInfoItems(serverInfo);
+      if (data.settings) setSettings(data.settings);
+      setHasPromosServer(serverHasPromos);
+      store.saveCatalogCache({
+        catalogVersion: catalogVersionRef.current,
+        products: serverProducts,
+        infoItems: serverInfo,
+        settings: serverSettings,
+        hasPromos: serverHasPromos
+      });
+      setCart((prevCart) => {
+        if (prevCart.length === 0) return prevCart;
+        const { nextCart, removedNames, priceUpdated } = reconcileCartWithProducts(
+          prevCart,
+          serverProducts
         );
-      } else if (priceUpdated) {
-        setCartNotice('Цены товаров в корзине обновлены по актуальному каталогу.');
-      }
-      return nextCart;
-    });
+        if (removedNames.length > 0) {
+          setCartNotice(
+            `Сняты с продажи и убраны из корзины: ${removedNames.join(', ')}`
+          );
+        } else if (priceUpdated) {
+          setCartNotice('Цены товаров в корзине обновлены по актуальному каталогу.');
+        }
+        return nextCart;
+      });
+    }
+
     if (Array.isArray(data.adminOrders)) {
       setOrders(data.adminOrders);
       setPromos(data.promos || []);
@@ -225,17 +240,15 @@ export default function App() {
     initTelegramApp();
     syncCatalogFromServer(true);
 
-    const handleFocusOrVisible = () => {
+    const handleVisible = () => {
       if (document.visibilityState === 'visible') {
         syncCatalogFromServer(false);
       }
     };
 
-    document.addEventListener('visibilitychange', handleFocusOrVisible);
-    window.addEventListener('focus', handleFocusOrVisible);
+    document.addEventListener('visibilitychange', handleVisible);
     return () => {
-      document.removeEventListener('visibilitychange', handleFocusOrVisible);
-      window.removeEventListener('focus', handleFocusOrVisible);
+      document.removeEventListener('visibilitychange', handleVisible);
       if (cartToastTimerRef.current) clearTimeout(cartToastTimerRef.current);
     };
   }, [syncCatalogFromServer]);
@@ -540,8 +553,10 @@ export default function App() {
         setCartOpen(true);
         return;
       }
-      if (tab === 'admin' || tab === 'profile') {
+      if (tab === 'admin') {
         syncCatalogFromServer(true);
+      } else if (tab === 'profile') {
+        syncCatalogFromServer(false);
       }
       setActiveTab(tab);
       window.scrollTo(0, 0);
