@@ -1,4 +1,5 @@
 // Persistent client store helpers & image compression for SCREDTRES
+import { DEFAULT_INFO_ITEMS } from '../data/info.js';
 
 const STORAGE_KEYS = {
   PRODUCTS: 'scredtres_products_v2',
@@ -64,7 +65,10 @@ export const store = {
     });
   },
 
-  getInfoItems: () => loadJson(STORAGE_KEYS.INFO_ITEMS, []),
+  getInfoItems: () => {
+    const saved = loadJson(STORAGE_KEYS.INFO_ITEMS, null);
+    return Array.isArray(saved) && saved.length > 0 ? saved : DEFAULT_INFO_ITEMS;
+  },
   saveInfoItems: (list) => saveJson(STORAGE_KEYS.INFO_ITEMS, list),
 
   getOrders: () => loadJson(STORAGE_KEYS.ORDERS, []),
