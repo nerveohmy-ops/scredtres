@@ -653,7 +653,7 @@ export default function CheckoutModal({
                       <span className="text-[#888888] uppercase tracking-wider block font-medium">
                         Адрес СДЭК
                       </span>
-                      {cityVerified && addressVerified && (
+                      {cityVerified && addressVerified && /\d/.test(address) && (
                         <span className="inline-flex items-center gap-1 text-[10px] text-white bg-[#141414] border border-[#2a2a2a] px-2 py-0.5 rounded-full">
                           <Check className="w-3 h-3 text-[#22c55e]" />
                           <span>{selectedPvzMeta ? 'ПВЗ выбран на карте' : 'Адрес подтверждён'}</span>
@@ -797,9 +797,15 @@ export default function CheckoutModal({
                         )}
                       </div>
                     </div>
-                    <p className="text-[10px] text-[#666666]">
-                      Выберите город и адрес из выпадающих подсказок — система проверяет реальность адреса.
-                    </p>
+                    {address.trim().length > 0 && !/\d/.test(address) ? (
+                      <p className="text-[11px] text-[#e5e5e5] bg-[#141414] border border-[#2c2c2c] rounded-lg px-2.5 py-1.5">
+                        Укажите номер дома для этого ПВЗ (например: {address.trim().replace(/,\s*$/, '')}, 12).
+                      </p>
+                    ) : (
+                      <p className="text-[10px] text-[#666666]">
+                        Выберите город и адрес на карте или из выпадающих подсказок — система проверяет наличие номера дома.
+                      </p>
+                    )}
                   </div>
 
                   {/* Payment choice (without Telegram Stars) */}
@@ -867,10 +873,11 @@ export default function CheckoutModal({
             onClose={() => setPvzMapOpen(false)}
             initialCity={city || 'Москва'}
             onSelectPvz={(pvz) => {
+              const hasHouse = Boolean(pvz.hasHouse ?? /\d/.test(pvz.address || ''));
               setCity(pvz.city);
               setAddress(pvz.address);
               setCityVerified(true);
-              setAddressVerified(true);
+              setAddressVerified(hasHouse);
               setSelectedPvzMeta(pvz);
               setFormError('');
             }}

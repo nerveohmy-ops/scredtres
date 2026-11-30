@@ -248,12 +248,17 @@ export default function CdekPvzMapModal({
     if (!selectedPvz.hasHouse || !/\d/.test(finalAddress)) {
       const resolved = await reverseGeocodePvz(selectedPvz.lat, selectedPvz.lon);
       if (resolved?.city) finalCity = resolved.city;
-      if (resolved?.address) finalAddress = resolved.address;
+      if (resolved?.address && /\d/.test(resolved.address)) {
+        finalAddress = resolved.address;
+      } else if (resolved?.address && (!finalAddress || finalAddress === 'ПВЗ СДЭК')) {
+        finalAddress = resolved.address;
+      }
     }
 
     const labelWithCode = selectedPvz.code
       ? `${finalAddress} (ПВЗ ${selectedPvz.code})`
       : finalAddress;
+    const finalHasHouse = /\d/.test(finalAddress);
 
     setConfirming(false);
     onSelectPvz?.({
@@ -261,6 +266,7 @@ export default function CdekPvzMapModal({
       address: labelWithCode || `ПВЗ СДЭК (${selectedPvz.lat.toFixed(5)}, ${selectedPvz.lon.toFixed(5)})`,
       pvzCode: selectedPvz.code || '',
       workTime: selectedPvz.workTime || '',
+      hasHouse: finalHasHouse,
       lat: selectedPvz.lat,
       lon: selectedPvz.lon
     });
@@ -455,6 +461,11 @@ export default function CdekPvzMapModal({
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#888888]">
                         <span>{pvz.city}</span>
                         {pvz.code && <span className="font-mono text-[#aaaaaa]">#{pvz.code}</span>}
+                        {!pvz.hasHouse && (
+                          <span className="text-[10px] text-[#aaaaaa] border border-[#2a2a2a] rounded-full px-1.5 py-0.5">
+                            Дом уточнится при выборе
+                          </span>
+                        )}
                         {pvz.workTime && (
                           <span className="inline-flex items-center gap-1">
                             <Clock className="w-3 h-3" />
@@ -489,6 +500,11 @@ export default function CdekPvzMapModal({
                     {selectedPvz.city ? `${selectedPvz.city}, ` : ''}
                     {selectedPvz.address}
                   </p>
+                  {!selectedPvz.hasHouse && (
+                    <p className="text-[10px] text-[#aaaaaa]">
+                      Номер дома определится по координатам здания при подтверждении
+                    </p>
+                  )}
                   {selectedPvz.workTime && (
                     <p className="text-[11px] text-[#777777] flex items-center gap-1 truncate">
                       <Clock className="w-3 h-3 shrink-0" />
