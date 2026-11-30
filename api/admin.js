@@ -405,7 +405,10 @@ export default async function handler(req, res) {
 
   const auth = authenticateRequest(req, { maxAgeSec: getAdminInitDataMaxAgeSec() });
   if (!auth.ok) {
-    return res.status(401).json({ ok: false, error: 'Unauthorized: valid Telegram initData required' });
+    return res.status(401).json({
+      ok: false,
+      error: 'Сессия Telegram устарела. Закройте магазин (крестик вверху) и откройте его заново.'
+    });
   }
 
   const isStaff = auth.role === ROLES.ADMIN || auth.role === ROLES.SUPPORT;
