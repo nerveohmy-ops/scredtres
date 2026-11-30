@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspense, memo } from 'react';
 import { Plus, MessageCircle, SearchX, Package, AlertCircle, X, ShoppingBag, Check, ArrowUp } from 'lucide-react';
 import { store, reconcileCartWithProducts } from './utils/store';
 import { SEED_PRODUCTS } from './data/seedProducts';
@@ -21,15 +21,46 @@ import CategoryFilter from './components/CategoryFilter';
 import ProductCard from './components/ProductCard';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
-import CheckoutModal from './components/CheckoutModal';
-import FavoritesView from './components/FavoritesView';
-import ReviewsView from './components/ReviewsView';
-import ProfileView from './components/ProfileView';
-import AdminPanel from './components/AdminPanel';
 import BottomNav from './components/BottomNav';
 import Footer from './components/Footer';
 
+const CheckoutModal = lazy(() => import('./components/CheckoutModal'));
+const FavoritesView = lazy(() => import('./components/FavoritesView'));
+const ReviewsView = lazy(() => import('./components/ReviewsView'));
+const ProfileView = lazy(() => import('./components/ProfileView'));
+const AdminPanel = lazy(() => import('./components/AdminPanel'));
+
 const CATALOG_PAGE_SIZE = 24;
+
+const ScrollTopButton = memo(function ScrollTopButton({ hidden }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY > 360;
+      setVisible((prev) => (prev === next ? prev : next));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  if (!visible || hidden) return null;
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        haptic.light();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }}
+      aria-label="Подняться вверх"
+      className="animate-toast-in fixed bottom-[86px] right-4 z-30 w-10 h-10 rounded-full bg-[#111113]/96 border border-[#2c2c2e] hover:border-white text-white shadow-[0_8px_20px_rgba(0,0,0,0.85)] flex items-center justify-center active:scale-90 transition-[transform,border-color] duration-150 cursor-pointer"
+    >
+      <ArrowUp className="w-4 h-4" />
+    </button>
+  );
+});
 
 const sameProductSnapshot = (a, b) => {
   if (!a || !b) return false;
@@ -117,19 +148,9 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutMounted, setCheckoutMounted] = useState(false);
   const [appliedPromo, setAppliedPromo] = useState(null);
   const [cartToast, setCartToast] = useState(null);
-  const [showScrollTop, setShowScrollTop] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const next = window.scrollY > 360;
-      setShowScrollTop((prev) => (prev === next ? prev : next));
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const catalogRef = useRef(null);
   const loadMoreRef = useRef(null);
@@ -297,7 +318,7 @@ export default function App() {
     }
     if (activeTab !== 'catalog') {
       setActiveTab('catalog');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
     }
   }, [checkoutOpen, cartOpen, selectedProduct, searchOpen, activeTab]);
 
@@ -365,14 +386,12 @@ export default function App() {
     setMaxPrice('');
   };
 
-  const scrollToCatalog = () => {
-    if (activeTab !== 'catalog') {
-      setActiveTab('catalog');
-    }
+  const scrollToCatalog = useCallback(() => {
+    setActiveTab((prev) => (prev !== 'catalog' ? 'catalog' : prev));
     setTimeout(() => {
       catalogRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, 60);
-  };
+    }, 50);
+  }, []);
 
   // Cart Actions (stored strictly as { product, size, quantity })
   const handleAddToCart = useCallback((product, size, quantity = 1) => {
@@ -491,10 +510,50 @@ export default function App() {
   }, [cart, appliedPromo, settings]);
 
   // Order Submission
-  const handleProceedToCheckout = () => {
+  const handleProceedToCheckout = useCallback(() => {
     setCartOpen(false);
+    setCheckoutMounted(true);
     setCheckoutOpen(true);
-  };
+  }, []);
+
+  const handleOpenCart = useCallback(() => {
+    setCartToast(null);
+    setCartOpen(true);
+  }, []);
+
+  const handleOpenFavorites = useCallback(() => {
+    setSearchOpen(false);
+    setActiveTab('favorites');
+    window.scrollTo(0, 0);
+  }, []);
+
+  const handleToggleSearch = useCallback(() => {
+    setActiveTab((prev) => (prev !== 'catalog' ? 'catalog' : prev));
+    setSearchOpen((prev) => !prev);
+  }, []);
+
+  const handleSelectBottomTab = useCallback(
+    (tab) => {
+      setSearchOpen(false);
+      if (tab === 'cart') {
+        setCartToast(null);
+        setCartOpen(true);
+        return;
+      }
+      if (tab === 'admin' || tab === 'profile') {
+        syncCatalogFromServer(true);
+      }
+      setActiveTab(tab);
+      window.scrollTo(0, 0);
+    },
+    [syncCatalogFromServer]
+  );
+
+  const handleCloseSearch = useCallback(() => setSearchOpen(false), []);
+  const handleCloseProduct = useCallback(() => setSelectedProduct(null), []);
+  const handleCloseCart = useCallback(() => setCartOpen(false), []);
+  const handleCloseCheckout = useCallback(() => setCheckoutOpen(false), []);
+  const handleGoToCatalogTab = useCallback(() => setActiveTab('catalog'), []);
 
   const handleOrderSuccess = (orderRecord) => {
     setOrders((prev) => [orderRecord, ...prev]);
@@ -679,7 +738,10 @@ export default function App() {
       }
     });
 
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cartCount = useMemo(
+    () => cart.reduce((sum, item) => sum + item.quantity, 0),
+    [cart]
+  );
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col font-montserrat selection:bg-white selection:text-black">
@@ -687,28 +749,16 @@ export default function App() {
       <Header
         cartCount={cartCount}
         favoritesCount={favorites.length}
-        onOpenCart={() => {
-          setCartToast(null);
-          setCartOpen(true);
-        }}
-        onOpenFavorites={() => {
-          setSearchOpen(false);
-          setActiveTab('favorites');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onToggleSearch={() => {
-          if (activeTab !== 'catalog') {
-            setActiveTab('catalog');
-          }
-          setSearchOpen((prev) => !prev);
-        }}
+        onOpenCart={handleOpenCart}
+        onOpenFavorites={handleOpenFavorites}
+        onToggleSearch={handleToggleSearch}
         searchOpen={searchOpen}
         onGoHome={handleGoHome}
       />
 
       <SearchBar
         isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
+        onClose={handleCloseSearch}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         availabilityFilter={availabilityFilter}
@@ -877,101 +927,81 @@ export default function App() {
           </>
         )}
 
-        {activeTab === 'favorites' && (
-          <FavoritesView
-            favoriteIds={favorites}
-            products={products}
-            onSelectProduct={setSelectedProduct}
-            onToggleFavorite={handleToggleFavorite}
-            onAddToCart={handleAddToCart}
-            onGoToCatalog={() => setActiveTab('catalog')}
-          />
-        )}
+        <Suspense fallback={null}>
+          {activeTab === 'favorites' && (
+            <FavoritesView
+              favoriteIds={favorites}
+              products={products}
+              onSelectProduct={setSelectedProduct}
+              onToggleFavorite={handleToggleFavorite}
+              onAddToCart={handleAddToCart}
+              onGoToCatalog={handleGoToCatalogTab}
+            />
+          )}
 
-        {activeTab === 'reviews' && (
-          <ReviewsView onGoToCatalog={() => setActiveTab('catalog')} />
-        )}
+          {activeTab === 'reviews' && (
+            <ReviewsView onGoToCatalog={handleGoToCatalogTab} />
+          )}
 
-        {activeTab === 'profile' && (
-          <ProfileView
-            role={role}
-            isRoleLoading={!bootstrapDone && !devRoleOverride}
-            orders={orders}
-            infoItems={infoItems}
-            settings={settings}
-            devRoleOverride={devRoleOverride}
-            onChangeDevRole={setDevRoleOverride}
-            onOpenAdminPanel={() => {
-              syncCatalogFromServer(true);
-              setActiveTab('admin');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          />
-        )}
+          {activeTab === 'profile' && (
+            <ProfileView
+              role={role}
+              isRoleLoading={!bootstrapDone && !devRoleOverride}
+              orders={orders}
+              infoItems={infoItems}
+              settings={settings}
+              devRoleOverride={devRoleOverride}
+              onChangeDevRole={setDevRoleOverride}
+              onOpenAdminPanel={() => {
+                syncCatalogFromServer(true);
+                setActiveTab('admin');
+                window.scrollTo(0, 0);
+              }}
+            />
+          )}
 
-        {activeTab === 'admin' && isStaff && (
-          <AdminPanel
-            role={role}
-            products={products}
-            onSaveProduct={handleSaveProduct}
-            onDeleteProduct={handleDeleteProduct}
-            infoItems={infoItems}
-            onSaveInfoItem={handleSaveInfoItem}
-            onDeleteInfoItem={handleDeleteInfoItem}
-            orders={orders}
-            onUpdateOrder={handleUpdateOrder}
-            onDeleteOrder={handleDeleteOrder}
-            promos={promos}
-            onAddPromo={handleAddPromo}
-            onDeletePromo={handleDeletePromo}
-            settings={settings}
-            onSaveSettings={handleSaveSettings}
-            onImportBackup={handleImportBackup}
-            dbConfigured={dbConfigured}
-            dbError={dbError}
-            isRefreshing={isRefreshing}
-            onRefreshCatalog={() => syncCatalogFromServer(true)}
-            localUnsyncedCount={localUnsyncedProducts.length}
-            isSyncingLocal={isSyncingLocal}
-            localSyncNotice={localSyncNotice}
-            onDismissLocalSyncNotice={() => setLocalSyncNotice('')}
-            onSyncLocalToTurso={handleSyncLocalToTurso}
-            onOpenProduct={setSelectedProduct}
-          />
-        )}
+          {activeTab === 'admin' && isStaff && (
+            <AdminPanel
+              role={role}
+              products={products}
+              onSaveProduct={handleSaveProduct}
+              onDeleteProduct={handleDeleteProduct}
+              infoItems={infoItems}
+              onSaveInfoItem={handleSaveInfoItem}
+              onDeleteInfoItem={handleDeleteInfoItem}
+              orders={orders}
+              onUpdateOrder={handleUpdateOrder}
+              onDeleteOrder={handleDeleteOrder}
+              promos={promos}
+              onAddPromo={handleAddPromo}
+              onDeletePromo={handleDeletePromo}
+              settings={settings}
+              onSaveSettings={handleSaveSettings}
+              onImportBackup={handleImportBackup}
+              dbConfigured={dbConfigured}
+              dbError={dbError}
+              isRefreshing={isRefreshing}
+              onRefreshCatalog={() => syncCatalogFromServer(true)}
+              localUnsyncedCount={localUnsyncedProducts.length}
+              isSyncingLocal={isSyncingLocal}
+              localSyncNotice={localSyncNotice}
+              onDismissLocalSyncNotice={() => setLocalSyncNotice('')}
+              onSyncLocalToTurso={handleSyncLocalToTurso}
+              onOpenProduct={setSelectedProduct}
+            />
+          )}
+        </Suspense>
       </main>
 
-      {showScrollTop && !cartToast && !selectedProduct && !cartOpen && !checkoutOpen && (
-        <button
-          type="button"
-          onClick={() => {
-            haptic.light();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          aria-label="Подняться вверх"
-          className="animate-toast-in fixed bottom-[86px] right-4 z-30 w-10 h-10 rounded-full bg-[#111111]/95 backdrop-blur-md border border-[#2c2c2e] hover:border-white text-white shadow-[0_8px_24px_rgba(0,0,0,0.85)] flex items-center justify-center active:scale-90 transition-all cursor-pointer"
-        >
-          <ArrowUp className="w-4 h-4" />
-        </button>
-      )}
+      <ScrollTopButton
+        hidden={Boolean(cartToast || selectedProduct || cartOpen || checkoutOpen)}
+      />
 
       <Footer onGoHome={handleGoHome} />
 
       <BottomNav
         activeTab={activeTab}
-        onSelectTab={(tab) => {
-          setSearchOpen(false);
-          if (tab === 'cart') {
-            setCartToast(null);
-            setCartOpen(true);
-            return;
-          }
-          if (tab === 'admin' || tab === 'profile') {
-            syncCatalogFromServer(true);
-          }
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onSelectTab={handleSelectBottomTab}
         cartCount={cartCount}
         favoritesCount={favorites.length}
         role={role}
@@ -980,7 +1010,7 @@ export default function App() {
       {/* Quick Cart Toast */}
       {cartToast && !cartOpen && !checkoutOpen && (
         <div className="animate-toast-in fixed bottom-[86px] left-4 right-4 z-40 max-w-md mx-auto pointer-events-auto">
-          <div className="px-3.5 py-2.5 rounded-2xl bg-[#111111]/95 backdrop-blur-md border border-[#2e2e32] card-specular shadow-2xl flex items-center justify-between gap-3 text-xs">
+          <div className="px-3.5 py-2.5 rounded-2xl bg-[#111113]/96 border border-[#2e2e32] card-specular shadow-2xl flex items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center shrink-0">
                 <Check className="w-3.5 h-3.5" />
@@ -992,11 +1022,7 @@ export default function App() {
             </div>
             <button
               type="button"
-              onClick={() => {
-                haptic.light();
-                setCartToast(null);
-                setCartOpen(true);
-              }}
+              onClick={handleOpenCart}
               className="px-3 py-1.5 rounded-full bg-white text-black hover:bg-[#dddddd] text-[11px] font-semibold uppercase tracking-wider shrink-0 inline-flex items-center gap-1 cursor-pointer"
             >
               <ShoppingBag className="w-3 h-3" />
@@ -1010,42 +1036,48 @@ export default function App() {
       {selectedProduct && (
         <ProductModal
           product={selectedProduct}
-          onClose={() => setSelectedProduct(null)}
+          onClose={handleCloseProduct}
           onAddToCart={handleAddToCart}
-          isFavorite={favorites.includes(selectedProduct.id)}
+          isFavorite={favoriteSet.has(selectedProduct.id)}
           onToggleFavorite={handleToggleFavorite}
           supportUsername={supportUsername}
         />
       )}
 
-      <CartDrawer
-        isOpen={cartOpen}
-        onClose={() => setCartOpen(false)}
-        items={cart}
-        promos={promos}
-        appliedPromo={appliedPromo}
-        onAppliedPromoChange={setAppliedPromo}
-        hasPromos={hasPromosServer}
-        dbConfigured={dbConfigured}
-        isBrowserGuest={isBrowserGuest}
-        cartNotice={cartNotice}
-        onDismissCartNotice={() => setCartNotice('')}
-        settings={settings}
-        onUpdateQuantity={handleUpdateCartQuantity}
-        onRemoveItem={handleRemoveCartItem}
-        onProceedToCheckout={handleProceedToCheckout}
-      />
+      {cartOpen && (
+        <CartDrawer
+          isOpen={cartOpen}
+          onClose={handleCloseCart}
+          items={cart}
+          promos={promos}
+          appliedPromo={appliedPromo}
+          onAppliedPromoChange={setAppliedPromo}
+          hasPromos={hasPromosServer}
+          dbConfigured={dbConfigured}
+          isBrowserGuest={isBrowserGuest}
+          cartNotice={cartNotice}
+          onDismissCartNotice={() => setCartNotice('')}
+          settings={settings}
+          onUpdateQuantity={handleUpdateCartQuantity}
+          onRemoveItem={handleRemoveCartItem}
+          onProceedToCheckout={handleProceedToCheckout}
+        />
+      )}
 
-      <CheckoutModal
-        isOpen={checkoutOpen}
-        onClose={() => setCheckoutOpen(false)}
-        orderSummary={liveCheckoutSummary}
-        supportUsername={supportUsername}
-        dbConfigured={dbConfigured}
-        isBrowserGuest={isBrowserGuest}
-        devRoleOverride={devRoleOverride}
-        onOrderSuccess={handleOrderSuccess}
-      />
+      {checkoutMounted && (
+        <Suspense fallback={null}>
+          <CheckoutModal
+            isOpen={checkoutOpen}
+            onClose={handleCloseCheckout}
+            orderSummary={liveCheckoutSummary}
+            supportUsername={supportUsername}
+            dbConfigured={dbConfigured}
+            isBrowserGuest={isBrowserGuest}
+            devRoleOverride={devRoleOverride}
+            onOrderSuccess={handleOrderSuccess}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

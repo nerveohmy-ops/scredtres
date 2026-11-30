@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { CATEGORIES, AVAILABILITY_OPTIONS } from '../data/products';
 import { haptic } from '../utils/telegram';
 
-export default function CategoryFilter({
+function CategoryFilter({
   activeCategory,
   onSelectCategory,
   availabilityFilter,
@@ -23,7 +23,7 @@ export default function CategoryFilter({
                   haptic.select();
                   onSelectCategory(cat.id);
                 }}
-                className={`px-4 py-2 rounded-full border transition-all duration-200 active:scale-95 cursor-pointer ${
+                className={`px-4 py-2 rounded-full border transition-[transform,background-color,border-color,color] duration-150 active:scale-95 cursor-pointer ${
                   isActive
                     ? 'bg-white text-black font-semibold border-white pill-active-glow'
                     : 'bg-[#0a0a0b] text-[#888888] border-[#202022] hover:border-white/40 hover:text-white card-specular'
@@ -50,7 +50,7 @@ export default function CategoryFilter({
                 haptic.select();
                 onAvailabilityChange(opt.id);
               }}
-              className={`px-3.5 py-1 rounded-full text-[11px] border transition-all shrink-0 cursor-pointer ${
+              className={`px-3.5 py-1 rounded-full text-[11px] border transition-[background-color,border-color,color] duration-150 shrink-0 cursor-pointer ${
                 isActive
                   ? 'bg-white text-black font-medium border-white'
                   : 'bg-black text-[#888888] border-[#1f1f1f] hover:border-[#444444] hover:text-white'
@@ -64,3 +64,5 @@ export default function CategoryFilter({
     </div>
   );
 }
+
+export default memo(CategoryFilter);

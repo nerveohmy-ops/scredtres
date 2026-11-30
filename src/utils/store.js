@@ -87,8 +87,10 @@ export const store = {
   saveFavorites: (favs) => saveJson(STORAGE_KEYS.FAVORITES, favs)
 };
 
+const ruNumberFormatter = new Intl.NumberFormat('ru-RU');
+
 export const formatPrice = (val) => {
-  return new Intl.NumberFormat('ru-RU').format(Number(val) || 0) + ' ₽';
+  return ruNumberFormatter.format(Number(val) || 0) + ' ₽';
 };
 
 export const PHONE_MAX_LENGTH = 18; // "+7 (999) 000-00-00"

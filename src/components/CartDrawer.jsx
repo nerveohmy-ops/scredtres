@@ -105,7 +105,7 @@ export default function CartDrawer({
   const total = Math.max(0, subtotal - discountAmount + shippingCost);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/80 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/85">
       <div className="fixed inset-0" onClick={onClose} />
 
       <div className="relative w-full max-w-md bg-black border-l border-[#1a1a1c] h-full flex flex-col z-10 shadow-2xl animate-drawer-in">

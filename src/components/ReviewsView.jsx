@@ -64,8 +64,9 @@ function ReviewThumbnail({ src, alt, isVideoNote, videoDuration, onClick, classN
         src={src}
         alt={alt}
         loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
-        className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500 ease-out"
+        className="w-full h-full object-cover sm:group-hover:scale-103 transition-transform duration-300 ease-out"
       />
       {isVideoNote && (
         <div className="absolute inset-0 bg-black/35 group-hover:bg-black/25 transition-colors flex flex-col items-center justify-center gap-1.5">
@@ -450,7 +451,7 @@ export default function ReviewsView({ onGoToCatalog }) {
       {/* Fullscreen Lightbox */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4"
+          className="fixed inset-0 z-50 bg-black/96 flex flex-col justify-between p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Просмотр фото отзыва"

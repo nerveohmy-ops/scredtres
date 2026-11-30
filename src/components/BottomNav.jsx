@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { LayoutGrid, Heart, ShoppingBag, User, Shield, MessageSquareText } from 'lucide-react';
 import { haptic } from '../utils/telegram';
 import { ROLES } from '../utils/roles';
 
-export default function BottomNav({
+function BottomNav({
   activeTab,
   onSelectTab,
   cartCount,
@@ -30,7 +30,7 @@ export default function BottomNav({
     >
       <nav
         aria-label="Основная навигация"
-        className="pointer-events-auto max-w-md mx-auto rounded-[26px] bg-[#0b0b0e]/90 backdrop-blur-xl border border-white/[0.12] p-1.5 shadow-[0_14px_38px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.12)]"
+        className="pointer-events-auto max-w-md mx-auto rounded-[26px] bg-[#0a0a0d]/[0.97] border border-white/[0.12] p-1.5 shadow-[0_10px_26px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.1)]"
       >
         <div
           className="relative grid items-center"
@@ -40,10 +40,10 @@ export default function BottomNav({
           {activeIndex >= 0 && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-[20px] bg-white shadow-[0_4px_18px_rgba(255,255,255,0.24)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-[20px] bg-white transition-transform duration-200 ease-[cubic-bezier(0.2,0.9,0.25,1)] will-change-transform"
               style={{
                 width: `${100 / tabs.length}%`,
-                transform: `translateX(${activeIndex * 100}%)`
+                transform: `translate3d(${activeIndex * 100}%, 0, 0)`
               }}
             />
           )}
@@ -60,7 +60,7 @@ export default function BottomNav({
                   haptic.select();
                   onSelectTab(tab.id);
                 }}
-                className={`relative z-10 flex flex-col items-center justify-center min-w-0 py-1.5 px-0.5 rounded-[20px] transition-colors duration-200 active:scale-90 cursor-pointer ${
+                className={`relative z-10 flex flex-col items-center justify-center min-w-0 py-1.5 px-0.5 rounded-[20px] transition-[color,transform] duration-150 active:scale-90 cursor-pointer ${
                   isActive
                     ? 'text-black'
                     : 'text-[#84848c] hover:text-white'
@@ -68,7 +68,7 @@ export default function BottomNav({
               >
                 <div className="relative">
                   <Icon
-                    className={`w-[17px] h-[17px] shrink-0 transition-transform duration-200 ${
+                    className={`w-[17px] h-[17px] shrink-0 transition-transform duration-150 ${
                       isActive ? 'scale-105' : ''
                     }`}
                     strokeWidth={isActive ? 2.25 : 1.85}
@@ -78,7 +78,7 @@ export default function BottomNav({
                       className={`absolute -top-0.5 -right-1 w-1.5 h-1.5 rounded-full ${
                         isActive
                           ? 'bg-black'
-                          : 'bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)]'
+                          : 'bg-white'
                       }`}
                     />
                   )}
@@ -105,3 +105,5 @@ export default function BottomNav({
     </div>
   );
 }
+
+export default memo(BottomNav);

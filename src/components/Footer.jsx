@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { memo } from 'react';
 import logoImg from '../assets/logo.png';
 import { haptic } from '../utils/telegram';
 import SocialLinks from './SocialLinks';
 
-export default function Footer({ onGoHome }) {
+function Footer({ onGoHome }) {
   const handleClick = () => {
     haptic.light();
     if (onGoHome) {
@@ -20,7 +20,7 @@ export default function Footer({ onGoHome }) {
           onClick={handleClick}
           className="inline-flex items-center justify-center mx-auto cursor-pointer hover:opacity-80 transition-opacity"
         >
-          <img src={logoImg} alt="SCRED" className="h-9 w-auto object-contain select-none" />
+          <img src={logoImg} alt="SCRED" width={57} height={36} loading="lazy" decoding="async" className="h-9 w-auto object-contain select-none" />
         </div>
 
         <div className="space-y-0.5 cursor-pointer" onClick={handleClick}>
@@ -43,3 +43,5 @@ export default function Footer({ onGoHome }) {
     </footer>
   );
 }
+
+export default memo(Footer);

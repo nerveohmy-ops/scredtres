@@ -1,12 +1,12 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { ArrowDown } from 'lucide-react';
 import logoImg from '../assets/logo.png';
 import { haptic } from '../utils/telegram';
 
-export default function HeroBanner({ onExploreCatalog }) {
+function HeroBanner({ onExploreCatalog }) {
   return (
     <section className="relative overflow-hidden border-b border-[#161616] bg-black min-h-[230px] sm:min-h-[300px] flex items-center justify-center">
-      {/* Subtle studio radial glow + floating SCRED logo watermark */}
+      {/* Subtle studio radial glow + crisp SCRED logo watermark */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
@@ -21,7 +21,10 @@ export default function HeroBanner({ onExploreCatalog }) {
         <img
           src={logoImg}
           alt=""
-          className="w-[300px] sm:w-[420px] max-w-[85vw] h-auto object-contain animate-hero-float"
+          width={512}
+          height={324}
+          decoding="async"
+          className="w-[300px] sm:w-[420px] max-w-[85vw] h-auto object-contain opacity-[0.28]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/15 to-black/85" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
@@ -35,7 +38,7 @@ export default function HeroBanner({ onExploreCatalog }) {
             haptic.medium();
             onExploreCatalog();
           }}
-          className="btn-sheen px-8 py-3.5 rounded-full bg-white text-black text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#ececec] active:scale-[0.96] transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-[0_8px_32px_rgba(0,0,0,0.9),0_0_28px_rgba(255,255,255,0.16)]"
+          className="btn-sheen px-8 py-3.5 rounded-full bg-white text-black text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#ececec] active:scale-[0.96] transition-[transform,background-color] duration-150 flex items-center gap-2 cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.85)]"
         >
           <span>В каталог</span>
           <ArrowDown className="w-3.5 h-3.5" />
@@ -44,3 +47,5 @@ export default function HeroBanner({ onExploreCatalog }) {
     </section>
   );
 }
+
+export default memo(HeroBanner);

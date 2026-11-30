@@ -116,7 +116,7 @@ export default function ProductModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 overflow-y-auto">
       <div className="fixed inset-0" onClick={onClose} />
 
       <div className="relative w-full max-w-xl bg-[#080808] border border-[#222224] card-specular rounded-t-2xl sm:rounded-2xl z-10 max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-sheet-up">
@@ -168,6 +168,7 @@ export default function ProductModal({
                   <img
                     src={currentImg}
                     alt={product.name}
+                    decoding="async"
                     onClick={() => {
                       haptic.light();
                       setZoomOpen(true);
@@ -182,7 +183,7 @@ export default function ProductModal({
                       setZoomOpen(true);
                     }}
                     aria-label="Увеличить фото"
-                    className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white active:scale-90 transition-all"
+                    className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-black/80 border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white active:scale-90 transition-[transform,border-color] duration-150"
                   >
                     <ZoomIn className="w-3.5 h-3.5" />
                   </button>
@@ -203,7 +204,7 @@ export default function ProductModal({
                       stepImage(-1);
                     }}
                     aria-label="Предыдущее фото"
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white transition-colors"
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/80 border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -214,11 +215,11 @@ export default function ProductModal({
                       stepImage(1);
                     }}
                     aria-label="Следующее фото"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white transition-colors"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/80 border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
-                  <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] text-white font-medium">
+                  <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/80 border border-white/15 text-[10px] text-white font-medium">
                     {activeImageIndex + 1} / {images.length}
                   </span>
                 </>
@@ -428,7 +429,7 @@ export default function ProductModal({
       {/* Fullscreen Lightbox Zoom */}
       {zoomOpen && currentImg && !brokenImages[activeImageIndex] && (
         <div
-          className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex flex-col justify-between p-4"
+          className="fixed inset-0 z-[60] bg-black/96 flex flex-col justify-between p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Увеличенное фото товара"

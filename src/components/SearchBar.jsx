@@ -28,7 +28,7 @@ export default function SearchBar({
     <div className="fixed inset-0 z-50 pt-[65px] flex flex-col">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/82"
         onClick={() => {
           haptic.light();
           onClose();

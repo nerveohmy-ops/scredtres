@@ -54,7 +54,7 @@ function ProductCard({
         haptic.light();
         onSelectProduct(product);
       }}
-      className="product-card-opt card-specular group flex flex-col rounded-2xl bg-[#0a0a0c] border border-[#1c1c1f] hover:border-white/30 active:scale-[0.985] overflow-hidden transition-all duration-200 cursor-pointer"
+      className="product-card-opt card-specular group flex flex-col rounded-2xl bg-[#0a0a0c] border border-[#1c1c1f] hover:border-white/30 active:scale-[0.985] overflow-hidden transition-[transform,border-color] duration-150 cursor-pointer"
     >
       {/* Full-bleed 1:1 Compact Editorial Photo Stage */}
       <div className="relative aspect-square bg-[#111114] overflow-hidden">
@@ -67,7 +67,7 @@ function ProductCard({
             decoding="async"
             loading="lazy"
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className="w-full h-full object-cover object-center transition-transform duration-300 ease-out sm:group-hover:scale-[1.03]"
           />
         ) : (
           <div className="w-full h-full studio-stage flex flex-col items-center justify-center text-[#3a3a3a] gap-1.5 p-3 text-center">
@@ -102,7 +102,7 @@ function ProductCard({
           type="button"
           onClick={handleFavoriteClick}
           aria-label="В избранное"
-          className="absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-black/55 border border-white/15 flex items-center justify-center text-[#c5c5c5] hover:text-white hover:border-white/70 active:scale-90 transition-all cursor-pointer"
+          className="absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-black/65 border border-white/15 flex items-center justify-center text-[#c5c5c5] hover:text-white hover:border-white/70 active:scale-90 transition-[transform,border-color,color] duration-150 cursor-pointer"
         >
           <Heart
             className={`w-3.5 h-3.5 transition-colors ${
@@ -159,7 +159,7 @@ function ProductCard({
             type="button"
             onClick={handleQuickAdd}
             aria-label="Добавить в корзину"
-            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center border transition-all duration-200 active:scale-90 cursor-pointer ${
+            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center border transition-[transform,background-color,border-color,color] duration-150 active:scale-90 cursor-pointer ${
               justAdded
                 ? 'bg-white text-black border-white scale-105 pill-active-glow'
                 : 'bg-[#161619] border-white/15 text-white hover:bg-white hover:text-black hover:border-white'
