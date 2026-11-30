@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback, useDeferredValue, startTransition, ViewTransition, lazy, Suspense, memo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback, useDeferredValue, lazy, Suspense, memo } from 'react';
 import { Plus, MessageCircle, SearchX, Package, AlertCircle, X, ShoppingBag, Check, ArrowUp } from 'lucide-react';
 import { store, reconcileCartWithProducts } from './utils/store';
 import { SEED_PRODUCTS } from './data/seedProducts';
@@ -303,17 +303,15 @@ export default function App() {
   }, [cart.length, checkoutOpen]);
 
   const navigateTab = useCallback((nextTab) => {
-    startTransition(() => {
-      setActiveTab((prev) => (prev === nextTab ? prev : nextTab));
-    });
+    setActiveTab((prev) => (prev === nextTab ? prev : nextTab));
   }, []);
 
   const handleSelectCategory = useCallback((cat) => {
-    startTransition(() => setActiveCategory(cat));
+    setActiveCategory(cat);
   }, []);
 
   const handleSelectAvailability = useCallback((avail) => {
-    startTransition(() => setAvailabilityFilter(avail));
+    setAvailabilityFilter(avail);
   }, []);
 
   // Navigate cleanly to the main store catalog screen
@@ -407,14 +405,12 @@ export default function App() {
   }, [products, activeCategory, availabilityFilter, deferredSearchQuery, sortBy, minPrice, maxPrice]);
 
   const handleResetFilters = useCallback(() => {
-    startTransition(() => {
-      setActiveCategory('all');
-      setAvailabilityFilter('all');
-      setSearchQuery('');
-      setSortBy('newest');
-      setMinPrice('');
-      setMaxPrice('');
-    });
+    setActiveCategory('all');
+    setAvailabilityFilter('all');
+    setSearchQuery('');
+    setSortBy('newest');
+    setMinPrice('');
+    setMaxPrice('');
   }, []);
 
   const scrollToCatalog = useCallback(() => {
@@ -947,18 +943,17 @@ export default function App() {
           </div>
         )}
         {activeTab === 'catalog' && (
-          <ViewTransition key="tab-catalog" enter="tab-fade" exit="tab-fade" default="none">
-            <div>
-              <HeroBanner onExploreCatalog={scrollToCatalog} />
+          <>
+            <HeroBanner onExploreCatalog={scrollToCatalog} />
 
-              <div ref={catalogRef}>
-                <CategoryFilter
-                  activeCategory={activeCategory}
-                  onSelectCategory={handleSelectCategory}
-                  availabilityFilter={availabilityFilter}
-                  onAvailabilityChange={handleSelectAvailability}
-                />
-              </div>
+            <div ref={catalogRef}>
+              <CategoryFilter
+                activeCategory={activeCategory}
+                onSelectCategory={handleSelectCategory}
+                availabilityFilter={availabilityFilter}
+                onAvailabilityChange={handleSelectAvailability}
+              />
+            </div>
 
             <section className="max-w-6xl mx-auto px-3 sm:px-4 py-5">
               {products.length === 0 && !bootstrapDone ? (
@@ -1077,52 +1072,44 @@ export default function App() {
                 </>
               )}
             </section>
-            </div>
-          </ViewTransition>
+          </>
         )}
 
         <Suspense fallback={null}>
           {activeTab === 'favorites' && (
-            <ViewTransition key="tab-favorites" enter="tab-fade" exit="tab-fade" default="none">
-              <FavoritesView
-                favoriteIds={favorites}
-                products={products}
-                onSelectProduct={setSelectedProduct}
-                onToggleFavorite={handleToggleFavorite}
-                onAddToCart={handleAddToCart}
-                onGoToCatalog={handleGoToCatalogTab}
-              />
-            </ViewTransition>
+            <FavoritesView
+              favoriteIds={favorites}
+              products={products}
+              onSelectProduct={setSelectedProduct}
+              onToggleFavorite={handleToggleFavorite}
+              onAddToCart={handleAddToCart}
+              onGoToCatalog={handleGoToCatalogTab}
+            />
           )}
 
           {activeTab === 'reviews' && (
-            <ViewTransition key="tab-reviews" enter="tab-fade" exit="tab-fade" default="none">
-              <ReviewsView onGoToCatalog={handleGoToCatalogTab} />
-            </ViewTransition>
+            <ReviewsView onGoToCatalog={handleGoToCatalogTab} />
           )}
 
           {activeTab === 'profile' && (
-            <ViewTransition key="tab-profile" enter="tab-fade" exit="tab-fade" default="none">
-              <ProfileView
-                role={role}
-                isRoleLoading={!bootstrapDone && !devRoleOverride}
-                orders={orders}
-                infoItems={infoItems}
-                settings={settings}
-                devRoleOverride={devRoleOverride}
-                onChangeDevRole={setDevRoleOverride}
-                onOpenAdminPanel={() => {
-                  syncCatalogFromServer(true);
-                  navigateTab('admin');
-                  window.scrollTo(0, 0);
-                }}
-              />
-            </ViewTransition>
+            <ProfileView
+              role={role}
+              isRoleLoading={!bootstrapDone && !devRoleOverride}
+              orders={orders}
+              infoItems={infoItems}
+              settings={settings}
+              devRoleOverride={devRoleOverride}
+              onChangeDevRole={setDevRoleOverride}
+              onOpenAdminPanel={() => {
+                syncCatalogFromServer(true);
+                navigateTab('admin');
+                window.scrollTo(0, 0);
+              }}
+            />
           )}
 
           {activeTab === 'admin' && isStaff && (
-            <ViewTransition key="tab-admin" enter="tab-fade" exit="tab-fade" default="none">
-              <AdminPanel
+            <AdminPanel
               role={role}
               products={products}
               onSaveProduct={handleSaveProduct}
@@ -1150,7 +1137,6 @@ export default function App() {
               onSyncLocalToTurso={handleSyncLocalToTurso}
               onOpenProduct={setSelectedProduct}
             />
-            </ViewTransition>
           )}
         </Suspense>
       </main>
