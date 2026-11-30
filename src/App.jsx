@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspense, memo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback, useDeferredValue, startTransition, ViewTransition, lazy, Suspense, memo } from 'react';
 import { Plus, MessageCircle, SearchX, Package, AlertCircle, X, ShoppingBag, Check, ArrowUp } from 'lucide-react';
 import { store, reconcileCartWithProducts } from './utils/store';
 import { SEED_PRODUCTS } from './data/seedProducts';
@@ -138,6 +138,7 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [availabilityFilter, setAvailabilityFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [sortBy, setSortBy] = useState('newest');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
@@ -301,15 +302,29 @@ export default function App() {
     setClosingConfirmation(cart.length > 0 || checkoutOpen);
   }, [cart.length, checkoutOpen]);
 
+  const navigateTab = useCallback((nextTab) => {
+    startTransition(() => {
+      setActiveTab((prev) => (prev === nextTab ? prev : nextTab));
+    });
+  }, []);
+
+  const handleSelectCategory = useCallback((cat) => {
+    startTransition(() => setActiveCategory(cat));
+  }, []);
+
+  const handleSelectAvailability = useCallback((avail) => {
+    startTransition(() => setAvailabilityFilter(avail));
+  }, []);
+
   // Navigate cleanly to the main store catalog screen
   const handleGoHome = useCallback(() => {
     setCheckoutOpen(false);
     setCartOpen(false);
     setSelectedProduct(null);
     setSearchOpen(false);
-    setActiveTab('catalog');
+    navigateTab('catalog');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [navigateTab]);
 
   // Telegram native BackButton handling for overlays & tabs
   const handleNativeBack = useCallback(() => {
@@ -330,10 +345,10 @@ export default function App() {
       return;
     }
     if (activeTab !== 'catalog') {
-      setActiveTab('catalog');
+      navigateTab('catalog');
       window.scrollTo(0, 0);
     }
-  }, [checkoutOpen, cartOpen, selectedProduct, searchOpen, activeTab]);
+  }, [checkoutOpen, cartOpen, selectedProduct, searchOpen, activeTab, navigateTab]);
 
   useEffect(() => {
     const shouldShowBack =
@@ -353,9 +368,9 @@ export default function App() {
     };
   }, [selectedProduct, cartOpen, checkoutOpen]);
 
-  // Filtered & sorted catalog list
+  // Filtered & sorted catalog list (uses deferredSearchQuery to keep typing responsive)
   const filteredProducts = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const query = deferredSearchQuery.trim().toLowerCase();
     const min = minPrice !== '' ? Number(minPrice) : null;
     const max = maxPrice !== '' ? Number(maxPrice) : null;
 
@@ -380,31 +395,34 @@ export default function App() {
     } else if (sortBy === 'price-desc') {
       sorted.sort((a, b) => Number(b.price) - Number(a.price));
     } else {
-      sorted.sort((a, b) => {
-        const da = Date.parse(a.createdAt || '');
-        const db = Date.parse(b.createdAt || '');
-        return (Number.isFinite(db) ? db : 0) - (Number.isFinite(da) ? da : 0);
-      });
+      const tsById = new Map();
+      for (const item of sorted) {
+        const ts = Date.parse(item.createdAt || '');
+        tsById.set(item.id, Number.isFinite(ts) ? ts : 0);
+      }
+      sorted.sort((a, b) => tsById.get(b.id) - tsById.get(a.id));
     }
 
     return sorted;
-  }, [products, activeCategory, availabilityFilter, searchQuery, sortBy, minPrice, maxPrice]);
+  }, [products, activeCategory, availabilityFilter, deferredSearchQuery, sortBy, minPrice, maxPrice]);
 
-  const handleResetFilters = () => {
-    setActiveCategory('all');
-    setAvailabilityFilter('all');
-    setSearchQuery('');
-    setSortBy('newest');
-    setMinPrice('');
-    setMaxPrice('');
-  };
+  const handleResetFilters = useCallback(() => {
+    startTransition(() => {
+      setActiveCategory('all');
+      setAvailabilityFilter('all');
+      setSearchQuery('');
+      setSortBy('newest');
+      setMinPrice('');
+      setMaxPrice('');
+    });
+  }, []);
 
   const scrollToCatalog = useCallback(() => {
-    setActiveTab((prev) => (prev !== 'catalog' ? 'catalog' : prev));
+    navigateTab('catalog');
     setTimeout(() => {
       catalogRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, 50);
-  }, []);
+  }, [navigateTab]);
 
   // Cart Actions (stored strictly as { product, size, quantity })
   const handleAddToCart = useCallback((product, size, quantity = 1) => {
@@ -536,14 +554,14 @@ export default function App() {
 
   const handleOpenFavorites = useCallback(() => {
     setSearchOpen(false);
-    setActiveTab('favorites');
+    navigateTab('favorites');
     window.scrollTo(0, 0);
-  }, []);
+  }, [navigateTab]);
 
   const handleToggleSearch = useCallback(() => {
-    setActiveTab((prev) => (prev !== 'catalog' ? 'catalog' : prev));
+    navigateTab('catalog');
     setSearchOpen((prev) => !prev);
-  }, []);
+  }, [navigateTab]);
 
   const handleSelectBottomTab = useCallback(
     (tab) => {
@@ -558,17 +576,17 @@ export default function App() {
       } else if (tab === 'profile') {
         syncCatalogFromServer(false);
       }
-      setActiveTab(tab);
+      navigateTab(tab);
       window.scrollTo(0, 0);
     },
-    [syncCatalogFromServer]
+    [syncCatalogFromServer, navigateTab]
   );
 
   const handleCloseSearch = useCallback(() => setSearchOpen(false), []);
   const handleCloseProduct = useCallback(() => setSelectedProduct(null), []);
   const handleCloseCart = useCallback(() => setCartOpen(false), []);
   const handleCloseCheckout = useCallback(() => setCheckoutOpen(false), []);
-  const handleGoToCatalogTab = useCallback(() => setActiveTab('catalog'), []);
+  const handleGoToCatalogTab = useCallback(() => navigateTab('catalog'), [navigateTab]);
 
   const handleOrderSuccess = (orderRecord) => {
     setOrders((prev) => [orderRecord, ...prev]);
@@ -895,9 +913,9 @@ export default function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         availabilityFilter={availabilityFilter}
-        onAvailabilityChange={setAvailabilityFilter}
+        onAvailabilityChange={handleSelectAvailability}
         activeCategory={activeCategory}
-        onSelectCategory={setActiveCategory}
+        onSelectCategory={handleSelectCategory}
         sortBy={sortBy}
         onSortChange={setSortBy}
         minPrice={minPrice}
@@ -929,17 +947,18 @@ export default function App() {
           </div>
         )}
         {activeTab === 'catalog' && (
-          <>
-            <HeroBanner onExploreCatalog={scrollToCatalog} />
+          <ViewTransition key="tab-catalog" enter="tab-fade" exit="tab-fade" default="none">
+            <div>
+              <HeroBanner onExploreCatalog={scrollToCatalog} />
 
-            <div ref={catalogRef}>
-              <CategoryFilter
-                activeCategory={activeCategory}
-                onSelectCategory={setActiveCategory}
-                availabilityFilter={availabilityFilter}
-                onAvailabilityChange={setAvailabilityFilter}
-              />
-            </div>
+              <div ref={catalogRef}>
+                <CategoryFilter
+                  activeCategory={activeCategory}
+                  onSelectCategory={handleSelectCategory}
+                  availabilityFilter={availabilityFilter}
+                  onAvailabilityChange={handleSelectAvailability}
+                />
+              </div>
 
             <section className="max-w-6xl mx-auto px-3 sm:px-4 py-5">
               {products.length === 0 && !bootstrapDone ? (
@@ -1027,7 +1046,7 @@ export default function App() {
               ) : (
                 <>
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
-                    {visibleProducts.map((product) => (
+                    {visibleProducts.map((product, idx) => (
                       <ProductCard
                         key={product.id}
                         product={product}
@@ -1035,6 +1054,7 @@ export default function App() {
                         isFavorite={favoriteSet.has(product.id)}
                         onToggleFavorite={handleToggleFavorite}
                         onQuickAddToCart={handleQuickAddCard}
+                        priority={idx < 4}
                       />
                     ))}
                   </div>
@@ -1057,44 +1077,52 @@ export default function App() {
                 </>
               )}
             </section>
-          </>
+            </div>
+          </ViewTransition>
         )}
 
         <Suspense fallback={null}>
           {activeTab === 'favorites' && (
-            <FavoritesView
-              favoriteIds={favorites}
-              products={products}
-              onSelectProduct={setSelectedProduct}
-              onToggleFavorite={handleToggleFavorite}
-              onAddToCart={handleAddToCart}
-              onGoToCatalog={handleGoToCatalogTab}
-            />
+            <ViewTransition key="tab-favorites" enter="tab-fade" exit="tab-fade" default="none">
+              <FavoritesView
+                favoriteIds={favorites}
+                products={products}
+                onSelectProduct={setSelectedProduct}
+                onToggleFavorite={handleToggleFavorite}
+                onAddToCart={handleAddToCart}
+                onGoToCatalog={handleGoToCatalogTab}
+              />
+            </ViewTransition>
           )}
 
           {activeTab === 'reviews' && (
-            <ReviewsView onGoToCatalog={handleGoToCatalogTab} />
+            <ViewTransition key="tab-reviews" enter="tab-fade" exit="tab-fade" default="none">
+              <ReviewsView onGoToCatalog={handleGoToCatalogTab} />
+            </ViewTransition>
           )}
 
           {activeTab === 'profile' && (
-            <ProfileView
-              role={role}
-              isRoleLoading={!bootstrapDone && !devRoleOverride}
-              orders={orders}
-              infoItems={infoItems}
-              settings={settings}
-              devRoleOverride={devRoleOverride}
-              onChangeDevRole={setDevRoleOverride}
-              onOpenAdminPanel={() => {
-                syncCatalogFromServer(true);
-                setActiveTab('admin');
-                window.scrollTo(0, 0);
-              }}
-            />
+            <ViewTransition key="tab-profile" enter="tab-fade" exit="tab-fade" default="none">
+              <ProfileView
+                role={role}
+                isRoleLoading={!bootstrapDone && !devRoleOverride}
+                orders={orders}
+                infoItems={infoItems}
+                settings={settings}
+                devRoleOverride={devRoleOverride}
+                onChangeDevRole={setDevRoleOverride}
+                onOpenAdminPanel={() => {
+                  syncCatalogFromServer(true);
+                  navigateTab('admin');
+                  window.scrollTo(0, 0);
+                }}
+              />
+            </ViewTransition>
           )}
 
           {activeTab === 'admin' && isStaff && (
-            <AdminPanel
+            <ViewTransition key="tab-admin" enter="tab-fade" exit="tab-fade" default="none">
+              <AdminPanel
               role={role}
               products={products}
               onSaveProduct={handleSaveProduct}
@@ -1122,6 +1150,7 @@ export default function App() {
               onSyncLocalToTurso={handleSyncLocalToTurso}
               onOpenProduct={setSelectedProduct}
             />
+            </ViewTransition>
           )}
         </Suspense>
       </main>

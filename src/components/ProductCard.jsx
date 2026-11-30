@@ -8,7 +8,8 @@ function ProductCard({
   onSelectProduct,
   isFavorite,
   onToggleFavorite,
-  onQuickAddToCart
+  onQuickAddToCart,
+  priority = false
 }) {
   const [justAdded, setJustAdded] = useState(false);
   const [imgError, setImgError] = useState(false);
@@ -65,7 +66,8 @@ function ProductCard({
             width={400}
             height={400}
             decoding="async"
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
             onError={() => setImgError(true)}
             className="w-full h-full object-cover object-center transition-transform duration-300 ease-out sm:group-hover:scale-[1.03]"
           />
