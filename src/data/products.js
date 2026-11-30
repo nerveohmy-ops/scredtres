@@ -5,9 +5,11 @@ export const CATEGORIES = [
   { id: 'all', name: 'Все' },
   { id: 'hoodies', name: 'Худи & Зип' },
   { id: 'tees', name: 'Футболки' },
-  { id: 'pants', name: 'Штаны' },
+  { id: 'longsleeves', name: 'Лонгсливы' },
+  { id: 'pants', name: 'Штаны & Джинсы' },
   { id: 'outerwear', name: 'Куртки' },
   { id: 'footwear', name: 'Обувь' },
+  { id: 'bags', name: 'Сумки' },
   { id: 'accessories', name: 'Аксессуары' }
 ];
 
