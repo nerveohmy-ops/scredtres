@@ -183,7 +183,7 @@ export default function ReviewsView({ onGoToCatalog }) {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+    <div className="max-w-6xl mx-auto px-3.5 sm:px-4 py-5 space-y-5 animate-fade-up">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#141414] pb-5">
         <div className="space-y-1.5">

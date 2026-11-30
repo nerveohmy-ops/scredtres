@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   Plus,
   Pencil,
@@ -76,11 +76,14 @@ export default function AdminPanel({
   const isOwner = canManageSettings(role);
   const [section, setSection] = useState('products');
 
-  // Product editor state
+  // Product editor & catalog search/filter state
   const [editingProduct, setEditingProduct] = useState(null);
   const [productError, setProductError] = useState('');
   const [isSavingProduct, setIsSavingProduct] = useState(false);
   const [isCompressing, setIsCompressing] = useState(false);
+  const [productSearchQuery, setProductSearchQuery] = useState('');
+  const [productAvailFilter, setProductAvailFilter] = useState('all');
+  const [productVisibleCount, setProductVisibleCount] = useState(30);
 
   // Info / Support answer editor state
   const [editingInfo, setEditingInfo] = useState(null);
@@ -446,11 +449,25 @@ export default function AdminPanel({
     ...(isOwner ? [{ id: 'settings', label: 'Настройки', icon: Settings }] : [])
   ];
 
+  const filteredAdminProducts = useMemo(() => {
+    const q = productSearchQuery.trim().toLowerCase();
+    return products.filter((p) => {
+      if (productAvailFilter !== 'all' && p.availability !== productAvailFilter) return false;
+      if (!q) return true;
+      const hay = `${p.name || ''} ${p.brand || ''} ${p.id || ''} ${p.category || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [products, productSearchQuery, productAvailFilter]);
+
+  useEffect(() => {
+    setProductVisibleCount(30);
+  }, [productSearchQuery, productAvailFilter]);
+
   return (
-    <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <div className="max-w-4xl mx-auto px-3.5 sm:px-4 py-5 space-y-5 animate-fade-up">
       
       {/* Top Role Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#141414] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#141414] pb-4">
         <div>
           <h2 className="text-lg sm:text-xl font-black font-cinzel text-white uppercase tracking-wider">
             {isOwner ? 'Панель владельца' : 'Панель поддержки'}
@@ -462,7 +479,7 @@ export default function AdminPanel({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {typeof onRefreshCatalog === 'function' && (
             <button
               type="button"
@@ -472,14 +489,14 @@ export default function AdminPanel({
               }}
               disabled={isRefreshing}
               title="Обновить данные с сервера"
-              className="px-3 py-1 rounded-full border border-[#222222] hover:border-white text-[11px] text-[#aaaaaa] hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+              className="px-2.5 py-1 rounded-full border border-[#222222] hover:border-white text-[10.5px] text-[#aaaaaa] hover:text-white inline-flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>Обновить</span>
             </button>
           )}
           <span
-            className={`px-3 py-1 rounded-full border text-[11px] ${
+            className={`px-2.5 py-1 rounded-full border text-[10.5px] ${
               dbError
                 ? 'border-white text-white bg-[#1a1a1a]'
                 : 'border-[#222222] text-[#aaaaaa]'
@@ -488,10 +505,10 @@ export default function AdminPanel({
             {dbError
               ? 'Ошибка Turso'
               : dbConfigured
-              ? 'Turso SQLite: подключена'
-              : 'Локальное хранение'}
+              ? 'Turso: подключена'
+              : 'Локально'}
           </span>
-          <span className="px-3.5 py-1 rounded-full bg-white text-black text-xs font-semibold">
+          <span className="px-2.5 py-1 rounded-full bg-white text-black text-[10.5px] font-bold tracking-wide">
             {role === ROLES.ADMIN ? 'ADMIN' : 'SUPPORT'}
           </span>
         </div>
@@ -551,7 +568,7 @@ export default function AdminPanel({
         )}
 
       {/* Section Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const active = section === tab.id;
@@ -565,7 +582,7 @@ export default function AdminPanel({
                   onRefreshCatalog();
                 }
               }}
-              className={`px-4 py-2 rounded-full text-xs border flex items-center gap-2 shrink-0 transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-full text-[11px] border flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
                 active
                   ? 'bg-white text-black font-semibold border-white'
                   : 'bg-[#080808] text-[#888888] border-[#222222] hover:text-white hover:border-[#444444]'
@@ -580,21 +597,78 @@ export default function AdminPanel({
 
       {/* ==================== SECTION: PRODUCTS ==================== */}
       {section === 'products' && (
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           {!editingProduct ? (
             <>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs text-[#888888]">
-                  Позиции каталога ({products.length})
+                  {productSearchQuery || productAvailFilter !== 'all'
+                    ? `Найдено: ${filteredAdminProducts.length} из ${products.length}`
+                    : `Позиции каталога (${products.length})`}
                 </span>
                 <button
                   onClick={openNewProductForm}
-                  className="px-4 py-2.5 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-3.5 h-3.5" />
                   <span>Добавить товар</span>
                 </button>
               </div>
+
+              {products.length > 0 && (
+                <div className="space-y-2">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-[#666666] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={productSearchQuery}
+                      onChange={(e) => setProductSearchQuery(e.target.value)}
+                      placeholder="Поиск по названию, бренду, категории..."
+                      className="w-full bg-[#080808] border border-[#1f1f1f] focus:border-white text-white text-xs pl-9 pr-9 py-2.5 rounded-full outline-none placeholder-[#555555]"
+                    />
+                    {productSearchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setProductSearchQuery('')}
+                        aria-label="Очистить поиск товаров"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666] hover:text-white cursor-pointer"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    {[
+                      { id: 'all', label: `Все (${products.length})` },
+                      {
+                        id: 'in_stock',
+                        label: `В наличии (${products.filter((p) => p.availability === 'in_stock').length})`
+                      },
+                      {
+                        id: 'pre_order',
+                        label: `Под заказ (${products.filter((p) => p.availability !== 'in_stock').length})`
+                      }
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => {
+                          haptic.select();
+                          setProductAvailFilter(opt.id);
+                        }}
+                        className={`px-3 py-1 rounded-full text-[11px] border shrink-0 transition-colors cursor-pointer ${
+                          productAvailFilter === opt.id
+                            ? 'bg-white text-black font-semibold border-white'
+                            : 'bg-[#080808] text-[#888888] border-[#1f1f1f] hover:text-white'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {products.length === 0 ? (
                 <div className="p-10 text-center border border-[#161616] rounded-2xl bg-[#060606] space-y-3">
@@ -603,19 +677,35 @@ export default function AdminPanel({
                     В каталоге пока нет ни одного товара. Нажмите «Добавить товар», чтобы выставить первую позицию.
                   </p>
                 </div>
+              ) : filteredAdminProducts.length === 0 ? (
+                <div className="p-8 text-center border border-[#161616] rounded-2xl bg-[#060606] space-y-3">
+                  <p className="text-xs text-[#777777]">
+                    По вашему запросу товары не найдены.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProductSearchQuery('');
+                      setProductAvailFilter('all');
+                    }}
+                    className="px-4 py-1.5 rounded-full border border-[#2a2a2a] hover:border-white text-[11px] text-white cursor-pointer"
+                  >
+                    Сбросить фильтры
+                  </button>
+                </div>
               ) : (
-                <div className="space-y-2.5">
-                  {products.map((p) => {
+                <div className="space-y-2">
+                  {filteredAdminProducts.slice(0, productVisibleCount).map((p) => {
                     const isPre = p.availability === 'pre_order';
                     return (
                       <div
                         key={p.id}
-                        className="p-3.5 bg-[#080808] border border-[#1a1a1a] rounded-xl flex items-center justify-between gap-3"
+                        className="p-3 bg-[#09090b] border border-[#1c1c1f] card-specular rounded-2xl flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="w-12 h-12 rounded-xl bg-[#111114] border border-[#222222] overflow-hidden shrink-0 flex items-center justify-center">
                             {p.images?.[0] ? (
-                              <img src={p.images[0]} alt="" decoding="async" className="w-full h-full object-cover object-center" />
+                              <img src={p.images[0]} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
                             ) : (
                               <Package className="w-4 h-4 text-[#444444]" />
                             )}
@@ -624,10 +714,16 @@ export default function AdminPanel({
                             <div className="text-xs font-semibold text-white truncate">
                               {p.name}
                             </div>
-                            <div className="text-[11px] text-[#777777] flex flex-wrap items-center gap-2 mt-0.5">
-                              <span className="text-white font-medium">{formatPrice(p.price)}</span>
+                            <div className="text-[11px] text-[#777777] flex flex-wrap items-center gap-1.5 mt-0.5">
+                              <span className="text-white font-semibold">{formatPrice(p.price)}</span>
                               <span>·</span>
                               <span>{isPre ? 'Под заказ' : 'В наличии'}</span>
+                              {p.brand && (
+                                <>
+                                  <span>·</span>
+                                  <span className="text-[#999999] truncate">{p.brand}</span>
+                                </>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -636,7 +732,7 @@ export default function AdminPanel({
                           <button
                             onClick={() => openEditProductForm(p)}
                             aria-label="Редактировать"
-                            className="w-8 h-8 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#aaaaaa] hover:text-white cursor-pointer"
+                            className="w-8 h-8 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#aaaaaa] hover:text-white cursor-pointer transition-colors"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
@@ -646,7 +742,7 @@ export default function AdminPanel({
                               onDeleteProduct(p.id);
                             }}
                             aria-label="Удалить"
-                            className="w-8 h-8 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#aaaaaa] hover:text-white cursor-pointer"
+                            className="w-8 h-8 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#aaaaaa] hover:text-white cursor-pointer transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -654,6 +750,18 @@ export default function AdminPanel({
                       </div>
                     );
                   })}
+
+                  {productVisibleCount < filteredAdminProducts.length && (
+                    <div className="pt-2 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => setProductVisibleCount((prev) => prev + 30)}
+                        className="px-5 py-2 rounded-full bg-[#0d0d0f] border border-[#262626] hover:border-white text-xs text-[#cccccc] hover:text-white transition-colors cursor-pointer"
+                      >
+                        Показать ещё ({filteredAdminProducts.length - productVisibleCount})
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </>
