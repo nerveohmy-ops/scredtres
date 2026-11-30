@@ -378,9 +378,8 @@ export default async function handler(req, res) {
         discount = Math.round((subtotal * Number(pr.discount_percent)) / 100);
       }
 
-      const freeThreshold = Number(settings.freeShippingThreshold ?? 15000);
       const stdShipping = Number(settings.standardShippingCost ?? 490);
-      const shipping = isPickupBlg || subtotal >= freeThreshold ? 0 : stdShipping;
+      const shipping = isPickupBlg ? 0 : stdShipping;
       const total = Math.max(0, subtotal - discount + shipping);
 
       finalOrder = {

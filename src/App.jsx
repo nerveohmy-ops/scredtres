@@ -466,7 +466,6 @@ export default function App() {
   // Reactive order summary (stays in sync if catalog prices refresh during checkout)
   const liveCheckoutSummary = useMemo(() => {
     if (cart.length === 0) return null;
-    const freeThreshold = settings?.freeShippingThreshold ?? 15000;
     const stdShipping = settings?.standardShippingCost ?? 490;
     const subtotal = cart.reduce((sum, item) => sum + Number(item.product.price || 0) * item.quantity, 0);
     const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -479,7 +478,7 @@ export default function App() {
     const discountAmount = activePromo
       ? Math.round((subtotal * Number(activePromo.discountPercent || 0)) / 100)
       : 0;
-    const shippingCost = subtotal >= freeThreshold ? 0 : stdShipping;
+    const shippingCost = stdShipping;
     const total = Math.max(0, subtotal - discountAmount + shippingCost);
     return {
       items: cart,

@@ -101,16 +101,14 @@ export default function AdminPanel({
   const [copiedPromoCode, setCopiedPromoCode] = useState('');
 
   // Settings local form
-  const [freeShipInput, setFreeShipInput] = useState(String(settings.freeShippingThreshold ?? 15000));
   const [shipCostInput, setShipCostInput] = useState(String(settings.standardShippingCost ?? 490));
   const [supportUserInput, setSupportUserInput] = useState(settings.supportUsername || 'dybriansik');
   const [settingsSaved, setSettingsSaved] = useState(false);
 
   useEffect(() => {
-    setFreeShipInput(String(settings.freeShippingThreshold ?? 15000));
     setShipCostInput(String(settings.standardShippingCost ?? 490));
     setSupportUserInput(settings.supportUsername || 'dybriansik');
-  }, [settings.freeShippingThreshold, settings.standardShippingCost, settings.supportUsername]);
+  }, [settings.standardShippingCost, settings.supportUsername]);
 
   // Tracking input cache & order filters
   const [trackingDrafts, setTrackingDrafts] = useState({});
@@ -413,7 +411,7 @@ export default function AdminPanel({
     haptic.success();
     onSaveSettings({
       ...settings,
-      freeShippingThreshold: Math.max(0, Number(freeShipInput) || 0),
+      freeShippingThreshold: 0,
       standardShippingCost: Math.max(0, Number(shipCostInput) || 0),
       supportUsername: supportUserInput.replace(/^@/, '').trim() || 'dybriansik'
     });
@@ -1695,31 +1693,17 @@ export default function AdminPanel({
           <form onSubmit={handleSettingsSubmit} className="p-4 bg-[#080808] border border-[#1a1a1a] rounded-2xl space-y-3">
             <h3 className="text-sm font-semibold text-white">Доставка и контакты</h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[11px] text-[#777777] mb-1">
-                  Порог бесплатной доставки (₽)
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  value={freeShipInput}
-                  onChange={(e) => setFreeShipInput(e.target.value)}
-                  className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] text-[#777777] mb-1">
-                  Стоимость доставки СДЭК по РФ (₽)
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  value={shipCostInput}
-                  onChange={(e) => setShipCostInput(e.target.value)}
-                  className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
-                />
-              </div>
+            <div>
+              <label className="block text-[11px] text-[#777777] mb-1">
+                Стоимость доставки СДЭК по РФ (₽)
+              </label>
+              <input
+                type="number"
+                min="0"
+                value={shipCostInput}
+                onChange={(e) => setShipCostInput(e.target.value)}
+                className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
+              />
             </div>
 
             <div>

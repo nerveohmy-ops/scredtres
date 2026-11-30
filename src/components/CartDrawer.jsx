@@ -39,7 +39,6 @@ export default function CartDrawer({
 
   if (!isOpen) return null;
 
-  const FREE_SHIPPING_THRESHOLD = settings?.freeShippingThreshold ?? 15000;
   const STANDARD_SHIPPING_COST = settings?.standardShippingCost ?? 490;
 
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
@@ -101,8 +100,7 @@ export default function CartDrawer({
     ? Math.round((subtotal * Number(appliedPromo.discountPercent)) / 100)
     : 0;
 
-  const shippingCost =
-    subtotal >= FREE_SHIPPING_THRESHOLD || items.length === 0 ? 0 : STANDARD_SHIPPING_COST;
+  const shippingCost = items.length === 0 ? 0 : STANDARD_SHIPPING_COST;
 
   const total = Math.max(0, subtotal - discountAmount + shippingCost);
 
@@ -131,28 +129,6 @@ export default function CartDrawer({
             <X className="w-4 h-4" />
           </button>
         </div>
-
-        {/* Free Shipping Hint + Progress Bar */}
-        {items.length > 0 && FREE_SHIPPING_THRESHOLD > 0 && (
-          <div className="px-4 py-2.5 border-b border-[#141414] space-y-1.5 text-[11px] text-[#888888]">
-            <div className="flex items-center justify-between gap-2">
-              {subtotal >= FREE_SHIPPING_THRESHOLD ? (
-                <span className="text-white font-medium">Бесплатная доставка включена</span>
-              ) : (
-                <span>До бесплатной доставки: <span className="text-white">{formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)}</span></span>
-              )}
-              <span className="text-[10px] font-mono text-[#666666]">
-                {Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100))}%
-              </span>
-            </div>
-            <div className="h-[2px] w-full bg-[#1a1a1c] rounded-full overflow-hidden">
-              <div
-                className="h-full bg-white rounded-full transition-all duration-300 ease-out"
-                style={{ width: `${Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100))}%` }}
-              />
-            </div>
-          </div>
-        )}
 
         {/* Items List */}
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -377,7 +353,7 @@ export default function CartDrawer({
               )}
               <div className="flex justify-between">
                 <span>Доставка СДЭК:</span>
-                <span>{shippingCost === 0 ? 'Бесплатно' : formatPrice(shippingCost)}</span>
+                <span>{shippingCost === 0 ? '0 ₽' : formatPrice(shippingCost)}</span>
               </div>
               {shippingCost > 0 && (
                 <div className="text-[10px] text-[#666666]">
