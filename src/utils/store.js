@@ -149,8 +149,126 @@ export const reconcileCartWithProducts = (cartItems, serverProducts) => {
   return { nextCart, removedNames, priceUpdated };
 };
 
+// Fast edge-connected studio background removal (preserves inner whites/logos)
+function removeStudioBackground(ctx, width, height) {
+  const imgData = ctx.getImageData(0, 0, width, height);
+  const data = imgData.data;
+  const total = width * height;
+  if (total === 0) return;
+
+  // Sample border pixels to find dominant studio background color
+  const samples = [];
+  const stepX = Math.max(1, Math.floor(width / 24));
+  const stepY = Math.max(1, Math.floor(height / 24));
+  for (let x = 0; x < width; x += stepX) {
+    samples.push(x * 4, ((height - 1) * width + x) * 4);
+  }
+  for (let y = 0; y < height; y += stepY) {
+    samples.push((y * width) * 4, (y * width + (width - 1)) * 4);
+  }
+
+  let sumR = 0, sumG = 0, sumB = 0, cnt = 0;
+  for (const idx of samples) {
+    if (data[idx + 3] < 200) continue;
+    sumR += data[idx];
+    sumG += data[idx + 1];
+    sumB += data[idx + 2];
+    cnt++;
+  }
+  if (cnt === 0) return;
+
+  const bgR = sumR / cnt;
+  const bgG = sumG / cnt;
+  const bgB = sumB / cnt;
+
+  // Verify the border is reasonably uniform (studio backdrop) so we don't ruin busy real-world photos
+  let closeCount = 0;
+  for (const idx of samples) {
+    const dr = data[idx] - bgR;
+    const dg = data[idx + 1] - bgG;
+    const db = data[idx + 2] - bgB;
+    if (Math.sqrt(dr * dr + dg * dg + db * db) < 42) closeCount++;
+  }
+  if (closeCount / samples.length < 0.55) return;
+
+  const hardThresh = 32;
+  const softThresh = 54;
+  const visited = new Uint8Array(total);
+  const isBg = new Uint8Array(total);
+  const queue = new Int32Array(total);
+  let head = 0;
+  let tail = 0;
+
+  const colorDist = (pIdx) => {
+    const o = pIdx * 4;
+    if (data[o + 3] < 40) return 0;
+    const dr = data[o] - bgR;
+    const dg = data[o + 1] - bgG;
+    const db = data[o + 2] - bgB;
+    return Math.sqrt(dr * dr + dg * dg + db * db);
+  };
+
+  const pushIfBg = (pIdx) => {
+    if (visited[pIdx]) return;
+    visited[pIdx] = 1;
+    if (colorDist(pIdx) <= hardThresh) {
+      isBg[pIdx] = 1;
+      queue[tail++] = pIdx;
+    }
+  };
+
+  for (let x = 0; x < width; x++) {
+    pushIfBg(x);
+    pushIfBg((height - 1) * width + x);
+  }
+  for (let y = 1; y < height - 1; y++) {
+    pushIfBg(y * width);
+    pushIfBg(y * width + (width - 1));
+  }
+
+  while (head < tail) {
+    const p = queue[head++];
+    const x = p % width;
+    const y = (p - x) / width;
+    if (x > 0) pushIfBg(p - 1);
+    if (x + 1 < width) pushIfBg(p + 1);
+    if (y > 0) pushIfBg(p - width);
+    if (y + 1 < height) pushIfBg(p + width);
+  }
+
+  // Clear background + 1px smooth anti-aliased feather on boundary
+  for (let i = 0; i < total; i++) {
+    const o = i * 4;
+    if (isBg[i]) {
+      data[o + 3] = 0;
+      continue;
+    }
+    const x = i % width;
+    const y = (i - x) / width;
+    const touchesBg =
+      (x > 0 && isBg[i - 1]) ||
+      (x + 1 < width && isBg[i + 1]) ||
+      (y > 0 && isBg[i - width]) ||
+      (y + 1 < height && isBg[i + width]);
+    if (touchesBg) {
+      const dist = colorDist(i);
+      if (dist < softThresh) {
+        const factor = Math.max(0, Math.min(1, (dist - hardThresh) / (softThresh - hardThresh)));
+        data[o + 3] = Math.round(data[o + 3] * factor);
+      }
+    }
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+}
+
 // Compresses uploaded photos cleanly (prefers smaller WebP over JPEG)
-export const compressImageFile = (file, maxDimension = 680, quality = 0.7) => {
+export const compressImageFile = (
+  file,
+  maxDimension = 680,
+  quality = 0.7,
+  { removeBackground = false } = {}
+) => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (event) => {
@@ -171,11 +289,18 @@ export const compressImageFile = (file, maxDimension = 680, quality = 0.7) => {
         canvas.height = height;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, width, height);
+        if (removeBackground) {
+          removeStudioBackground(ctx, width, height);
+        }
         const webpData = canvas.toDataURL('image/webp', quality);
         if (webpData.startsWith('data:image/webp')) {
           resolve(webpData);
         } else {
-          resolve(canvas.toDataURL('image/jpeg', quality));
+          resolve(
+            removeBackground
+              ? canvas.toDataURL('image/png')
+              : canvas.toDataURL('image/jpeg', quality)
+          );
         }
       };
       img.onerror = reject;

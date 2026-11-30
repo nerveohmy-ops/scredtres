@@ -179,8 +179,11 @@ export default function AdminPanel({
     if (files.length === 0) return;
 
     setIsCompressing(true);
+    const shouldRemoveBg = editingProduct.availability === 'pre_order';
     try {
-      const compressed = await Promise.all(files.map((f) => compressImageFile(f)));
+      const compressed = await Promise.all(
+        files.map((f) => compressImageFile(f, 680, 0.7, { removeBackground: shouldRemoveBg }))
+      );
       setEditingProduct((prev) => ({
         ...prev,
         images: [...prev.images, ...compressed]
@@ -834,6 +837,11 @@ export default function AdminPanel({
                     />
                   </label>
                 </div>
+                <p className="text-[10px] text-[#666666]">
+                  {editingProduct.availability === 'pre_order'
+                    ? 'Для «Под заказ» однотонный фон удаляется автоматически при загрузке.'
+                    : 'Для «В наличии» фото загружаются с исходным фоном без изменений.'}
+                </p>
 
                 {editingProduct.images.length > 0 && (
                   <div className="flex gap-2 overflow-x-auto py-1">
