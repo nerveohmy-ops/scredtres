@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Plus,
   Pencil,
@@ -84,6 +84,30 @@ export default function AdminPanel({
   const [productSearchQuery, setProductSearchQuery] = useState('');
   const [productAvailFilter, setProductAvailFilter] = useState('all');
   const [productVisibleCount, setProductVisibleCount] = useState(30);
+  const [confirmDeleteKey, setConfirmDeleteKey] = useState(null);
+  const deleteCooldownUntilRef = useRef(0);
+
+  useEffect(() => {
+    if (!confirmDeleteKey) return undefined;
+    const timer = setTimeout(() => setConfirmDeleteKey(null), 3500);
+    return () => clearTimeout(timer);
+  }, [confirmDeleteKey]);
+
+  const handleRequestDelete = (key, onConfirm) => {
+    const now = Date.now();
+    if (now < deleteCooldownUntilRef.current) return;
+
+    if (confirmDeleteKey !== key) {
+      haptic.light();
+      setConfirmDeleteKey(key);
+      return;
+    }
+
+    deleteCooldownUntilRef.current = now + 500;
+    setConfirmDeleteKey(null);
+    haptic.medium();
+    onConfirm();
+  };
 
   // Info / Support answer editor state
   const [editingInfo, setEditingInfo] = useState(null);
@@ -737,14 +761,23 @@ export default function AdminPanel({
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
                           <button
-                            onClick={() => {
-                              haptic.medium();
-                              onDeleteProduct(p.id);
-                            }}
-                            aria-label="Удалить"
-                            className="w-8 h-8 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#aaaaaa] hover:text-white cursor-pointer transition-colors"
+                            type="button"
+                            onClick={() => handleRequestDelete(`product:${p.id}`, () => onDeleteProduct(p.id))}
+                            aria-label={confirmDeleteKey === `product:${p.id}` ? 'Подтвердить удаление' : 'Удалить'}
+                            className={`h-8 rounded-full border flex items-center justify-center cursor-pointer transition-all ${
+                              confirmDeleteKey === `product:${p.id}`
+                                ? 'px-2.5 gap-1 bg-red-500/20 border-red-500 text-red-400 text-[11px] font-semibold'
+                                : 'w-8 border-[#222222] hover:border-white text-[#aaaaaa] hover:text-white'
+                            }`}
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            {confirmDeleteKey === `product:${p.id}` ? (
+                              <>
+                                <Check className="w-3 h-3" />
+                                <span>Удалить</span>
+                              </>
+                            ) : (
+                              <Trash2 className="w-3.5 h-3.5" />
+                            )}
                           </button>
                         </div>
                       </div>
@@ -1103,13 +1136,23 @@ export default function AdminPanel({
                         <Pencil className="w-3 h-3" />
                       </button>
                       <button
-                        onClick={() => {
-                          haptic.medium();
-                          onDeleteInfoItem(item.id);
-                        }}
-                        className="w-7 h-7 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#aaaaaa] hover:text-white cursor-pointer"
+                        type="button"
+                        onClick={() => handleRequestDelete(`info:${item.id}`, () => onDeleteInfoItem(item.id))}
+                        aria-label={confirmDeleteKey === `info:${item.id}` ? 'Подтвердить удаление' : 'Удалить'}
+                        className={`h-7 rounded-full border flex items-center justify-center cursor-pointer transition-all ${
+                          confirmDeleteKey === `info:${item.id}`
+                            ? 'px-2.5 gap-1 bg-red-500/20 border-red-500 text-red-400 text-[10px] font-semibold'
+                            : 'w-7 border-[#222222] hover:border-white text-[#aaaaaa] hover:text-white'
+                        }`}
                       >
-                        <Trash2 className="w-3 h-3" />
+                        {confirmDeleteKey === `info:${item.id}` ? (
+                          <>
+                            <Check className="w-3 h-3" />
+                            <span>Удалить</span>
+                          </>
+                        ) : (
+                          <Trash2 className="w-3 h-3" />
+                        )}
                       </button>
                     </div>
                   </div>
@@ -1278,13 +1321,23 @@ export default function AdminPanel({
                         </span>
                         {isOwner && (
                           <button
-                            onClick={() => {
-                              haptic.medium();
-                              onDeleteOrder(order.orderId);
-                            }}
-                            className="w-7 h-7 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#777777] hover:text-white cursor-pointer"
+                            type="button"
+                            onClick={() => handleRequestDelete(`order:${order.orderId}`, () => onDeleteOrder(order.orderId))}
+                            aria-label={confirmDeleteKey === `order:${order.orderId}` ? 'Подтвердить удаление' : 'Удалить заказ'}
+                            className={`h-7 rounded-full border flex items-center justify-center cursor-pointer transition-all ${
+                              confirmDeleteKey === `order:${order.orderId}`
+                                ? 'px-2.5 gap-1 bg-red-500/20 border-red-500 text-red-400 text-[10px] font-semibold'
+                                : 'w-7 border-[#222222] hover:border-white text-[#777777] hover:text-white'
+                            }`}
                           >
-                            <Trash2 className="w-3 h-3" />
+                            {confirmDeleteKey === `order:${order.orderId}` ? (
+                              <>
+                                <Check className="w-3 h-3" />
+                                <span>Удалить</span>
+                              </>
+                            ) : (
+                              <Trash2 className="w-3 h-3" />
+                            )}
                           </button>
                         )}
                       </div>
@@ -1748,15 +1801,31 @@ export default function AdminPanel({
                             </button>
                             <button
                               type="button"
-                              onClick={() => {
-                                haptic.light();
-                                if (editingPromoCode === p.code) resetPromoForm();
-                                onDeletePromo(p.code);
-                              }}
-                              aria-label={`Удалить промокод ${p.code}`}
-                              className="w-7 h-7 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#777777] hover:text-white cursor-pointer"
+                              onClick={() =>
+                                handleRequestDelete(`promo:${p.code}`, () => {
+                                  if (editingPromoCode === p.code) resetPromoForm();
+                                  onDeletePromo(p.code);
+                                })
+                              }
+                              aria-label={
+                                confirmDeleteKey === `promo:${p.code}`
+                                  ? `Подтвердить удаление промокода ${p.code}`
+                                  : `Удалить промокод ${p.code}`
+                              }
+                              className={`h-7 rounded-full border flex items-center justify-center cursor-pointer transition-all ${
+                                confirmDeleteKey === `promo:${p.code}`
+                                  ? 'px-2.5 gap-1 bg-red-500/20 border-red-500 text-red-400 text-[10px] font-semibold'
+                                  : 'w-7 border-[#222222] hover:border-white text-[#777777] hover:text-white'
+                              }`}
                             >
-                              <Trash2 className="w-3 h-3" />
+                              {confirmDeleteKey === `promo:${p.code}` ? (
+                                <>
+                                  <Check className="w-3 h-3" />
+                                  <span>Удалить</span>
+                                </>
+                              ) : (
+                                <Trash2 className="w-3 h-3" />
+                              )}
                             </button>
                           </>
                         )}

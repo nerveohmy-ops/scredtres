@@ -577,6 +577,8 @@ export default function App() {
   };
 
   // Admin / Support CRUD Actions (writes to Turso via /api/admin when configured)
+  const inFlightDeletesRef = useRef(new Set());
+
   const runAdminMutation = async (action, payload, applyLocal) => {
     if (!dbConfigured) {
       applyLocal();
@@ -593,6 +595,33 @@ export default function App() {
       const message = err.message || 'Ошибка синхронизации с базой данных';
       setSyncError(message);
       return { ok: false, error: message };
+    }
+  };
+
+  const runOptimisticDelete = async (lockKey, action, payload, applyLocal, rollbackLocal) => {
+    if (inFlightDeletesRef.current.has(lockKey)) {
+      return { ok: false, error: 'Удаление уже выполняется' };
+    }
+    inFlightDeletesRef.current.add(lockKey);
+    applyLocal();
+
+    if (!dbConfigured) {
+      inFlightDeletesRef.current.delete(lockKey);
+      return { ok: true };
+    }
+
+    try {
+      setSyncError('');
+      await sendAdminAction(action, payload);
+      return { ok: true };
+    } catch (err) {
+      rollbackLocal();
+      haptic.error();
+      const message = err.message || 'Ошибка синхронизации с базой данных';
+      setSyncError(message);
+      return { ok: false, error: message };
+    } finally {
+      inFlightDeletesRef.current.delete(lockKey);
     }
   };
 
@@ -681,12 +710,46 @@ export default function App() {
       );
     });
 
-  const handleDeleteProduct = (productId) =>
-    runAdminMutation('delete_product', { productId }, () => {
-      setProducts((prev) => prev.filter((p) => p.id !== productId));
-      setFavorites((prev) => prev.filter((id) => id !== productId));
-      setCart((prev) => prev.filter((item) => item.product.id !== productId));
-    });
+  const handleDeleteProduct = (productId) => {
+    const removedIndex = products.findIndex((p) => p.id === productId);
+    const removedProduct = removedIndex >= 0 ? products[removedIndex] : null;
+    const wasFavorite = favorites.includes(productId);
+    const removedCartItems = cart.filter((item) => item.product.id === productId);
+
+    return runOptimisticDelete(
+      `product:${productId}`,
+      'delete_product',
+      { productId },
+      () => {
+        setProducts((prev) => prev.filter((p) => p.id !== productId));
+        setFavorites((prev) => prev.filter((id) => id !== productId));
+        setCart((prev) => prev.filter((item) => item.product.id !== productId));
+      },
+      () => {
+        if (removedProduct) {
+          setProducts((prev) => {
+            if (prev.some((p) => p.id === productId)) return prev;
+            const next = [...prev];
+            const insertAt = removedIndex >= 0 && removedIndex <= next.length ? removedIndex : 0;
+            next.splice(insertAt, 0, removedProduct);
+            return next;
+          });
+        }
+        if (wasFavorite) {
+          setFavorites((prev) => (prev.includes(productId) ? prev : [...prev, productId]));
+        }
+        if (removedCartItems.length > 0) {
+          setCart((prev) => {
+            const existingKeys = new Set(prev.map((item) => `${item.product.id}:${item.size}`));
+            const toRestore = removedCartItems.filter(
+              (item) => !existingKeys.has(`${item.product.id}:${item.size}`)
+            );
+            return toRestore.length > 0 ? [...prev, ...toRestore] : prev;
+          });
+        }
+      }
+    );
+  };
 
   const handleSaveInfoItem = (item) =>
     runAdminMutation('save_info', item, () => {
@@ -699,10 +762,28 @@ export default function App() {
       });
     });
 
-  const handleDeleteInfoItem = (itemId) =>
-    runAdminMutation('delete_info', { itemId }, () => {
-      setInfoItems((prev) => prev.filter((i) => i.id !== itemId));
-    });
+  const handleDeleteInfoItem = (itemId) => {
+    const removedIndex = infoItems.findIndex((i) => i.id === itemId);
+    const removedItem = removedIndex >= 0 ? infoItems[removedIndex] : null;
+    return runOptimisticDelete(
+      `info:${itemId}`,
+      'delete_info',
+      { itemId },
+      () => {
+        setInfoItems((prev) => prev.filter((i) => i.id !== itemId));
+      },
+      () => {
+        if (!removedItem) return;
+        setInfoItems((prev) => {
+          if (prev.some((i) => i.id === itemId)) return prev;
+          const next = [...prev];
+          const insertAt = removedIndex >= 0 && removedIndex <= next.length ? removedIndex : 0;
+          next.splice(insertAt, 0, removedItem);
+          return next;
+        });
+      }
+    );
+  };
 
   const handleUpdateOrder = (orderId, patch) =>
     runAdminMutation('update_order', { orderId, patch }, () => {
@@ -711,10 +792,28 @@ export default function App() {
       );
     });
 
-  const handleDeleteOrder = (orderId) =>
-    runAdminMutation('delete_order', { orderId }, () => {
-      setOrders((prev) => prev.filter((o) => o.orderId !== orderId));
-    });
+  const handleDeleteOrder = (orderId) => {
+    const removedIndex = orders.findIndex((o) => o.orderId === orderId);
+    const removedOrder = removedIndex >= 0 ? orders[removedIndex] : null;
+    return runOptimisticDelete(
+      `order:${orderId}`,
+      'delete_order',
+      { orderId },
+      () => {
+        setOrders((prev) => prev.filter((o) => o.orderId !== orderId));
+      },
+      () => {
+        if (!removedOrder) return;
+        setOrders((prev) => {
+          if (prev.some((o) => o.orderId === orderId)) return prev;
+          const next = [...prev];
+          const insertAt = removedIndex >= 0 && removedIndex <= next.length ? removedIndex : 0;
+          next.splice(insertAt, 0, removedOrder);
+          return next;
+        });
+      }
+    );
+  };
 
   const handleAddPromo = (promo) =>
     runAdminMutation('add_promo', promo, () => {
@@ -725,14 +824,33 @@ export default function App() {
       });
     });
 
-  const handleDeletePromo = (code) =>
-    runAdminMutation('delete_promo', { code }, () => {
-      setPromos((prev) => {
-        const next = prev.filter((p) => p.code !== code);
-        setHasPromosServer(next.length > 0);
-        return next;
-      });
-    });
+  const handleDeletePromo = (code) => {
+    const removedIndex = promos.findIndex((p) => p.code === code);
+    const removedPromo = removedIndex >= 0 ? promos[removedIndex] : null;
+    return runOptimisticDelete(
+      `promo:${code}`,
+      'delete_promo',
+      { code },
+      () => {
+        setPromos((prev) => {
+          const next = prev.filter((p) => p.code !== code);
+          setHasPromosServer(next.length > 0);
+          return next;
+        });
+      },
+      () => {
+        if (!removedPromo) return;
+        setPromos((prev) => {
+          if (prev.some((p) => p.code === code)) return prev;
+          const next = [...prev];
+          const insertAt = removedIndex >= 0 && removedIndex <= next.length ? removedIndex : 0;
+          next.splice(insertAt, 0, removedPromo);
+          setHasPromosServer(true);
+          return next;
+        });
+      }
+    );
+  };
 
   const handleSaveSettings = (nextSettings) =>
     runAdminMutation('save_settings', nextSettings, () => {
