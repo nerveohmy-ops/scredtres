@@ -6,7 +6,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -20,7 +20,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL  Цена указана с учетом доставки из Китая( уже посчитана в стоимость товара ). Срок доставки от 5 до 15 дней (данные сроки являются приблизительными).  Заказ /  Вопрос: 💬Danya Dybriansik💬  ❤️‍🔥ОТЗЫВЫ…"
     ],
     "createdAt": "2026-11-21T14:33:04+00:00"
@@ -31,7 +31,7 @@ export const SEED_PRODUCTS = [
     "brand": "Maison Margiela",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 11090,
     "oldPrice": null,
     "sizes": [
@@ -47,7 +47,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 39 - 44"
     ],
     "createdAt": "2026-11-21T14:27:19+00:00"
@@ -58,7 +58,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3290,
     "oldPrice": null,
     "sizes": [
@@ -72,7 +72,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-11-10T15:36:08+00:00"
@@ -83,7 +83,7 @@ export const SEED_PRODUCTS = [
     "brand": "Grailz Project",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5990,
     "oldPrice": null,
     "sizes": [
@@ -96,7 +96,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-11-10T15:35:01+00:00"
@@ -107,7 +107,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 7390,
     "oldPrice": null,
     "sizes": [
@@ -126,7 +126,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 38 - 46"
     ],
     "createdAt": "2026-11-10T15:35:01+00:00"
@@ -137,7 +137,7 @@ export const SEED_PRODUCTS = [
     "brand": "Timberland",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5590,
     "oldPrice": null,
     "sizes": [
@@ -148,7 +148,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 35.5 - 47.5"
     ],
     "createdAt": "2026-11-10T15:35:01+00:00"
@@ -159,7 +159,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4690,
     "oldPrice": null,
     "sizes": [
@@ -181,7 +181,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 35 - 46"
     ],
     "createdAt": "2026-11-10T15:35:01+00:00"
@@ -192,7 +192,7 @@ export const SEED_PRODUCTS = [
     "brand": "Jaded London",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 8290,
     "oldPrice": null,
     "sizes": [
@@ -205,7 +205,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-10-26T02:20:15+00:00"
@@ -216,7 +216,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6990,
     "oldPrice": null,
     "sizes": [
@@ -229,7 +229,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-10-26T02:20:15+00:00"
@@ -240,7 +240,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 11590,
     "oldPrice": null,
     "sizes": [
@@ -253,7 +253,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-10-26T02:20:15+00:00"
@@ -264,7 +264,7 @@ export const SEED_PRODUCTS = [
     "brand": "Dior",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 13290,
     "oldPrice": null,
     "sizes": [
@@ -281,7 +281,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 44 - 50"
     ],
     "createdAt": "2026-10-26T02:20:15+00:00"
@@ -292,7 +292,7 @@ export const SEED_PRODUCTS = [
     "brand": "UCANTBELIKEME",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 9990,
     "oldPrice": null,
     "sizes": [
@@ -305,7 +305,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 0 - 2"
     ],
     "createdAt": "2026-10-26T02:20:15+00:00"
@@ -316,7 +316,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -329,7 +329,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-10-26T02:20:15+00:00"
@@ -340,7 +340,7 @@ export const SEED_PRODUCTS = [
     "brand": "Givenchy",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5190,
     "oldPrice": null,
     "sizes": [
@@ -351,7 +351,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-10-26T02:20:15+00:00"
@@ -362,7 +362,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -376,7 +376,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-10-26T02:20:15+00:00"
@@ -387,7 +387,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3890,
     "oldPrice": null,
     "sizes": [
@@ -400,7 +400,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-10-05T14:29:21+00:00"
@@ -411,7 +411,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 7290,
     "oldPrice": null,
     "sizes": [
@@ -424,7 +424,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 1 - 3"
     ],
     "createdAt": "2026-09-30T14:30:01+00:00"
@@ -435,7 +435,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5390,
     "oldPrice": null,
     "sizes": [
@@ -448,7 +448,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 1 - 3"
     ],
     "createdAt": "2026-09-30T14:30:01+00:00"
@@ -459,7 +459,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5590,
     "oldPrice": null,
     "sizes": [
@@ -473,7 +473,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-09-30T14:30:01+00:00"
@@ -484,7 +484,7 @@ export const SEED_PRODUCTS = [
     "brand": "14th Addiction",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5490,
     "oldPrice": null,
     "sizes": [
@@ -498,7 +498,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-09-30T14:30:01+00:00"
@@ -509,7 +509,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5890,
     "oldPrice": null,
     "sizes": [
@@ -522,7 +522,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-09-30T14:30:01+00:00"
@@ -533,7 +533,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5290,
     "oldPrice": null,
     "sizes": [
@@ -555,7 +555,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 35 - 46"
     ],
     "createdAt": "2026-09-23T13:18:54+00:00"
@@ -566,7 +566,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1890,
     "oldPrice": null,
     "sizes": [
@@ -579,7 +579,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-09-07T16:01:27+00:00"
@@ -590,7 +590,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2390,
     "oldPrice": null,
     "sizes": [
@@ -603,7 +603,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-09-07T16:01:27+00:00"
@@ -614,7 +614,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 7890,
     "oldPrice": null,
     "sizes": [
@@ -636,7 +636,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 35 - 46"
     ],
     "createdAt": "2026-09-07T16:01:27+00:00"
@@ -647,7 +647,7 @@ export const SEED_PRODUCTS = [
     "brand": "New Rock",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4690,
     "oldPrice": null,
     "sizes": [
@@ -664,7 +664,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 35 - 41"
     ],
     "createdAt": "2026-09-07T16:01:27+00:00"
@@ -675,7 +675,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 9290,
     "oldPrice": null,
     "sizes": [
@@ -692,7 +692,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 40 - 46"
     ],
     "createdAt": "2026-09-07T16:01:27+00:00"
@@ -703,7 +703,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 7890,
     "oldPrice": null,
     "sizes": [
@@ -716,7 +716,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-09-02T13:41:22+00:00"
@@ -727,7 +727,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -741,7 +741,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-09-02T13:41:22+00:00"
@@ -752,7 +752,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3890,
     "oldPrice": null,
     "sizes": [
@@ -766,7 +766,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 1 - 4"
     ],
     "createdAt": "2026-09-02T13:41:22+00:00"
@@ -777,7 +777,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -793,7 +793,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - 3XL"
     ],
     "createdAt": "2026-09-02T13:41:22+00:00"
@@ -804,7 +804,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4690,
     "oldPrice": null,
     "sizes": [
@@ -818,7 +818,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - 2XL"
     ],
     "createdAt": "2026-09-02T13:41:22+00:00"
@@ -829,7 +829,7 @@ export const SEED_PRODUCTS = [
     "brand": "Tornado Mart",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3890,
     "oldPrice": null,
     "sizes": [
@@ -843,7 +843,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-09-02T13:41:22+00:00"
@@ -854,7 +854,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3590,
     "oldPrice": null,
     "sizes": [
@@ -868,7 +868,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-09-02T13:41:22+00:00"
@@ -879,7 +879,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -892,7 +892,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-09-02T13:41:22+00:00"
@@ -903,7 +903,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5690,
     "oldPrice": null,
     "sizes": [
@@ -917,7 +917,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-08-06T13:20:52+00:00"
@@ -928,7 +928,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5290,
     "oldPrice": null,
     "sizes": [
@@ -942,7 +942,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-08-06T13:19:20+00:00"
@@ -953,7 +953,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5290,
     "oldPrice": null,
     "sizes": [
@@ -967,7 +967,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-08-06T13:18:24+00:00"
@@ -978,7 +978,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 7890,
     "oldPrice": null,
     "sizes": [
@@ -992,7 +992,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-08-06T13:16:33+00:00"
@@ -1003,7 +1003,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5490,
     "oldPrice": null,
     "sizes": [
@@ -1017,7 +1017,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-08-06T13:16:30+00:00"
@@ -1028,7 +1028,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -1042,7 +1042,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-08-06T13:14:59+00:00"
@@ -1053,7 +1053,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -1067,7 +1067,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-08-06T13:14:14+00:00"
@@ -1078,7 +1078,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6490,
     "oldPrice": null,
     "sizes": [
@@ -1092,7 +1092,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-08-06T13:12:47+00:00"
@@ -1103,7 +1103,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5890,
     "oldPrice": null,
     "sizes": [
@@ -1116,7 +1116,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-08-06T13:08:19+00:00"
@@ -1127,7 +1127,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6290,
     "oldPrice": null,
     "sizes": [
@@ -1140,7 +1140,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-08-06T13:06:38+00:00"
@@ -1151,7 +1151,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6290,
     "oldPrice": null,
     "sizes": [
@@ -1164,7 +1164,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-08-06T13:06:00+00:00"
@@ -1175,7 +1175,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6290,
     "oldPrice": null,
     "sizes": [
@@ -1188,7 +1188,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-08-06T13:04:52+00:00"
@@ -1199,7 +1199,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 8990,
     "oldPrice": null,
     "sizes": [
@@ -1210,7 +1210,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-07-24T11:49:58+00:00"
@@ -1221,7 +1221,7 @@ export const SEED_PRODUCTS = [
     "brand": "Maison Margiela",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6590,
     "oldPrice": null,
     "sizes": [
@@ -1232,7 +1232,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 41"
     ],
     "createdAt": "2026-07-24T11:48:00+00:00"
@@ -1243,7 +1243,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4490,
     "oldPrice": null,
     "sizes": [
@@ -1254,7 +1254,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M"
     ],
     "createdAt": "2026-07-24T11:42:25+00:00"
@@ -1265,7 +1265,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2690,
     "oldPrice": null,
     "sizes": [
@@ -1276,7 +1276,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: XL"
     ],
     "createdAt": "2026-07-24T11:40:30+00:00"
@@ -1287,7 +1287,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 7390,
     "oldPrice": null,
     "sizes": [
@@ -1301,7 +1301,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-07-17T13:29:46+00:00"
@@ -1312,7 +1312,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3290,
     "oldPrice": null,
     "sizes": [
@@ -1325,7 +1325,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-17T13:04:54+00:00"
@@ -1336,7 +1336,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3390,
     "oldPrice": null,
     "sizes": [
@@ -1349,7 +1349,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-17T13:04:05+00:00"
@@ -1360,7 +1360,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3390,
     "oldPrice": null,
     "sizes": [
@@ -1373,7 +1373,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-17T13:02:50+00:00"
@@ -1384,7 +1384,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3190,
     "oldPrice": null,
     "sizes": [
@@ -1397,7 +1397,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-17T13:02:10+00:00"
@@ -1408,7 +1408,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3290,
     "oldPrice": null,
     "sizes": [
@@ -1421,7 +1421,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-17T13:01:39+00:00"
@@ -1432,7 +1432,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1890,
     "oldPrice": null,
     "sizes": [
@@ -1445,7 +1445,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-17T12:59:03+00:00"
@@ -1456,7 +1456,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1890,
     "oldPrice": null,
     "sizes": [
@@ -1469,7 +1469,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-17T12:58:48+00:00"
@@ -1480,7 +1480,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3390,
     "oldPrice": null,
     "sizes": [
@@ -1493,7 +1493,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-17T12:52:40+00:00"
@@ -1504,7 +1504,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 29990,
     "oldPrice": null,
     "sizes": [
@@ -1515,7 +1515,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 43"
     ],
     "createdAt": "2026-07-14T10:20:59+00:00"
@@ -1526,7 +1526,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -1539,7 +1539,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-14T10:19:44+00:00"
@@ -1550,7 +1550,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -1563,7 +1563,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-14T10:17:11+00:00"
@@ -1574,7 +1574,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1490,
     "oldPrice": null,
     "sizes": [
@@ -1586,7 +1586,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-07-09T13:32:49+00:00"
@@ -1597,7 +1597,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2090,
     "oldPrice": null,
     "sizes": [
@@ -1610,7 +1610,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-09T13:32:49+00:00"
@@ -1621,7 +1621,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -1634,7 +1634,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-09T13:32:15+00:00"
@@ -1645,7 +1645,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -1658,7 +1658,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-09T13:32:15+00:00"
@@ -1669,7 +1669,7 @@ export const SEED_PRODUCTS = [
     "brand": "No E Mosen",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2290,
     "oldPrice": null,
     "sizes": [
@@ -1683,7 +1683,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-07-05T11:31:26+00:00"
@@ -1694,7 +1694,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1890,
     "oldPrice": null,
     "sizes": [
@@ -1708,7 +1708,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-07-05T11:28:33+00:00"
@@ -1719,7 +1719,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 7860,
     "oldPrice": null,
     "sizes": [
@@ -1741,7 +1741,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 35 - 46"
     ],
     "createdAt": "2026-06-29T12:39:02+00:00"
@@ -1752,7 +1752,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2690,
     "oldPrice": null,
     "sizes": [
@@ -1765,7 +1765,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-06-24T16:23:13+00:00"
@@ -1776,7 +1776,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -1790,7 +1790,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-24T16:23:13+00:00"
@@ -1801,7 +1801,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3490,
     "oldPrice": null,
     "sizes": [
@@ -1814,7 +1814,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-06-24T16:23:13+00:00"
@@ -1825,7 +1825,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2490,
     "oldPrice": null,
     "sizes": [
@@ -1839,7 +1839,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-24T16:23:13+00:00"
@@ -1850,7 +1850,7 @@ export const SEED_PRODUCTS = [
     "brand": "No E Mosen",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4590,
     "oldPrice": null,
     "sizes": [
@@ -1865,7 +1865,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 0 - 4"
     ],
     "createdAt": "2026-06-24T16:23:13+00:00"
@@ -1876,7 +1876,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4490,
     "oldPrice": null,
     "sizes": [
@@ -1889,7 +1889,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - XL"
     ],
     "createdAt": "2026-06-24T16:23:13+00:00"
@@ -1900,7 +1900,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 9390,
     "oldPrice": null,
     "sizes": [
@@ -1913,7 +1913,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-06-24T16:23:13+00:00"
@@ -1924,7 +1924,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2690,
     "oldPrice": null,
     "sizes": [
@@ -1938,7 +1938,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-24T16:23:12+00:00"
@@ -1949,7 +1949,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4590,
     "oldPrice": null,
     "sizes": [
@@ -1963,7 +1963,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-14T13:21:11+00:00"
@@ -1974,7 +1974,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2690,
     "oldPrice": null,
     "sizes": [
@@ -1988,7 +1988,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-14T13:21:11+00:00"
@@ -1999,7 +1999,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4390,
     "oldPrice": null,
     "sizes": [
@@ -2013,7 +2013,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-14T13:21:11+00:00"
@@ -2024,7 +2024,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2690,
     "oldPrice": null,
     "sizes": [
@@ -2037,7 +2037,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-06-14T13:21:11+00:00"
@@ -2048,7 +2048,7 @@ export const SEED_PRODUCTS = [
     "brand": "Number Nine",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4690,
     "oldPrice": null,
     "sizes": [
@@ -2062,7 +2062,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-11T13:11:13+00:00"
@@ -2073,7 +2073,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5190,
     "oldPrice": null,
     "sizes": [
@@ -2094,7 +2094,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 36 - 46"
     ],
     "createdAt": "2026-06-10T15:12:28+00:00"
@@ -2105,7 +2105,7 @@ export const SEED_PRODUCTS = [
     "brand": "Grailz Project",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4390,
     "oldPrice": null,
     "sizes": [
@@ -2119,7 +2119,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-08T16:10:01+00:00"
@@ -2130,7 +2130,7 @@ export const SEED_PRODUCTS = [
     "brand": "Vivienne Westwood",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2890,
     "oldPrice": null,
     "sizes": [
@@ -2143,7 +2143,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-06-08T16:10:01+00:00"
@@ -2154,7 +2154,7 @@ export const SEED_PRODUCTS = [
     "brand": "Raf Simons",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2990,
     "oldPrice": null,
     "sizes": [
@@ -2168,7 +2168,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-08T16:10:01+00:00"
@@ -2179,7 +2179,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2690,
     "oldPrice": null,
     "sizes": [
@@ -2193,7 +2193,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-08T16:10:01+00:00"
@@ -2204,7 +2204,7 @@ export const SEED_PRODUCTS = [
     "brand": "Number Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2890,
     "oldPrice": null,
     "sizes": [
@@ -2218,7 +2218,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-08T16:10:01+00:00"
@@ -2229,7 +2229,7 @@ export const SEED_PRODUCTS = [
     "brand": "Number Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2990,
     "oldPrice": null,
     "sizes": [
@@ -2243,7 +2243,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-06-08T16:10:01+00:00"
@@ -2254,7 +2254,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -2274,7 +2274,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 36 - 45"
     ],
     "createdAt": "2026-05-31T18:22:06+00:00"
@@ -2285,7 +2285,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -2296,7 +2296,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 2XL"
     ],
     "createdAt": "2026-05-31T18:15:25+00:00"
@@ -2307,7 +2307,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3590,
     "oldPrice": null,
     "sizes": [
@@ -2318,7 +2318,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: XL"
     ],
     "createdAt": "2026-05-31T18:13:50+00:00"
@@ -2329,7 +2329,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -2340,7 +2340,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: XL"
     ],
     "createdAt": "2026-05-31T18:12:08+00:00"
@@ -2351,7 +2351,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -2362,7 +2362,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: XL"
     ],
     "createdAt": "2026-05-31T18:10:21+00:00"
@@ -2373,7 +2373,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1890,
     "oldPrice": null,
     "sizes": [
@@ -2386,7 +2386,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-05-23T04:57:11+00:00"
@@ -2397,7 +2397,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6490,
     "oldPrice": null,
     "sizes": [
@@ -2408,7 +2408,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 35x18x40"
     ],
     "createdAt": "2026-05-23T04:56:21+00:00"
@@ -2419,7 +2419,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5790,
     "oldPrice": null,
     "sizes": [
@@ -2433,7 +2433,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-05-23T04:22:56+00:00"
@@ -2444,7 +2444,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1890,
     "oldPrice": null,
     "sizes": [
@@ -2457,7 +2457,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-05-23T04:21:46+00:00"
@@ -2468,7 +2468,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -2481,7 +2481,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-05-23T04:20:38+00:00"
@@ -2492,7 +2492,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1890,
     "oldPrice": null,
     "sizes": [
@@ -2503,7 +2503,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-05-23T04:19:33+00:00"
@@ -2514,7 +2514,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 7590,
     "oldPrice": null,
     "sizes": [
@@ -2525,7 +2525,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-05-23T04:18:11+00:00"
@@ -2536,7 +2536,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1890,
     "oldPrice": null,
     "sizes": [
@@ -2549,7 +2549,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-05-22T17:32:10+00:00"
@@ -2560,7 +2560,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6490,
     "oldPrice": null,
     "sizes": [
@@ -2584,7 +2584,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 35 - 48"
     ],
     "createdAt": "2026-05-22T17:32:10+00:00"
@@ -2595,7 +2595,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2390,
     "oldPrice": null,
     "sizes": [
@@ -2608,7 +2608,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-05-22T17:32:10+00:00"
@@ -2619,7 +2619,7 @@ export const SEED_PRODUCTS = [
     "brand": "Number Nine",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3890,
     "oldPrice": null,
     "sizes": [
@@ -2633,7 +2633,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-05-22T17:32:10+00:00"
@@ -2644,7 +2644,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3590,
     "oldPrice": null,
     "sizes": [
@@ -2658,7 +2658,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-05-22T17:32:10+00:00"
@@ -2669,7 +2669,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2290,
     "oldPrice": null,
     "sizes": [
@@ -2682,7 +2682,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-05-22T17:32:10+00:00"
@@ -2693,7 +2693,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -2706,7 +2706,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - XL"
     ],
     "createdAt": "2026-05-13T15:39:16+00:00"
@@ -2717,7 +2717,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -2729,7 +2729,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - L"
     ],
     "createdAt": "2026-05-13T15:28:10+00:00"
@@ -2740,7 +2740,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2090,
     "oldPrice": null,
     "sizes": [
@@ -2751,7 +2751,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L"
     ],
     "createdAt": "2026-05-13T15:22:41+00:00"
@@ -2762,7 +2762,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4690,
     "oldPrice": null,
     "sizes": [
@@ -2773,7 +2773,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: XL"
     ],
     "createdAt": "2026-05-13T15:21:47+00:00"
@@ -2784,7 +2784,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4790,
     "oldPrice": null,
     "sizes": [
@@ -2797,7 +2797,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-26T13:38:34+00:00"
@@ -2808,7 +2808,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2090,
     "oldPrice": null,
     "sizes": [
@@ -2821,7 +2821,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-26T13:35:57+00:00"
@@ -2832,7 +2832,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2490,
     "oldPrice": null,
     "sizes": [
@@ -2843,7 +2843,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-04-26T13:33:59+00:00"
@@ -2854,7 +2854,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3290,
     "oldPrice": null,
     "sizes": [
@@ -2867,7 +2867,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -2878,7 +2878,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3390,
     "oldPrice": null,
     "sizes": [
@@ -2891,7 +2891,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -2902,7 +2902,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -2916,7 +2916,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -2927,7 +2927,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2490,
     "oldPrice": null,
     "sizes": [
@@ -2940,7 +2940,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -2951,7 +2951,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2490,
     "oldPrice": null,
     "sizes": [
@@ -2964,7 +2964,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -2975,7 +2975,7 @@ export const SEED_PRODUCTS = [
     "brand": "Number Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3290,
     "oldPrice": null,
     "sizes": [
@@ -2988,7 +2988,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - XL"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -2999,7 +2999,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3690,
     "oldPrice": null,
     "sizes": [
@@ -3012,7 +3012,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -3023,7 +3023,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3790,
     "oldPrice": null,
     "sizes": [
@@ -3036,7 +3036,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -3047,7 +3047,7 @@ export const SEED_PRODUCTS = [
     "brand": "14th Addiction",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3490,
     "oldPrice": null,
     "sizes": [
@@ -3061,7 +3061,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -3072,7 +3072,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4890,
     "oldPrice": null,
     "sizes": [
@@ -3085,7 +3085,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -3096,7 +3096,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3290,
     "oldPrice": null,
     "sizes": [
@@ -3110,7 +3110,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -3121,7 +3121,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 8490,
     "oldPrice": null,
     "sizes": [
@@ -3135,7 +3135,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-19T12:32:20+00:00"
@@ -3146,7 +3146,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -3160,7 +3160,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3171,7 +3171,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4290,
     "oldPrice": null,
     "sizes": [
@@ -3184,7 +3184,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3195,7 +3195,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3290,
     "oldPrice": null,
     "sizes": [
@@ -3208,7 +3208,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3219,7 +3219,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -3236,7 +3236,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 28 - 34"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3247,7 +3247,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4290,
     "oldPrice": null,
     "sizes": [
@@ -3260,7 +3260,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3271,7 +3271,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2990,
     "oldPrice": null,
     "sizes": [
@@ -3284,7 +3284,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3295,7 +3295,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -3309,7 +3309,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3320,7 +3320,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6490,
     "oldPrice": null,
     "sizes": [
@@ -3339,7 +3339,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 38 - 46"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3350,7 +3350,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -3364,7 +3364,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3375,7 +3375,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4190,
     "oldPrice": null,
     "sizes": [
@@ -3389,7 +3389,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3400,7 +3400,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -3414,7 +3414,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3425,7 +3425,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6490,
     "oldPrice": null,
     "sizes": [
@@ -3439,7 +3439,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3450,7 +3450,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4690,
     "oldPrice": null,
     "sizes": [
@@ -3464,7 +3464,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3475,7 +3475,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3490,
     "oldPrice": null,
     "sizes": [
@@ -3489,7 +3489,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-18T15:01:47+00:00"
@@ -3500,7 +3500,7 @@ export const SEED_PRODUCTS = [
     "brand": "Number Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2490,
     "oldPrice": null,
     "sizes": [
@@ -3511,7 +3511,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M"
     ],
     "createdAt": "2026-04-18T13:18:16+00:00"
@@ -3522,7 +3522,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5990,
     "oldPrice": null,
     "sizes": [
@@ -3533,7 +3533,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 39"
     ],
     "createdAt": "2026-04-13T11:07:43+00:00"
@@ -3544,7 +3544,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3490,
     "oldPrice": null,
     "sizes": [
@@ -3557,7 +3557,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-08T23:32:06+00:00"
@@ -3568,7 +3568,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2890,
     "oldPrice": null,
     "sizes": [
@@ -3582,7 +3582,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-04-08T23:31:06+00:00"
@@ -3593,7 +3593,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3590,
     "oldPrice": null,
     "sizes": [
@@ -3606,7 +3606,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-04-08T23:29:34+00:00"
@@ -3617,7 +3617,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4890,
     "oldPrice": null,
     "sizes": [
@@ -3630,7 +3630,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 1 - 3"
     ],
     "createdAt": "2026-04-08T23:28:09+00:00"
@@ -3641,7 +3641,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4490,
     "oldPrice": null,
     "sizes": [
@@ -3656,7 +3656,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - 2XL"
     ],
     "createdAt": "2026-04-08T23:22:09+00:00"
@@ -3667,7 +3667,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2990,
     "oldPrice": null,
     "sizes": [
@@ -3680,7 +3680,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - XL"
     ],
     "createdAt": "2026-03-31T00:31:58+00:00"
@@ -3691,7 +3691,7 @@ export const SEED_PRODUCTS = [
     "brand": "No E Mosen",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2990,
     "oldPrice": null,
     "sizes": [
@@ -3705,7 +3705,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-03-31T00:31:58+00:00"
@@ -3716,7 +3716,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3390,
     "oldPrice": null,
     "sizes": [
@@ -3730,7 +3730,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-03-31T00:31:58+00:00"
@@ -3741,7 +3741,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -3752,7 +3752,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-03-31T00:31:58+00:00"
@@ -3763,7 +3763,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 18990,
     "oldPrice": null,
     "sizes": [
@@ -3781,7 +3781,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 38 - 45"
     ],
     "createdAt": "2026-03-31T00:31:58+00:00"
@@ -3792,7 +3792,7 @@ export const SEED_PRODUCTS = [
     "brand": "If Six Was Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2690,
     "oldPrice": null,
     "sizes": [
@@ -3805,7 +3805,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-03-14T13:01:51+00:00"
@@ -3816,7 +3816,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3390,
     "oldPrice": null,
     "sizes": [
@@ -3830,7 +3830,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-03-14T13:01:51+00:00"
@@ -3841,7 +3841,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1390,
     "oldPrice": null,
     "sizes": [
@@ -3852,7 +3852,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-03-14T13:01:51+00:00"
@@ -3863,7 +3863,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5990,
     "oldPrice": null,
     "sizes": [
@@ -3876,7 +3876,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-03-14T13:01:51+00:00"
@@ -3887,7 +3887,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3690,
     "oldPrice": null,
     "sizes": [
@@ -3901,7 +3901,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-03-14T13:01:51+00:00"
@@ -3912,7 +3912,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2890,
     "oldPrice": null,
     "sizes": [
@@ -3925,7 +3925,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-03-14T13:01:51+00:00"
@@ -3936,7 +3936,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4690,
     "oldPrice": null,
     "sizes": [
@@ -3949,7 +3949,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-03-14T13:01:51+00:00"
@@ -3960,7 +3960,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -3974,7 +3974,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-03-14T13:01:51+00:00"
@@ -3985,7 +3985,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -4001,7 +4001,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - 3XL"
     ],
     "createdAt": "2026-02-02T14:57:03+00:00"
@@ -4012,7 +4012,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -4026,7 +4026,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-02-02T14:57:03+00:00"
@@ -4037,7 +4037,7 @@ export const SEED_PRODUCTS = [
     "brand": "Number Nine",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2190,
     "oldPrice": null,
     "sizes": [
@@ -4050,7 +4050,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-02-02T14:57:03+00:00"
@@ -4061,7 +4061,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4790,
     "oldPrice": null,
     "sizes": [
@@ -4075,7 +4075,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-02-02T14:57:03+00:00"
@@ -4086,7 +4086,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3790,
     "oldPrice": null,
     "sizes": [
@@ -4097,7 +4097,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 2XL"
     ],
     "createdAt": "2026-01-30T12:52:17+00:00"
@@ -4108,7 +4108,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -4119,7 +4119,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M"
     ],
     "createdAt": "2026-01-30T12:52:17+00:00"
@@ -4130,7 +4130,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4390,
     "oldPrice": null,
     "sizes": [
@@ -4141,7 +4141,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: XL"
     ],
     "createdAt": "2026-01-30T12:52:17+00:00"
@@ -4152,7 +4152,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -4163,7 +4163,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L"
     ],
     "createdAt": "2026-01-30T12:52:17+00:00"
@@ -4174,7 +4174,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4790,
     "oldPrice": null,
     "sizes": [
@@ -4185,7 +4185,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M"
     ],
     "createdAt": "2026-01-30T12:52:17+00:00"
@@ -4196,7 +4196,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4790,
     "oldPrice": null,
     "sizes": [
@@ -4207,7 +4207,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: XL"
     ],
     "createdAt": "2026-01-30T12:52:17+00:00"
@@ -4218,7 +4218,7 @@ export const SEED_PRODUCTS = [
     "brand": "Nike",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 9990,
     "oldPrice": null,
     "sizes": [
@@ -4229,7 +4229,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 44"
     ],
     "createdAt": "2026-01-30T12:52:17+00:00"
@@ -4240,7 +4240,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3590,
     "oldPrice": null,
     "sizes": [
@@ -4254,7 +4254,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-01-30T12:52:17+00:00"
@@ -4265,7 +4265,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -4278,7 +4278,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 1 - 3"
     ],
     "createdAt": "2026-01-30T12:52:17+00:00"
@@ -4289,7 +4289,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3490,
     "oldPrice": null,
     "sizes": [
@@ -4303,7 +4303,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - 2XL"
     ],
     "createdAt": "2026-01-30T12:52:17+00:00"
@@ -4314,7 +4314,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4290,
     "oldPrice": null,
     "sizes": [
@@ -4328,7 +4328,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - 2XL"
     ],
     "createdAt": "2026-01-30T12:52:16+00:00"
@@ -4339,7 +4339,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -4360,7 +4360,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 35 - 45"
     ],
     "createdAt": "2026-01-30T12:52:16+00:00"
@@ -4371,7 +4371,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2490,
     "oldPrice": null,
     "sizes": [
@@ -4385,7 +4385,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-01-30T12:52:16+00:00"
@@ -4396,7 +4396,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 12990,
     "oldPrice": null,
     "sizes": [
@@ -4410,7 +4410,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-01-30T12:52:16+00:00"
@@ -4421,7 +4421,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5290,
     "oldPrice": null,
     "sizes": [
@@ -4432,7 +4432,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-01-22T15:02:00+00:00"
@@ -4443,7 +4443,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -4457,7 +4457,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-01-22T14:59:24+00:00"
@@ -4468,7 +4468,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5590,
     "oldPrice": null,
     "sizes": [
@@ -4482,7 +4482,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-01-22T14:56:45+00:00"
@@ -4493,7 +4493,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5290,
     "oldPrice": null,
     "sizes": [
@@ -4507,7 +4507,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-01-22T14:54:42+00:00"
@@ -4518,7 +4518,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5290,
     "oldPrice": null,
     "sizes": [
@@ -4531,7 +4531,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-01-22T14:53:19+00:00"
@@ -4542,7 +4542,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3290,
     "oldPrice": null,
     "sizes": [
@@ -4556,7 +4556,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - 2XL"
     ],
     "createdAt": "2026-01-18T15:50:01+00:00"
@@ -4567,7 +4567,7 @@ export const SEED_PRODUCTS = [
     "brand": "Nike",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5290,
     "oldPrice": null,
     "sizes": [
@@ -4578,7 +4578,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 42.5"
     ],
     "createdAt": "2026-01-18T15:50:01+00:00"
@@ -4589,7 +4589,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3590,
     "oldPrice": null,
     "sizes": [
@@ -4610,7 +4610,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 35 - 45"
     ],
     "createdAt": "2026-01-18T15:50:01+00:00"
@@ -4621,7 +4621,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3690,
     "oldPrice": null,
     "sizes": [
@@ -4635,7 +4635,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2026-01-18T15:50:01+00:00"
@@ -4646,7 +4646,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4590,
     "oldPrice": null,
     "sizes": [
@@ -4661,7 +4661,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - 2XL"
     ],
     "createdAt": "2026-01-18T15:50:01+00:00"
@@ -4672,7 +4672,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2690,
     "oldPrice": null,
     "sizes": [
@@ -4688,7 +4688,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - 3XL"
     ],
     "createdAt": "2026-01-18T15:50:01+00:00"
@@ -4699,7 +4699,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -4712,7 +4712,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-01-15T15:11:37+00:00"
@@ -4723,7 +4723,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2790,
     "oldPrice": null,
     "sizes": [
@@ -4736,7 +4736,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-01-15T01:00:50+00:00"
@@ -4747,7 +4747,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -4760,7 +4760,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2026-01-15T01:00:50+00:00"
@@ -4771,7 +4771,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2190,
     "oldPrice": null,
     "sizes": [
@@ -4782,7 +4782,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-01-15T01:00:50+00:00"
@@ -4793,7 +4793,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -4804,7 +4804,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-01-15T01:00:50+00:00"
@@ -4815,7 +4815,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4590,
     "oldPrice": null,
     "sizes": [
@@ -4828,7 +4828,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - XL"
     ],
     "createdAt": "2026-01-15T01:00:01+00:00"
@@ -4839,7 +4839,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2990,
     "oldPrice": null,
     "sizes": [
@@ -4854,7 +4854,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - 2XL"
     ],
     "createdAt": "2026-01-11T18:02:26+00:00"
@@ -4865,7 +4865,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1790,
     "oldPrice": null,
     "sizes": [
@@ -4876,7 +4876,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-01-11T18:02:26+00:00"
@@ -4887,7 +4887,7 @@ export const SEED_PRODUCTS = [
     "brand": "Raf Simons",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5190,
     "oldPrice": null,
     "sizes": [
@@ -4906,7 +4906,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 37 - 45"
     ],
     "createdAt": "2026-01-11T18:02:26+00:00"
@@ -4917,7 +4917,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 790,
     "oldPrice": null,
     "sizes": [
@@ -4928,7 +4928,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2026-01-11T18:02:26+00:00"
@@ -4939,7 +4939,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2890,
     "oldPrice": null,
     "sizes": [
@@ -4955,7 +4955,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - 3XL"
     ],
     "createdAt": "2026-01-11T18:02:26+00:00"
@@ -4966,7 +4966,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1590,
     "oldPrice": null,
     "sizes": [
@@ -4981,7 +4981,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - 2XL"
     ],
     "createdAt": "2026-01-11T18:02:26+00:00"
@@ -4992,7 +4992,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3390,
     "oldPrice": null,
     "sizes": [
@@ -5007,7 +5007,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - 2XL"
     ],
     "createdAt": "2026-01-11T18:02:26+00:00"
@@ -5018,7 +5018,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3790,
     "oldPrice": null,
     "sizes": [
@@ -5032,7 +5032,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-12-29T17:41:59+00:00"
@@ -5043,7 +5043,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4590,
     "oldPrice": null,
     "sizes": [
@@ -5056,7 +5056,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-12-29T17:41:59+00:00"
@@ -5067,7 +5067,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5490,
     "oldPrice": null,
     "sizes": [
@@ -5080,7 +5080,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-12-29T17:41:59+00:00"
@@ -5091,7 +5091,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -5105,7 +5105,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-12-29T17:41:59+00:00"
@@ -5116,7 +5116,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4290,
     "oldPrice": null,
     "sizes": [
@@ -5130,7 +5130,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-12-29T17:41:59+00:00"
@@ -5141,7 +5141,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2890,
     "oldPrice": null,
     "sizes": [
@@ -5155,7 +5155,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-12-25T17:32:08+00:00"
@@ -5166,7 +5166,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -5180,7 +5180,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-12-25T17:32:08+00:00"
@@ -5191,7 +5191,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5990,
     "oldPrice": null,
     "sizes": [
@@ -5205,7 +5205,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-12-25T17:32:08+00:00"
@@ -5216,7 +5216,7 @@ export const SEED_PRODUCTS = [
     "brand": "Alexander Digenova",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6390,
     "oldPrice": null,
     "sizes": [
@@ -5229,7 +5229,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-12-25T17:32:08+00:00"
@@ -5240,7 +5240,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3390,
     "oldPrice": null,
     "sizes": [
@@ -5253,7 +5253,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-12-25T17:32:08+00:00"
@@ -5264,7 +5264,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4790,
     "oldPrice": null,
     "sizes": [
@@ -5277,7 +5277,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-12-25T17:19:13+00:00"
@@ -5288,7 +5288,7 @@ export const SEED_PRODUCTS = [
     "brand": "424",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 10990,
     "oldPrice": null,
     "sizes": [
@@ -5306,7 +5306,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 38 - 45"
     ],
     "createdAt": "2025-12-22T11:02:07+00:00"
@@ -5317,7 +5317,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1590,
     "oldPrice": null,
     "sizes": [
@@ -5330,7 +5330,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-12-22T10:57:18+00:00"
@@ -5341,7 +5341,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1790,
     "oldPrice": null,
     "sizes": [
@@ -5359,7 +5359,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - 6XL"
     ],
     "createdAt": "2025-12-22T10:54:18+00:00"
@@ -5370,7 +5370,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5490,
     "oldPrice": null,
     "sizes": [
@@ -5384,7 +5384,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-12-12T14:33:07+00:00"
@@ -5395,7 +5395,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -5409,7 +5409,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-12-12T14:33:07+00:00"
@@ -5420,7 +5420,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -5433,7 +5433,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-12-12T14:33:07+00:00"
@@ -5444,7 +5444,7 @@ export const SEED_PRODUCTS = [
     "brand": "Jaded London",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 7190,
     "oldPrice": null,
     "sizes": [
@@ -5457,7 +5457,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-12-12T14:33:07+00:00"
@@ -5468,7 +5468,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6290,
     "oldPrice": null,
     "sizes": [
@@ -5485,7 +5485,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 39 - 45"
     ],
     "createdAt": "2025-12-12T14:33:07+00:00"
@@ -5496,7 +5496,7 @@ export const SEED_PRODUCTS = [
     "brand": "Destroy Lonely",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3790,
     "oldPrice": null,
     "sizes": [
@@ -5510,7 +5510,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-12-05T06:02:31+00:00"
@@ -5521,7 +5521,7 @@ export const SEED_PRODUCTS = [
     "brand": "Playboicarti",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3790,
     "oldPrice": null,
     "sizes": [
@@ -5535,7 +5535,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-12-05T06:02:31+00:00"
@@ -5546,7 +5546,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6590,
     "oldPrice": null,
     "sizes": [
@@ -5559,7 +5559,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 1 - 3"
     ],
     "createdAt": "2025-12-05T06:02:31+00:00"
@@ -5570,7 +5570,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4790,
     "oldPrice": null,
     "sizes": [
@@ -5584,7 +5584,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - 2XL"
     ],
     "createdAt": "2025-12-05T06:02:31+00:00"
@@ -5595,7 +5595,7 @@ export const SEED_PRODUCTS = [
     "brand": "Argue Culture",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -5609,7 +5609,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - 2XL"
     ],
     "createdAt": "2025-12-05T06:02:31+00:00"
@@ -5620,7 +5620,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -5631,7 +5631,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2025-12-05T06:02:31+00:00"
@@ -5642,7 +5642,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5690,
     "oldPrice": null,
     "sizes": [
@@ -5655,7 +5655,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-12-03T14:00:03+00:00"
@@ -5666,7 +5666,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1890,
     "oldPrice": null,
     "sizes": [
@@ -5677,7 +5677,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2025-12-03T13:49:59+00:00"
@@ -5688,7 +5688,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2890,
     "oldPrice": null,
     "sizes": [
@@ -5704,7 +5704,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - 3XL"
     ],
     "createdAt": "2025-12-03T13:11:34+00:00"
@@ -5715,7 +5715,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3890,
     "oldPrice": null,
     "sizes": [
@@ -5728,7 +5728,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - XL"
     ],
     "createdAt": "2025-12-03T13:11:34+00:00"
@@ -5739,7 +5739,7 @@ export const SEED_PRODUCTS = [
     "brand": "Timberland",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -5758,7 +5758,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 36 - 44"
     ],
     "createdAt": "2025-12-03T04:00:54+00:00"
@@ -5769,7 +5769,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5990,
     "oldPrice": null,
     "sizes": [
@@ -5782,7 +5782,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-12-03T04:00:54+00:00"
@@ -5793,7 +5793,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1490,
     "oldPrice": null,
     "sizes": [
@@ -5804,7 +5804,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size"
     ],
     "createdAt": "2025-12-03T04:00:54+00:00"
@@ -5815,7 +5815,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3690,
     "oldPrice": null,
     "sizes": [
@@ -5829,7 +5829,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-11-30T16:32:16+00:00"
@@ -5840,7 +5840,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5290,
     "oldPrice": null,
     "sizes": [
@@ -5854,7 +5854,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - 2XL"
     ],
     "createdAt": "2025-11-30T16:32:16+00:00"
@@ -5865,7 +5865,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5690,
     "oldPrice": null,
     "sizes": [
@@ -5878,7 +5878,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-11-30T16:32:16+00:00"
@@ -5889,7 +5889,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3890,
     "oldPrice": null,
     "sizes": [
@@ -5902,7 +5902,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - XL"
     ],
     "createdAt": "2025-11-30T16:32:16+00:00"
@@ -5913,7 +5913,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4590,
     "oldPrice": null,
     "sizes": [
@@ -5926,7 +5926,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 1 - 3"
     ],
     "createdAt": "2025-11-30T16:32:16+00:00"
@@ -5937,7 +5937,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4490,
     "oldPrice": null,
     "sizes": [
@@ -5951,7 +5951,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-11-30T16:32:16+00:00"
@@ -5962,7 +5962,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4490,
     "oldPrice": null,
     "sizes": [
@@ -5976,7 +5976,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-11-26T12:10:01+00:00"
@@ -5987,7 +5987,7 @@ export const SEED_PRODUCTS = [
     "brand": "Paly Hollywood",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3690,
     "oldPrice": null,
     "sizes": [
@@ -6001,7 +6001,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-11-26T12:10:01+00:00"
@@ -6012,7 +6012,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3690,
     "oldPrice": null,
     "sizes": [
@@ -6026,7 +6026,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-11-26T12:10:01+00:00"
@@ -6037,7 +6037,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4890,
     "oldPrice": null,
     "sizes": [
@@ -6051,7 +6051,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-11-26T12:10:01+00:00"
@@ -6062,7 +6062,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5490,
     "oldPrice": null,
     "sizes": [
@@ -6076,7 +6076,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-11-26T12:10:01+00:00"
@@ -6087,7 +6087,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4290,
     "oldPrice": null,
     "sizes": [
@@ -6101,7 +6101,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 0 - 3"
     ],
     "createdAt": "2025-11-26T12:10:01+00:00"
@@ -6112,7 +6112,7 @@ export const SEED_PRODUCTS = [
     "brand": "Protocol Index",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -6125,7 +6125,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 1 - 3"
     ],
     "createdAt": "2025-11-26T12:10:01+00:00"
@@ -6136,7 +6136,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -6147,7 +6147,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 34"
     ],
     "createdAt": "2025-11-24T14:28:06+00:00"
@@ -6158,7 +6158,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 7490,
     "oldPrice": null,
     "sizes": [
@@ -6169,7 +6169,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 44"
     ],
     "createdAt": "2025-11-24T14:25:46+00:00"
@@ -6180,7 +6180,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6290,
     "oldPrice": null,
     "sizes": [
@@ -6191,7 +6191,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L"
     ],
     "createdAt": "2025-11-24T14:20:32+00:00"
@@ -6202,7 +6202,7 @@ export const SEED_PRODUCTS = [
     "brand": "Timberland",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 14590,
     "oldPrice": null,
     "sizes": [
@@ -6213,7 +6213,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 44"
     ],
     "createdAt": "2025-11-24T14:14:56+00:00"
@@ -6224,7 +6224,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3590,
     "oldPrice": null,
     "sizes": [
@@ -6235,7 +6235,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L"
     ],
     "createdAt": "2025-11-24T14:05:41+00:00"
@@ -6246,7 +6246,7 @@ export const SEED_PRODUCTS = [
     "brand": "Hysteric Glamour",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5290,
     "oldPrice": null,
     "sizes": [
@@ -6257,7 +6257,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L"
     ],
     "createdAt": "2025-11-24T13:59:25+00:00"
@@ -6268,7 +6268,7 @@ export const SEED_PRODUCTS = [
     "brand": "Enfants Riches Deprimes",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2190,
     "oldPrice": null,
     "sizes": [
@@ -6279,7 +6279,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L"
     ],
     "createdAt": "2025-11-24T13:55:23+00:00"
@@ -6290,7 +6290,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -6303,7 +6303,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-11-22T09:39:20+00:00"
@@ -6314,7 +6314,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3790,
     "oldPrice": null,
     "sizes": [
@@ -6328,7 +6328,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - 2XL"
     ],
     "createdAt": "2025-11-22T09:36:36+00:00"
@@ -6339,7 +6339,7 @@ export const SEED_PRODUCTS = [
     "brand": "Yohji Yamamoto",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5590,
     "oldPrice": null,
     "sizes": [
@@ -6351,7 +6351,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M - L"
     ],
     "createdAt": "2025-11-22T09:32:28+00:00"
@@ -6362,7 +6362,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 8190,
     "oldPrice": null,
     "sizes": [
@@ -6375,7 +6375,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-11-22T09:29:11+00:00"
@@ -6386,7 +6386,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6690,
     "oldPrice": null,
     "sizes": [
@@ -6400,7 +6400,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-11-22T09:26:19+00:00"
@@ -6411,7 +6411,7 @@ export const SEED_PRODUCTS = [
     "brand": "No E Mosen",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 8190,
     "oldPrice": null,
     "sizes": [
@@ -6425,7 +6425,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 1 - 4"
     ],
     "createdAt": "2025-11-22T09:22:41+00:00"
@@ -6436,7 +6436,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4290,
     "oldPrice": null,
     "sizes": [
@@ -6449,7 +6449,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-11-19T11:13:30+00:00"
@@ -6460,7 +6460,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4790,
     "oldPrice": null,
     "sizes": [
@@ -6473,7 +6473,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-11-19T11:11:38+00:00"
@@ -6484,7 +6484,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 5990,
     "oldPrice": null,
     "sizes": [
@@ -6498,7 +6498,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - XL"
     ],
     "createdAt": "2025-11-19T11:09:40+00:00"
@@ -6509,7 +6509,7 @@ export const SEED_PRODUCTS = [
     "brand": "Undercover",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4790,
     "oldPrice": null,
     "sizes": [
@@ -6522,7 +6522,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-11-19T11:07:34+00:00"
@@ -6533,7 +6533,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4190,
     "oldPrice": null,
     "sizes": [
@@ -6546,7 +6546,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Доступно под заказ из Китая. Актуальные замеры и подбор размера — через поддержку.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S - L"
     ],
     "createdAt": "2025-11-16T16:48:39+00:00"
@@ -6557,7 +6557,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2990,
     "oldPrice": null,
     "sizes": [
@@ -6568,7 +6568,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M",
       "На фото — реальный заказ клиента"
     ],
@@ -6580,7 +6580,7 @@ export const SEED_PRODUCTS = [
     "brand": "Number Nine",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6990,
     "oldPrice": null,
     "sizes": [
@@ -6591,7 +6591,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: M",
       "На фото — реальный заказ клиента"
     ],
@@ -6603,7 +6603,7 @@ export const SEED_PRODUCTS = [
     "brand": "Rick Owens",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6690,
     "oldPrice": null,
     "sizes": [
@@ -6614,7 +6614,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 45",
       "На фото — реальный заказ клиента"
     ],
@@ -6626,7 +6626,7 @@ export const SEED_PRODUCTS = [
     "brand": "Maison Margiela",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -6637,7 +6637,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L",
       "На фото — реальный заказ клиента"
     ],
@@ -6649,7 +6649,7 @@ export const SEED_PRODUCTS = [
     "brand": "Grailz Project",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -6660,7 +6660,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S",
       "На фото — реальный заказ клиента"
     ],
@@ -6672,7 +6672,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -6684,7 +6684,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L",
       "На фото — реальный заказ клиента"
     ],
@@ -6696,7 +6696,7 @@ export const SEED_PRODUCTS = [
     "brand": "Number Nine",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3990,
     "oldPrice": null,
     "sizes": [
@@ -6707,7 +6707,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: М",
       "На фото — реальный заказ клиента"
     ],
@@ -6719,7 +6719,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -6730,7 +6730,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 2XL",
       "На фото — реальный заказ клиента"
     ],
@@ -6742,7 +6742,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4990,
     "oldPrice": null,
     "sizes": [
@@ -6753,7 +6753,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L",
       "На фото — реальный заказ клиента"
     ],
@@ -6765,7 +6765,7 @@ export const SEED_PRODUCTS = [
     "brand": "Grailz Project",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4590,
     "oldPrice": null,
     "sizes": [
@@ -6776,7 +6776,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L",
       "На фото — реальный заказ клиента"
     ],
@@ -6788,7 +6788,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -6799,7 +6799,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L",
       "На фото — реальный заказ клиента"
     ],
@@ -6811,7 +6811,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "pants",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2590,
     "oldPrice": null,
     "sizes": [
@@ -6822,7 +6822,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S",
       "На фото — реальный заказ клиента"
     ],
@@ -6834,7 +6834,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 8990,
     "oldPrice": null,
     "sizes": [
@@ -6845,7 +6845,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 46",
       "На фото — реальный заказ клиента"
     ],
@@ -6857,7 +6857,7 @@ export const SEED_PRODUCTS = [
     "brand": "Yohji Yamamoto",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4100,
     "oldPrice": null,
     "sizes": [
@@ -6868,7 +6868,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size",
       "На фото — реальный заказ клиента"
     ],
@@ -6880,7 +6880,7 @@ export const SEED_PRODUCTS = [
     "brand": "Mastermind",
     "category": "accessories",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1490,
     "oldPrice": null,
     "sizes": [
@@ -6891,7 +6891,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: one size",
       "На фото — реальный заказ клиента"
     ],
@@ -6903,7 +6903,7 @@ export const SEED_PRODUCTS = [
     "brand": "Paly Hollywood",
     "category": "tees",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 1990,
     "oldPrice": null,
     "sizes": [
@@ -6914,7 +6914,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: XL",
       "На фото — реальный заказ клиента"
     ],
@@ -6926,7 +6926,7 @@ export const SEED_PRODUCTS = [
     "brand": "Grailz Project",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4590,
     "oldPrice": null,
     "sizes": [
@@ -6937,7 +6937,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: S",
       "На фото — реальный заказ клиента"
     ],
@@ -6949,7 +6949,7 @@ export const SEED_PRODUCTS = [
     "brand": "Moon Boot",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6990,
     "oldPrice": null,
     "sizes": [
@@ -6960,7 +6960,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 41",
       "На фото — реальный заказ клиента"
     ],
@@ -6972,7 +6972,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 8990,
     "oldPrice": null,
     "sizes": [
@@ -6983,7 +6983,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 45",
       "На фото — реальный заказ клиента"
     ],
@@ -6995,7 +6995,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6590,
     "oldPrice": null,
     "sizes": [
@@ -7006,7 +7006,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 43",
       "На фото — реальный заказ клиента"
     ],
@@ -7018,7 +7018,7 @@ export const SEED_PRODUCTS = [
     "brand": "Balenciaga",
     "category": "footwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 6590,
     "oldPrice": null,
     "sizes": [
@@ -7029,7 +7029,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 45",
       "На фото — реальный заказ клиента"
     ],
@@ -7041,7 +7041,7 @@ export const SEED_PRODUCTS = [
     "brand": "Grailz Project",
     "category": "hoodies",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 4790,
     "oldPrice": null,
     "sizes": [
@@ -7052,7 +7052,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: L",
       "На фото — реальный заказ клиента"
     ],
@@ -7064,7 +7064,7 @@ export const SEED_PRODUCTS = [
     "brand": "",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 2990,
     "oldPrice": null,
     "sizes": [
@@ -7075,7 +7075,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: 3XL",
       "На фото — реальный заказ клиента"
     ],
@@ -7087,7 +7087,7 @@ export const SEED_PRODUCTS = [
     "brand": "Wanna Lab",
     "category": "outerwear",
     "availability": "pre_order",
-    "deliveryDays": "14–21 день",
+    "deliveryDays": "7-15 дней",
     "price": 3590,
     "oldPrice": null,
     "sizes": [
@@ -7098,7 +7098,7 @@ export const SEED_PRODUCTS = [
     ],
     "description": "Живое фото заказа клиента (пример того, что приходит при заказе). Доступно под заказ.",
     "details": [
-      "Под заказ из Китая · 14–21 день",
+      "Под заказ из Китая · 7-15 дней",
       "Размеры: XL",
       "На фото — реальный заказ клиента"
     ],
