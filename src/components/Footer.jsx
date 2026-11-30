@@ -14,7 +14,7 @@ export default function Footer({ onGoHome }) {
   };
 
   return (
-    <footer className="border-t border-[#141414] bg-black pt-12 pb-24 px-4 text-center space-y-4">
+    <footer className="border-t border-[#141414] bg-black pt-12 pb-28 px-4 text-center space-y-4">
       <div className="max-w-md mx-auto space-y-3">
         <div 
           onClick={handleClick}
