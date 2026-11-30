@@ -79,7 +79,7 @@ export default function SocialLinks({ variant = 'pills' }) {
               e.preventDefault();
               handleOpen(url);
             }}
-            className="p-3.5 bg-[#080808] border border-[#1a1a1a] hover:border-white rounded-2xl flex items-center justify-between gap-3 text-xs text-[#aaaaaa] hover:text-white transition-colors cursor-pointer"
+            className="p-3.5 bg-[#080808] border border-[#1a1a1c] hover:border-white/60 rounded-2xl flex items-center justify-between gap-3 text-xs text-[#aaaaaa] hover:text-white transition-all duration-200 active:scale-[0.98] card-specular cursor-pointer"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-full bg-[#111111] border border-[#222222] flex items-center justify-center shrink-0 text-white">
@@ -109,7 +109,7 @@ export default function SocialLinks({ variant = 'pills' }) {
             e.preventDefault();
             handleOpen(url);
           }}
-          className="px-3.5 py-1.5 rounded-full bg-[#080808] border border-[#1c1c1c] hover:border-white text-[11px] font-medium text-[#b5b5b5] hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 rounded-full bg-[#080808] border border-[#1e1e20] hover:border-white/60 text-[11px] font-medium text-[#b5b5b5] hover:text-white inline-flex items-center gap-1.5 transition-all duration-200 active:scale-95 card-specular cursor-pointer"
         >
           <Icon className="w-3.5 h-3.5 text-white shrink-0" />
           <span>{label}</span>

@@ -22,13 +22,17 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#050505] border-b border-[#141414]">
+    <header className="sticky top-0 z-40 bg-[#050505]/90 backdrop-blur-md border-b border-[#161616]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+      />
       <div className="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
         
         {/* Brand identity - Click to go Home */}
         <div 
           onClick={handleLogoClick}
-          className="flex items-center gap-3 cursor-pointer group select-none active:opacity-70 transition-opacity"
+          className="flex items-center gap-3 cursor-pointer group select-none active:scale-[0.97] transition-transform duration-150"
           role="button"
           tabIndex={0}
           aria-label="Перейти на главный экран"
@@ -36,9 +40,9 @@ export default function Header({
           <img 
             src={logoImg} 
             alt="SCREDTRES" 
-            className="h-7 w-auto object-contain select-none"
+            className="h-7 w-auto object-contain select-none transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="text-base font-black tracking-[0.2em] text-white leading-none font-cinzel group-hover:text-[#eeeeee] transition-colors">
+          <span className="text-base font-black tracking-[0.22em] text-white leading-none font-cinzel group-hover:text-[#eeeeee] transition-colors">
             SCREDTRES
           </span>
         </div>
@@ -52,10 +56,10 @@ export default function Header({
               onToggleSearch();
             }}
             aria-label="Поиск и фильтры"
-            className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+            className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-200 active:scale-90 cursor-pointer ${
               searchOpen 
-                ? 'bg-white text-black border-white' 
-                : 'border-[#222222] text-[#888888] hover:text-white hover:border-white'
+                ? 'bg-white text-black border-white pill-active-glow' 
+                : 'bg-[#0b0b0c] border-[#222224] text-[#999999] hover:text-white hover:border-white/60'
             }`}
           >
             <Search className="w-4 h-4" />
@@ -68,11 +72,11 @@ export default function Header({
               onOpenFavorites();
             }}
             aria-label="Избранное"
-            className="relative w-9 h-9 rounded-full flex items-center justify-center border border-[#222222] text-[#888888] hover:text-white hover:border-white transition-colors cursor-pointer"
+            className="relative w-9 h-9 rounded-full bg-[#0b0b0c] flex items-center justify-center border border-[#222224] text-[#999999] hover:text-white hover:border-white/60 transition-all duration-200 active:scale-90 cursor-pointer"
           >
             <Heart className="w-4 h-4" />
             {favoritesCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-white" />
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
             )}
           </button>
 
@@ -83,7 +87,9 @@ export default function Header({
               onOpenCart();
             }}
             aria-label="Корзина"
-            className="relative w-9 h-9 rounded-full bg-white text-black hover:bg-[#dddddd] transition-colors flex items-center justify-center cursor-pointer shadow-sm"
+            className={`relative w-9 h-9 rounded-full bg-white text-black hover:bg-[#e8e8e8] transition-all duration-200 active:scale-90 flex items-center justify-center cursor-pointer ${
+              cartCount > 0 ? 'shadow-[0_0_18px_rgba(255,255,255,0.24)]' : 'shadow-sm'
+            }`}
           >
             <ShoppingBag className="w-4 h-4" />
             {cartCount > 0 && (

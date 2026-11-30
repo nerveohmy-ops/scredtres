@@ -5,36 +5,37 @@ import { haptic } from '../utils/telegram';
 
 export default function HeroBanner({ onExploreCatalog }) {
   return (
-    <section className="relative overflow-hidden border-b border-[#141414] bg-black min-h-[220px] sm:min-h-[290px] flex items-center justify-center">
-      {/* Subtle full-bleed SCRED logo background watermark */}
+    <section className="relative overflow-hidden border-b border-[#161616] bg-black min-h-[230px] sm:min-h-[300px] flex items-center justify-center">
+      {/* Subtle studio radial glow + floating SCRED logo watermark */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
       >
-        <img
-          src={logoImg}
-          alt=""
-          className="w-[300px] sm:w-[420px] max-w-[85vw] h-auto object-contain opacity-25"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-black/85" />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at center, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.85) 75%, #000000 100%)'
+              'radial-gradient(ellipse 68% 58% at 50% 48%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.015) 45%, rgba(0,0,0,0) 75%)'
           }}
         />
+        <img
+          src={logoImg}
+          alt=""
+          className="w-[300px] sm:w-[420px] max-w-[85vw] h-auto object-contain animate-hero-float"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/15 to-black/85" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
       </div>
 
-      {/* Catalog Button Only */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 py-12 sm:py-16 text-center flex flex-col items-center justify-center">
+      {/* Catalog CTA */}
+      <div className="relative z-10 max-w-4xl mx-auto px-4 py-12 sm:py-16 text-center flex flex-col items-center justify-center animate-fade-up">
         <button
           type="button"
           onClick={() => {
             haptic.medium();
             onExploreCatalog();
           }}
-          className="px-8 py-3.5 rounded-full bg-white text-black text-xs font-semibold tracking-wider uppercase hover:bg-[#e0e0e0] transition-colors flex items-center gap-2 cursor-pointer shadow-[0_8px_32px_rgba(0,0,0,0.9)]"
+          className="btn-sheen px-8 py-3.5 rounded-full bg-white text-black text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#ececec] active:scale-[0.96] transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-[0_8px_32px_rgba(0,0,0,0.9),0_0_28px_rgba(255,255,255,0.16)]"
         >
           <span>В каталог</span>
           <ArrowDown className="w-3.5 h-3.5" />

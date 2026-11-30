@@ -23,10 +23,10 @@ export default function CategoryFilter({
                   haptic.select();
                   onSelectCategory(cat.id);
                 }}
-                className={`px-4 py-2 rounded-full border transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-full border transition-all duration-200 active:scale-95 cursor-pointer ${
                   isActive
-                    ? 'bg-white text-black font-semibold border-white shadow-sm'
-                    : 'bg-[#0a0a0a] text-[#888888] border-[#222222] hover:border-[#444444] hover:text-white'
+                    ? 'bg-white text-black font-semibold border-white pill-active-glow'
+                    : 'bg-[#0a0a0b] text-[#888888] border-[#202022] hover:border-white/40 hover:text-white card-specular'
                 }`}
               >
                 <span>{cat.name}</span>

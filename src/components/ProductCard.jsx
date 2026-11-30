@@ -54,10 +54,10 @@ function ProductCard({
         haptic.light();
         onSelectProduct(product);
       }}
-      className="product-card-opt group flex flex-col rounded-2xl bg-[#090909] border border-[#1a1a1c] hover:border-[#38383d] overflow-hidden transition-colors duration-200 cursor-pointer"
+      className="product-card-opt card-specular group flex flex-col rounded-2xl bg-[#090909] border border-[#1a1a1c] hover:border-white/30 active:scale-[0.98] overflow-hidden transition-all duration-200 cursor-pointer"
     >
-      {/* Compact 1:1 Visual Cutout Stage (no expensive GPU blur or alpha drop-shadow during scroll) */}
-      <div className="relative aspect-square bg-[#151518] overflow-hidden flex items-center justify-center">
+      {/* Compact 1:1 Studio Spotlight Stage (GPU-friendly, no heavy blur) */}
+      <div className="relative aspect-square studio-stage overflow-hidden flex items-center justify-center">
         {primaryImage && !imgError ? (
           <img
             src={primaryImage}
@@ -67,7 +67,7 @@ function ProductCard({
             decoding="async"
             loading="lazy"
             onError={() => setImgError(true)}
-            className="w-full h-full object-contain p-2.5 sm:p-3"
+            className="w-full h-full object-contain p-2.5 sm:p-3 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex flex-col items-center justify-center text-[#3a3a3a] gap-1.5 p-3 text-center">
@@ -139,9 +139,9 @@ function ProductCard({
             type="button"
             onClick={handleQuickAdd}
             aria-label="Добавить в корзину"
-            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center border transition-colors cursor-pointer ${
+            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center border transition-all duration-200 active:scale-90 cursor-pointer ${
               justAdded
-                ? 'bg-white text-black border-white'
+                ? 'bg-white text-black border-white scale-105 pill-active-glow'
                 : 'bg-[#141416] border-[#2a2a2e] text-white hover:bg-white hover:text-black hover:border-white'
             }`}
           >

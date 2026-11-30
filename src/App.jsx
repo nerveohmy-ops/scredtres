@@ -914,7 +914,7 @@ export default function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           aria-label="Подняться вверх"
-          className="fixed bottom-20 right-4 z-30 w-10 h-10 rounded-full bg-[#111111]/95 border border-[#2c2c2c] hover:border-white text-white shadow-xl flex items-center justify-center transition-colors cursor-pointer"
+          className="animate-toast-in fixed bottom-20 right-4 z-30 w-10 h-10 rounded-full bg-[#111111]/95 backdrop-blur-md border border-[#2c2c2e] hover:border-white text-white shadow-[0_8px_24px_rgba(0,0,0,0.85)] flex items-center justify-center active:scale-90 transition-all cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" />
         </button>
@@ -944,8 +944,8 @@ export default function App() {
 
       {/* Quick Cart Toast */}
       {cartToast && !cartOpen && !checkoutOpen && (
-        <div className="fixed bottom-18 sm:bottom-20 left-4 right-4 z-40 max-w-md mx-auto pointer-events-auto">
-          <div className="px-3.5 py-2.5 rounded-2xl bg-[#111111]/95 backdrop-blur-md border border-[#2c2c2c] shadow-2xl flex items-center justify-between gap-3 text-xs">
+        <div className="animate-toast-in fixed bottom-18 sm:bottom-20 left-4 right-4 z-40 max-w-md mx-auto pointer-events-auto">
+          <div className="px-3.5 py-2.5 rounded-2xl bg-[#111111]/95 backdrop-blur-md border border-[#2e2e32] card-specular shadow-2xl flex items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center shrink-0">
                 <Check className="w-3.5 h-3.5" />

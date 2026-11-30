@@ -110,7 +110,7 @@ export default function CartDrawer({
     <div className="fixed inset-0 z-50 flex justify-end bg-black/80 backdrop-blur-sm">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-black border-l border-[#141414] h-full flex flex-col z-10 shadow-2xl">
+      <div className="relative w-full max-w-md bg-black border-l border-[#1a1a1c] h-full flex flex-col z-10 shadow-2xl animate-drawer-in">
         
         {/* Header */}
         <div className="p-4 border-b border-[#141414] flex items-center justify-between">
@@ -126,20 +126,31 @@ export default function CartDrawer({
               onClose();
             }}
             aria-label="Закрыть корзину"
-            className="w-8 h-8 rounded-full border border-[#222222] flex items-center justify-center text-[#888888] hover:text-white transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full border border-[#222222] flex items-center justify-center text-[#888888] hover:text-white hover:border-white/60 active:scale-90 transition-all cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Free Shipping Hint */}
+        {/* Free Shipping Hint + Progress Bar */}
         {items.length > 0 && FREE_SHIPPING_THRESHOLD > 0 && (
-          <div className="px-4 py-2 border-b border-[#141414] text-[11px] text-[#888888]">
-            {subtotal >= FREE_SHIPPING_THRESHOLD ? (
-              <span className="text-white">Бесплатная доставка включена</span>
-            ) : (
-              <span>До бесплатной доставки: {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)}</span>
-            )}
+          <div className="px-4 py-2.5 border-b border-[#141414] space-y-1.5 text-[11px] text-[#888888]">
+            <div className="flex items-center justify-between gap-2">
+              {subtotal >= FREE_SHIPPING_THRESHOLD ? (
+                <span className="text-white font-medium">Бесплатная доставка включена</span>
+              ) : (
+                <span>До бесплатной доставки: <span className="text-white">{formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)}</span></span>
+              )}
+              <span className="text-[10px] font-mono text-[#666666]">
+                {Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100))}%
+              </span>
+            </div>
+            <div className="h-[2px] w-full bg-[#1a1a1c] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-white rounded-full transition-all duration-300 ease-out"
+                style={{ width: `${Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100))}%` }}
+              />
+            </div>
           </div>
         )}
 
@@ -391,7 +402,7 @@ export default function CartDrawer({
                   appliedPromo
                 });
               }}
-              className="w-full py-3.5 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold tracking-wider uppercase transition-colors cursor-pointer shadow-md"
+              className="btn-sheen w-full py-3.5 rounded-full bg-white text-black hover:bg-[#e5e5e5] active:scale-[0.98] text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer shadow-[0_0_24px_rgba(255,255,255,0.12)]"
             >
               Перейти к оформлению
             </button>

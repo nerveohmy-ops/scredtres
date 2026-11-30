@@ -366,7 +366,7 @@ export default function CheckoutModal({
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-sm">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-lg bg-[#080808] border border-[#1f1f1f] rounded-t-2xl sm:rounded-2xl z-10 max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div className="relative w-full max-w-lg bg-[#080808] border border-[#222224] card-specular rounded-t-2xl sm:rounded-2xl z-10 max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl animate-sheet-up">
         
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#141414] flex items-center justify-between bg-black">
@@ -849,7 +849,7 @@ export default function CheckoutModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold tracking-wider uppercase transition-colors cursor-pointer disabled:opacity-50 shadow-md"
+                className="btn-sheen w-full py-3.5 rounded-full bg-white text-black hover:bg-[#e5e5e5] active:scale-[0.98] text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer disabled:opacity-50 shadow-[0_0_24px_rgba(255,255,255,0.12)]"
               >
                 {isSubmitting ? 'Оформление...' : `Подтвердить заказ · ${formatPrice(effectiveTotal)}`}
               </button>
