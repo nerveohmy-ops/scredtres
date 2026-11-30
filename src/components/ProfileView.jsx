@@ -22,6 +22,7 @@ import SocialLinks from './SocialLinks';
 
 export default function ProfileView({
   role,
+  isRoleLoading = false,
   orders = [],
   infoItems = [],
   settings = {},
@@ -41,7 +42,13 @@ export default function ProfileView({
   };
 
   const compactRoleLabel =
-    role === ROLES.ADMIN ? 'Владелец' : role === ROLES.SUPPORT ? 'Поддержка' : 'Покупатель';
+    isRoleLoading && role === ROLES.USER
+      ? 'Проверка...'
+      : role === ROLES.ADMIN
+      ? 'Владелец'
+      : role === ROLES.SUPPORT
+      ? 'Поддержка'
+      : 'Покупатель';
 
   return (
     <div className="max-w-3xl mx-auto px-3.5 sm:px-4 py-5 space-y-5 animate-fade-up">

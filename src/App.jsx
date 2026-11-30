@@ -48,16 +48,27 @@ const sameProductSnapshot = (a, b) => {
 };
 
 export default function App() {
-  // Persistent store states
+  // Persistent store states (hydrates immediately from public catalog cache for instant repeat loads)
+  const initialCacheRef = useRef(null);
+  if (initialCacheRef.current === null) {
+    initialCacheRef.current = store.getCatalogCache() || false;
+  }
+  const initialCache = initialCacheRef.current || null;
+
   const [localSavedProducts, setLocalSavedProducts] = useState(() => store.getProducts());
   const [products, setProducts] = useState(() => {
+    if (initialCache?.products) return initialCache.products;
     const saved = store.getProducts();
     return saved.length > 0 ? saved : SEED_PRODUCTS;
   });
-  const [infoItems, setInfoItems] = useState(() => store.getInfoItems());
+  const [infoItems, setInfoItems] = useState(() =>
+    initialCache?.infoItems?.length ? initialCache.infoItems : store.getInfoItems()
+  );
   const [orders, setOrders] = useState(() => store.getOrders());
   const [promos, setPromos] = useState(() => store.getPromos());
-  const [settings, setSettings] = useState(() => store.getSettings());
+  const [settings, setSettings] = useState(() =>
+    initialCache?.settings ? { ...store.getSettings(), ...initialCache.settings } : store.getSettings()
+  );
   const [cart, setCart] = useState(() =>
     store
       .getCart()
@@ -78,7 +89,7 @@ export default function App() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isSyncingLocal, setIsSyncingLocal] = useState(false);
   const [localSyncNotice, setLocalSyncNotice] = useState('');
-  const [hasPromosServer, setHasPromosServer] = useState(false);
+  const [hasPromosServer, setHasPromosServer] = useState(() => Boolean(initialCache?.hasPromos));
   const [syncError, setSyncError] = useState('');
   const [cartNotice, setCartNotice] = useState('');
 
@@ -152,10 +163,19 @@ export default function App() {
     setDbError('');
     setServerRole(data.role ?? null);
     const serverProducts = data.products || [];
+    const serverInfo = data.infoItems || [];
+    const serverSettings = data.settings || settings;
+    const serverHasPromos = Boolean(data.hasPromos);
     setProducts(serverProducts);
-    setInfoItems(data.infoItems || []);
+    setInfoItems(serverInfo);
     if (data.settings) setSettings(data.settings);
-    setHasPromosServer(Boolean(data.hasPromos));
+    setHasPromosServer(serverHasPromos);
+    store.saveCatalogCache({
+      products: serverProducts,
+      infoItems: serverInfo,
+      settings: serverSettings,
+      hasPromos: serverHasPromos
+    });
     setCart((prevCart) => {
       if (prevCart.length === 0) return prevCart;
       const { nextCart, removedNames, priceUpdated } = reconcileCartWithProducts(
@@ -740,7 +760,22 @@ export default function App() {
             </div>
 
             <section className="max-w-6xl mx-auto px-3 sm:px-4 py-5">
-              {products.length === 0 ? (
+              {products.length === 0 && !bootstrapDone ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                  {[0, 1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className="rounded-2xl bg-[#09090b] border border-[#1a1a1d] overflow-hidden animate-pulse"
+                    >
+                      <div className="aspect-square bg-[#121215]" />
+                      <div className="p-3 space-y-2">
+                        <div className="h-3 w-3/4 bg-[#18181c] rounded" />
+                        <div className="h-4 w-1/2 bg-[#1e1e24] rounded" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : products.length === 0 ? (
                 <div className="max-w-md mx-auto my-8 p-6 sm:p-8 bg-[#080808] border border-[#181818] rounded-2xl text-center space-y-4">
                   <div className="w-12 h-12 mx-auto rounded-full bg-black border border-[#222222] flex items-center justify-center">
                     <Package className="w-5 h-5 text-white" />
@@ -861,6 +896,7 @@ export default function App() {
         {activeTab === 'profile' && (
           <ProfileView
             role={role}
+            isRoleLoading={!bootstrapDone && !devRoleOverride}
             orders={orders}
             infoItems={infoItems}
             settings={settings}

@@ -2,6 +2,7 @@
 
 const STORAGE_KEYS = {
   PRODUCTS: 'scredtres_products_v2',
+  CATALOG_CACHE: 'scredtres_catalog_cache_v1',
   INFO_ITEMS: 'scredtres_info_items_v2',
   ORDERS: 'scredtres_orders_v2',
   PROMOS: 'scredtres_promos_v2',
@@ -45,6 +46,22 @@ export const store = {
     try {
       localStorage.removeItem(STORAGE_KEYS.PRODUCTS);
     } catch {}
+  },
+
+  getCatalogCache: () => {
+    const cached = loadJson(STORAGE_KEYS.CATALOG_CACHE, null);
+    if (!cached || typeof cached !== 'object' || Array.isArray(cached)) return null;
+    return cached;
+  },
+  saveCatalogCache: (snapshot) => {
+    if (!snapshot || typeof snapshot !== 'object') return false;
+    return saveJson(STORAGE_KEYS.CATALOG_CACHE, {
+      products: Array.isArray(snapshot.products) ? snapshot.products : [],
+      infoItems: Array.isArray(snapshot.infoItems) ? snapshot.infoItems : [],
+      settings: snapshot.settings || DEFAULT_SETTINGS,
+      hasPromos: Boolean(snapshot.hasPromos),
+      cachedAt: Date.now()
+    });
   },
 
   getInfoItems: () => loadJson(STORAGE_KEYS.INFO_ITEMS, []),
@@ -125,8 +142,8 @@ export const reconcileCartWithProducts = (cartItems, serverProducts) => {
   return { nextCart, removedNames, priceUpdated };
 };
 
-// Compresses uploaded photos cleanly so local storage doesn't overflow
-export const compressImageFile = (file, maxDimension = 900, quality = 0.78) => {
+// Compresses uploaded photos cleanly (prefers smaller WebP over JPEG)
+export const compressImageFile = (file, maxDimension = 760, quality = 0.74) => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (event) => {
@@ -147,7 +164,12 @@ export const compressImageFile = (file, maxDimension = 900, quality = 0.78) => {
         canvas.height = height;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL('image/jpeg', quality));
+        const webpData = canvas.toDataURL('image/webp', quality);
+        if (webpData.startsWith('data:image/webp')) {
+          resolve(webpData);
+        } else {
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        }
       };
       img.onerror = reject;
       img.src = event.target.result;
