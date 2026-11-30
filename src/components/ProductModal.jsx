@@ -235,13 +235,13 @@ export default function ProductModal({
                       haptic.select();
                       setActiveImageIndex(idx);
                     }}
-                    className={`w-14 h-18 rounded-lg overflow-hidden border shrink-0 transition-all cursor-pointer ${
+                    className={`w-14 h-14 rounded-xl overflow-hidden border shrink-0 bg-[#111114] transition-[border-color,opacity] duration-150 cursor-pointer ${
                       activeImageIndex === idx 
                         ? 'border-white opacity-100' 
                         : 'border-[#222222] opacity-40 hover:opacity-80'
                     }`}
                   >
-                    <img src={img} alt="" className="w-full h-full object-contain p-1 bg-[#141416]" />
+                    <img src={img} alt="" decoding="async" className="w-full h-full object-cover object-center" />
                   </button>
                 ))}
               </div>

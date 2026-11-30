@@ -200,12 +200,13 @@ export default function CartDrawer({
                   className="p-3 bg-[#080808] border border-[#141414] rounded-xl flex gap-3"
                 >
                   {/* Thumb */}
-                  <div className="w-18 h-22 bg-[#141416] border border-[#1f1f1f] rounded-lg overflow-hidden shrink-0 flex items-center justify-center p-1">
+                  <div className="w-20 h-20 bg-[#111114] border border-[#1f1f1f] rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
                     {thumb ? (
                       <img
                         src={thumb}
                         alt={item.product.name}
-                        className="w-full h-full object-contain"
+                        decoding="async"
+                        className="w-full h-full object-cover object-center"
                       />
                     ) : (
                       <ImageOff className="w-4 h-4 text-[#444444]" />
