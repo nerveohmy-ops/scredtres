@@ -68,7 +68,7 @@ export default function SocialLinks({ variant = 'pills' }) {
 
   if (variant === 'grid') {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-2 gap-2">
         {SOCIAL_LINKS.map(({ id, label, handle, url, Icon }) => (
           <a
             key={id}
@@ -79,18 +79,18 @@ export default function SocialLinks({ variant = 'pills' }) {
               e.preventDefault();
               handleOpen(url);
             }}
-            className="p-3.5 bg-[#080808] border border-[#1a1a1c] hover:border-white/60 rounded-2xl flex items-center justify-between gap-3 text-xs text-[#aaaaaa] hover:text-white transition-all duration-200 active:scale-[0.98] card-specular cursor-pointer"
+            className="p-3 bg-[#09090b] border border-[#1c1c1f] hover:border-white/50 rounded-2xl flex items-center gap-2.5 text-xs text-[#aaaaaa] hover:text-white transition-all duration-200 active:scale-[0.97] card-specular cursor-pointer min-w-0"
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-[#111111] border border-[#222222] flex items-center justify-center shrink-0 text-white">
-                <Icon className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <p className="font-semibold text-white truncate">{label}</p>
-                <p className="text-[11px] text-[#777777] truncate mt-0.5">{handle}</p>
-              </div>
+            <div className="w-8 h-8 rounded-full bg-[#121215] border border-white/10 flex items-center justify-center shrink-0 text-white">
+              <Icon className="w-3.5 h-3.5" />
             </div>
-            <ExternalLink className="w-3.5 h-3.5 text-[#666666] shrink-0" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-1">
+                <p className="font-semibold text-[12px] text-white truncate">{label}</p>
+                <ExternalLink className="w-3 h-3 text-[#555555] shrink-0" />
+              </div>
+              <p className="text-[10px] text-[#777777] truncate mt-0.5">{handle}</p>
+            </div>
           </a>
         ))}
       </div>

@@ -5,6 +5,7 @@ import {
   MessageCircle,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
   Shield,
   Plus,
   ExternalLink
@@ -30,6 +31,7 @@ export default function ProfileView({
 }) {
   const tgUser = getTelegramUser(devRoleOverride);
   const [openInfoId, setOpenInfoId] = useState(null);
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const isDevLocal = isLocalDevEnvironment();
   const isStaff = canManageInfo(role);
   const supportUsername = (settings?.supportUsername || 'dybriansik').replace(/^@/, '');
@@ -38,28 +40,41 @@ export default function ProfileView({
     return ORDER_STATUSES.find((s) => s.id === statusId)?.name || 'Новый заказ';
   };
 
+  const compactRoleLabel =
+    role === ROLES.ADMIN ? 'Владелец' : role === ROLES.SUPPORT ? 'Поддержка' : 'Покупатель';
+
   return (
-    <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
+    <div className="max-w-3xl mx-auto px-3.5 sm:px-4 py-5 space-y-5 animate-fade-up">
       {/* User Identity Card */}
-      <div className="p-5 bg-[#080808] border border-[#1a1a1a] rounded-2xl flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full bg-black border border-[#222222] flex items-center justify-center shrink-0">
-            <User className="w-6 h-6 text-white" />
+      <div className="bg-[#09090b] border border-[#1e1e22] card-specular rounded-2xl overflow-hidden">
+        <div className="p-4 flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-full bg-black border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+            {tgUser.photo_url && !avatarFailed ? (
+              <img
+                src={tgUser.photo_url}
+                alt={tgUser.first_name || 'Профиль'}
+                onError={() => setAvatarFailed(true)}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <User className="w-5 h-5 text-white" />
+            )}
           </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-base font-bold text-white tracking-wide">
+
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[15px] font-bold text-white tracking-tight truncate">
                 {tgUser.first_name} {tgUser.last_name || ''}
               </h2>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#141414] border border-[#262626] text-[10px] font-medium text-[#cccccc]">
-                {getRoleLabel(role)}
+              <span className="px-2.5 py-0.5 rounded-full bg-[#151519] border border-white/12 text-[10px] font-medium text-[#e0e0e0] shrink-0">
+                {compactRoleLabel}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#777777] mt-0.5">
-              <span>{tgUser.username ? `@${tgUser.username}` : 'Гость магазина'}</span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#7c7c84] mt-1">
+              <span className="truncate">{tgUser.username ? `@${tgUser.username}` : 'Гость магазина'}</span>
               {Number(tgUser?.id) > 0 && (
-                <span className="text-[11px] font-mono text-[#666666]">
-                  · TG ID: {tgUser.id}
+                <span className="text-[10px] font-mono text-[#62626a]">
+                  · ID {tgUser.id}
                 </span>
               )}
             </div>
@@ -67,39 +82,78 @@ export default function ProfileView({
         </div>
 
         {isStaff && (
-          <button
-            type="button"
-            onClick={() => {
-              haptic.light();
-              onOpenAdminPanel?.();
-            }}
-            className="px-4 py-2 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-          >
-            <Shield className="w-3.5 h-3.5" />
-            <span>{role === ROLES.ADMIN ? 'Админ-панель' : 'Панель поддержки'}</span>
-          </button>
+          <div className="px-3 pb-3 pt-2 border-t border-white/[0.06] bg-black/30">
+            <button
+              type="button"
+              onClick={() => {
+                haptic.light();
+                onOpenAdminPanel?.();
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-white text-black hover:bg-[#e5e5e5] active:scale-[0.98] text-xs font-semibold flex items-center justify-between transition-all cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <Shield className="w-3.5 h-3.5" />
+                <span>{role === ROLES.ADMIN ? 'Админ-панель' : 'Панель управления'}</span>
+              </span>
+              <ChevronRight className="w-4 h-4 text-black/70" />
+            </button>
+          </div>
         )}
       </div>
 
+      {/* Support & Social Media */}
+      <section className="space-y-2.5">
+        <h3 className="text-[11px] font-medium text-[#777777] uppercase tracking-wider px-0.5">
+          Связь и площадки
+        </h3>
+
+        <button
+          type="button"
+          onClick={() => {
+            haptic.medium();
+            openTelegramLink(`https://t.me/${supportUsername}`);
+          }}
+          className="w-full p-3.5 bg-[#09090b] border border-[#1c1c1f] hover:border-white/50 rounded-2xl card-specular flex items-center justify-between gap-3 text-xs text-[#aaaaaa] hover:text-white active:scale-[0.98] transition-all cursor-pointer"
+        >
+          <div className="flex items-center gap-3 text-left min-w-0">
+            <div className="w-9 h-9 rounded-full bg-[#121215] border border-white/10 flex items-center justify-center shrink-0">
+              <MessageCircle className="w-4 h-4 text-white" />
+            </div>
+            <div className="min-w-0">
+              <p className="font-semibold text-white">Поддержка магазина</p>
+              <p className="text-[11px] text-[#777777] truncate mt-0.5">
+                Заказы, размеры и доставка · @{supportUsername}
+              </p>
+            </div>
+          </div>
+          <ExternalLink className="w-4 h-4 text-[#666666] shrink-0" />
+        </button>
+
+        <SocialLinks variant="grid" />
+      </section>
+
       {/* My Orders */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h3 className="text-xs font-medium text-[#777777] uppercase tracking-wider flex items-center gap-2">
+      <section className="space-y-2.5">
+        <div className="flex items-center justify-between px-0.5">
+          <h3 className="text-[11px] font-medium text-[#777777] uppercase tracking-wider flex items-center gap-1.5">
             <Package className="w-3.5 h-3.5" />
-            <span>История заказов ({orders.length})</span>
+            <span>История заказов</span>
           </h3>
+          <span className="px-2 py-0.5 rounded-full bg-[#111114] border border-white/10 text-[10px] font-mono text-[#aaaaaa]">
+            {orders.length}
+          </span>
         </div>
 
         {orders.length === 0 ? (
-          <div className="p-6 text-center bg-[#080808] border border-[#161616] rounded-2xl text-xs text-[#777777]">
+          <div className="py-5 px-4 text-center bg-[#09090b] border border-[#1a1a1d] rounded-2xl text-xs text-[#777777]">
             У вас пока нет оформленных заказов.
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {orders.map((order) => (
               <div
                 key={order.orderId}
-                className="p-4 bg-[#080808] border border-[#1a1a1a] rounded-xl space-y-2.5"
+                className="p-3.5 bg-[#09090b] border border-[#1c1c1f] card-specular rounded-2xl space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-white">{order.orderId}</span>
@@ -180,42 +234,11 @@ export default function ProfileView({
         )}
       </section>
 
-      {/* Support Direct Link */}
-      <button
-        type="button"
-        onClick={() => {
-          haptic.medium();
-          openTelegramLink(`https://t.me/${supportUsername}`);
-        }}
-        className="w-full p-4 bg-[#080808] border border-[#1a1a1a] hover:border-white rounded-2xl flex items-center justify-between text-xs text-[#aaaaaa] hover:text-white transition-colors cursor-pointer"
-      >
-        <div className="flex items-center gap-3 text-left">
-          <div className="w-9 h-9 rounded-full bg-[#111111] border border-[#222222] flex items-center justify-center shrink-0">
-            <MessageCircle className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <p className="font-semibold text-white">Связаться с поддержкой</p>
-            <p className="text-[11px] text-[#777777] mt-0.5">
-              Помощь с заказами, размерами и доставкой · @{supportUsername}
-            </p>
-          </div>
-        </div>
-        <ExternalLink className="w-4 h-4 text-[#777777] shrink-0" />
-      </button>
-
-      {/* Social Media & Marketplaces */}
-      <section className="space-y-3">
-        <h3 className="text-xs font-medium text-[#777777] uppercase tracking-wider">
-          Соцсети и площадки
-        </h3>
-        <SocialLinks variant="grid" />
-      </section>
-
       {/* Dynamic Info Blocks managed by Support & Owner (@dybriansik) */}
       {(infoItems.length > 0 || isStaff) && (
-        <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xs font-medium text-[#777777] uppercase tracking-wider">
+        <section className="space-y-2.5">
+          <div className="flex items-center justify-between px-0.5">
+            <h3 className="text-[11px] font-medium text-[#777777] uppercase tracking-wider">
               Информация о заказах и доставке
             </h3>
             {isStaff && (
