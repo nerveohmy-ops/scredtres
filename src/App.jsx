@@ -281,15 +281,29 @@ export default function App() {
     if (deepLinkHandledRef.current || products.length === 0) return;
     let rawParam = '';
     try {
-      const startParam = tg?.initDataUnsafe?.start_param || '';
+      const startParam = window.Telegram?.WebApp?.initDataUnsafe?.start_param || tg?.initDataUnsafe?.start_param || '';
       const urlParams = new URLSearchParams(window.location.search);
-      rawParam = startParam || urlParams.get('product') || urlParams.get('tgWebAppStartParam') || '';
+      const hashStr = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : window.location.hash;
+      const hashParams = new URLSearchParams(hashStr.includes('?') ? hashStr.split('?')[1] : hashStr);
+      rawParam =
+        startParam ||
+        urlParams.get('product') ||
+        urlParams.get('tgWebAppStartParam') ||
+        hashParams.get('tgWebAppStartParam') ||
+        hashParams.get('product') ||
+        '';
     } catch {}
     if (!rawParam) {
       deepLinkHandledRef.current = true;
       return;
     }
-    const targetId = rawParam.startsWith('product_') ? rawParam.slice('product_'.length) : rawParam;
+    let decodedParam = rawParam;
+    try {
+      decodedParam = decodeURIComponent(rawParam);
+    } catch {}
+    const targetId = decodedParam.startsWith('product_')
+      ? decodedParam.slice('product_'.length)
+      : decodedParam;
     const matched = products.find((p) => p.id === targetId);
     if (matched) {
       deepLinkHandledRef.current = true;

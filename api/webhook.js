@@ -189,20 +189,30 @@ export default async function handler(req, res) {
   const username = (msg.from?.username || '').toLowerCase();
 
   try {
-    // 1. When user sends /start
+    // 1. When user sends /start (with optional product_<id> deep-link payload)
     if (msg.text && msg.text.startsWith('/start')) {
+      const startPayload = msg.text.replace(/^\/start(@\S+)?\s*/i, '').trim();
+      const targetProductId = startPayload.startsWith('product_')
+        ? startPayload.slice('product_'.length).trim()
+        : '';
+
       let roleLine = '';
       if (resolveRoleFromUser(msg.from) === ROLES.ADMIN) {
         roleLine = '\n\n👑 Вы вошли как владелец (@dybriansik) — панель управления открыта внутри магазина.';
       }
 
-      const welcomeText =
-        '<b>SCREDTRES</b>\n\n' +
-        'Магазин одежды и обуви в наличии и под заказ из Китая.\n\n' +
-        '• Позиции в наличии и под заказ\n' +
-        '• По вопросам и заказам: @dybriansik' +
-        roleLine +
-        '\n\nНажмите кнопку ниже, чтобы открыть каталог:';
+      const targetUrl = targetProductId
+        ? `${WEBAPP_URL}?product=${encodeURIComponent(targetProductId)}`
+        : WEBAPP_URL;
+
+      const welcomeText = targetProductId
+        ? '<b>SCREDTRES</b>\n\nНажмите кнопку ниже, чтобы открыть выбранный товар в магазине:'
+        : '<b>SCREDTRES</b>\n\n' +
+          'Магазин одежды и обуви в наличии и под заказ из Китая.\n\n' +
+          '• Позиции в наличии и под заказ\n' +
+          '• По вопросам и заказам: @dybriansik' +
+          roleLine +
+          '\n\nНажмите кнопку ниже, чтобы открыть каталог:';
 
       await fetch(`${API_BASE}/sendMessage`, {
         method: 'POST',
@@ -215,8 +225,8 @@ export default async function handler(req, res) {
             inline_keyboard: [
               [
                 {
-                  text: '🖤 Открыть магазин SCREDTRES',
-                  web_app: { url: WEBAPP_URL }
+                  text: targetProductId ? '🖤 Открыть товар в SCREDTRES' : '🖤 Открыть магазин SCREDTRES',
+                  web_app: { url: targetUrl }
                 }
               ]
             ]
