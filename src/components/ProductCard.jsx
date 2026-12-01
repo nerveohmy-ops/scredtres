@@ -25,7 +25,14 @@ function ProductCard({
   const primaryImage = images.length > 0 ? images[0] : null;
   const isInStock = product.availability === 'in_stock';
   const sizes = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes : ['ONE SIZE'];
-  const defaultSize = sizes[0];
+  const sizeStockMap =
+    isInStock && product.sizeStock && typeof product.sizeStock === 'object' ? product.sizeStock : {};
+  const availableSizes = sizes.filter((sz) => {
+    const c = sizeStockMap[sz];
+    return typeof c !== 'number' || c > 0;
+  });
+  const isSoldOutAll = isInStock && availableSizes.length === 0;
+  const defaultSize = availableSizes[0] || sizes[0];
 
   const priceNum = Number(product.price) || 0;
   const oldPriceNum = Number(product.oldPrice) || 0;
@@ -36,6 +43,7 @@ function ProductCard({
 
   const handleQuickAdd = (e) => {
     e.stopPropagation();
+    if (isSoldOutAll) return;
     haptic.medium();
     onQuickAddToCart(product, defaultSize);
     setJustAdded(true);
@@ -91,12 +99,14 @@ function ProductCard({
         {/* Top Left: Single clean availability pill */}
         <span
           className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] tracking-wide uppercase border leading-none ${
-            isInStock
+            isSoldOutAll
+              ? 'bg-black/80 text-[#777777] border-[#333333] font-medium'
+              : isInStock
               ? 'bg-white text-black border-white font-bold shadow-sm'
               : 'bg-black/65 text-[#f0f0f0] border-white/15 font-medium'
           }`}
         >
-          {isInStock ? 'В наличии' : 'Под заказ'}
+          {isSoldOutAll ? 'Распродано' : isInStock ? 'В наличии' : 'Под заказ'}
         </span>
 
         {/* Top Right: Wishlist button */}
@@ -159,12 +169,15 @@ function ProductCard({
 
           <button
             type="button"
+            disabled={isSoldOutAll}
             onClick={handleQuickAdd}
-            aria-label="Добавить в корзину"
-            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center border transition-[transform,background-color,border-color,color] duration-150 active:scale-90 cursor-pointer ${
-              justAdded
-                ? 'bg-white text-black border-white scale-105 pill-active-glow'
-                : 'bg-[#161619] border-white/15 text-white hover:bg-white hover:text-black hover:border-white'
+            aria-label={isSoldOutAll ? 'Нет в наличии' : 'Добавить в корзину'}
+            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center border transition-[transform,background-color,border-color,color] duration-150 ${
+              isSoldOutAll
+                ? 'bg-[#101012] border-[#1f1f22] text-[#444444] cursor-not-allowed'
+                : justAdded
+                ? 'bg-white text-black border-white scale-105 pill-active-glow active:scale-90 cursor-pointer'
+                : 'bg-[#161619] border-white/15 text-white hover:bg-white hover:text-black hover:border-white active:scale-90 cursor-pointer'
             }`}
           >
             {justAdded ? (

@@ -1,5 +1,5 @@
 // Public & authenticated bootstrap endpoint: GET /api/catalog
-import { authenticateRequest, ROLES } from '../lib/auth.js';
+import { authenticateRequest, getBotToken, ROLES } from '../lib/auth.js';
 import { getClientIpHash, checkRateLimitPersistent } from '../lib/rateLimit.js';
 import {
   DEFAULT_SETTINGS,
@@ -13,6 +13,25 @@ import {
   safeJsonParse,
   bumpCatalogVersion
 } from '../lib/turso.js';
+
+let cachedBotUsername = (process.env.BOT_USERNAME || '').trim().replace(/^@+/, '');
+
+async function resolveBotUsername() {
+  if (cachedBotUsername) return cachedBotUsername;
+  const token = getBotToken();
+  if (!token) return '';
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/getMe`, {
+      signal: AbortSignal.timeout(2500)
+    });
+    const data = await res.json();
+    if (data?.ok && data?.result?.username) {
+      cachedBotUsername = String(data.result.username).trim().replace(/^@+/, '');
+      return cachedBotUsername;
+    }
+  } catch {}
+  return '';
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -64,11 +83,13 @@ export default async function handler(req, res) {
           configured: true,
           viewerId,
           role,
+          botUsername: await resolveBotUsername(),
           catalogVersion: serverVersion,
           catalogUnchanged: true,
           myOrders: myOrdersRes ? myOrdersRes.rows.map(mapOrderRow) : [],
           adminOrders: null,
-          promos: null
+          promos: null,
+          productStats: null
         });
       }
     }
@@ -91,9 +112,16 @@ export default async function handler(req, res) {
     if (isStaff) {
       batchStmts.push({ sql: `SELECT * FROM orders ORDER BY timestamp DESC LIMIT 500`, args: [] });
       batchStmts.push({ sql: `SELECT * FROM promos ORDER BY created_at DESC LIMIT 200`, args: [] });
+      batchStmts.push({
+        sql: `SELECT product_id, views, cart_adds, fav_adds, updated_at FROM product_stats ORDER BY views DESC, cart_adds DESC LIMIT 100`,
+        args: []
+      });
     }
 
-    const results = await db.batch(batchStmts, 'read');
+    const [results, botUsername] = await Promise.all([
+      db.batch(batchStmts, 'read'),
+      resolveBotUsername()
+    ]);
     let idx = 0;
     const productsRes = results[idx++];
     const infoRes = results[idx++];
@@ -142,12 +170,14 @@ export default async function handler(req, res) {
     const myOrdersRes = hasMyOrders ? results[idx++] : null;
     const allOrdersRes = isStaff ? results[idx++] : null;
     const promosRes = isStaff ? results[idx++] : null;
+    const statsRes = isStaff ? results[idx++] : null;
 
     const payload = {
       ok: true,
       configured: true,
       viewerId,
       role,
+      botUsername,
       catalogVersion,
       catalogUnchanged: false,
       products: productsRes.rows.map(mapProductRow),
@@ -156,7 +186,16 @@ export default async function handler(req, res) {
       hasPromos: Number(promoCountRes.rows[0]?.cnt || 0) > 0,
       myOrders: myOrdersRes ? myOrdersRes.rows.map(mapOrderRow) : [],
       adminOrders: allOrdersRes ? allOrdersRes.rows.map(mapOrderRow) : null,
-      promos: promosRes ? promosRes.rows.map(mapPromoRow) : null
+      promos: promosRes ? promosRes.rows.map(mapPromoRow) : null,
+      productStats: statsRes
+        ? statsRes.rows.map((r) => ({
+            productId: r.product_id,
+            views: Number(r.views) || 0,
+            cartAdds: Number(r.cart_adds) || 0,
+            favAdds: Number(r.fav_adds) || 0,
+            updatedAt: r.updated_at || ''
+          }))
+        : null
     };
 
     return res.status(200).json(payload);

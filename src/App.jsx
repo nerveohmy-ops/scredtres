@@ -32,6 +32,18 @@ const AdminPanel = lazy(() => import('./components/AdminPanel'));
 
 const CATALOG_PAGE_SIZE = 24;
 
+function trackProductEvent(productId, event) {
+  if (!productId || !event || typeof fetch !== 'function') return;
+  try {
+    fetch('/api/analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ productId, event }),
+      keepalive: true
+    }).catch(() => {});
+  } catch {}
+}
+
 const ScrollTopButton = memo(function ScrollTopButton({ hidden }) {
   const [visible, setVisible] = useState(false);
 
@@ -127,6 +139,8 @@ export default function App() {
   // Role & User (localhost preview override only works off-Telegram on localhost)
   const [devRoleOverride, setDevRoleOverride] = useState(null);
   const [serverRole, setServerRole] = useState(null);
+  const [botUsername, setBotUsername] = useState('');
+  const [productStats, setProductStats] = useState([]);
   const tgUser = getTelegramUser(devRoleOverride);
   const role = resolveUserRole(tgUser, devRoleOverride, serverRole);
   const isStaff = canManageProducts(role);
@@ -137,6 +151,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('catalog');
   const [activeCategory, setActiveCategory] = useState('all');
   const [availabilityFilter, setAvailabilityFilter] = useState('all');
+  const [brandFilter, setBrandFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [sortBy, setSortBy] = useState('newest');
@@ -191,6 +206,9 @@ export default function App() {
 
     setDbError('');
     setServerRole(data.role ?? null);
+    if (typeof data.botUsername === 'string' && data.botUsername) {
+      setBotUsername(data.botUsername);
+    }
     if (typeof data.catalogVersion === 'string' && data.catalogVersion) {
       catalogVersionRef.current = data.catalogVersion;
     }
@@ -231,9 +249,11 @@ export default function App() {
     if (Array.isArray(data.adminOrders)) {
       setOrders(data.adminOrders);
       setPromos(data.promos || []);
+      setProductStats(Array.isArray(data.productStats) ? data.productStats : []);
     } else {
       setOrders(data.myOrders || []);
       setPromos([]);
+      setProductStats([]);
     }
   }, []);
 
@@ -253,6 +273,32 @@ export default function App() {
       if (cartToastTimerRef.current) clearTimeout(cartToastTimerRef.current);
     };
   }, [syncCatalogFromServer]);
+
+  const deepLinkHandledRef = useRef(false);
+
+  // Open product automatically from Telegram startapp=product_<id> or ?product=<id>
+  useEffect(() => {
+    if (deepLinkHandledRef.current || products.length === 0) return;
+    let rawParam = '';
+    try {
+      const startParam = tg?.initDataUnsafe?.start_param || '';
+      const urlParams = new URLSearchParams(window.location.search);
+      rawParam = startParam || urlParams.get('product') || urlParams.get('tgWebAppStartParam') || '';
+    } catch {}
+    if (!rawParam) {
+      deepLinkHandledRef.current = true;
+      return;
+    }
+    const targetId = rawParam.startsWith('product_') ? rawParam.slice('product_'.length) : rawParam;
+    const matched = products.find((p) => p.id === targetId);
+    if (matched) {
+      deepLinkHandledRef.current = true;
+      setSelectedProduct(matched);
+      trackProductEvent(matched.id, 'view');
+    } else if (bootstrapDone) {
+      deepLinkHandledRef.current = true;
+    }
+  }, [products, bootstrapDone]);
 
   // Protect admin tab if role drops to buyer
   useEffect(() => {
@@ -366,6 +412,19 @@ export default function App() {
     };
   }, [selectedProduct, cartOpen, checkoutOpen]);
 
+  const availableBrands = useMemo(() => {
+    const counts = new Map();
+    for (const p of products) {
+      const b = (p.brand || '').trim();
+      if (!b) continue;
+      counts.set(b, (counts.get(b) || 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+      .slice(0, 18);
+  }, [products]);
+
   // Filtered & sorted catalog list (uses deferredSearchQuery to keep typing responsive)
   const filteredProducts = useMemo(() => {
     const query = deferredSearchQuery.trim().toLowerCase();
@@ -375,6 +434,7 @@ export default function App() {
     const list = products.filter((p) => {
       if (activeCategory !== 'all' && p.category !== activeCategory) return false;
       if (availabilityFilter !== 'all' && p.availability !== availabilityFilter) return false;
+      if (brandFilter !== 'all' && (p.brand || '').trim() !== brandFilter) return false;
 
       if (query) {
         const hay = `${p.name || ''} ${p.brand || ''} ${p.description || ''}`.toLowerCase();
@@ -402,11 +462,12 @@ export default function App() {
     }
 
     return sorted;
-  }, [products, activeCategory, availabilityFilter, deferredSearchQuery, sortBy, minPrice, maxPrice]);
+  }, [products, activeCategory, availabilityFilter, brandFilter, deferredSearchQuery, sortBy, minPrice, maxPrice]);
 
   const handleResetFilters = useCallback(() => {
     setActiveCategory('all');
     setAvailabilityFilter('all');
+    setBrandFilter('all');
     setSearchQuery('');
     setSortBy('newest');
     setMinPrice('');
@@ -423,7 +484,16 @@ export default function App() {
   // Cart Actions (stored strictly as { product, size, quantity })
   const handleAddToCart = useCallback((product, size, quantity = 1) => {
     const chosenSize = size || product.sizes?.[0] || 'ONE SIZE';
-    const addQty = Math.max(1, Math.min(99, Number(quantity) || 1));
+    const stockLimit =
+      product.availability === 'in_stock' &&
+      product.sizeStock &&
+      typeof product.sizeStock[chosenSize] === 'number'
+        ? product.sizeStock[chosenSize]
+        : null;
+    if (stockLimit !== null && stockLimit <= 0) return;
+
+    const addQty = Math.max(1, Math.min(stockLimit ?? 99, Number(quantity) || 1));
+    trackProductEvent(product.id, 'cart');
     setCart((prev) => {
       const existingIndex = prev.findIndex(
         (item) => item.product.id === product.id && item.size === chosenSize
@@ -433,7 +503,7 @@ export default function App() {
         updated[existingIndex] = {
           ...updated[existingIndex],
           product,
-          quantity: Math.min(99, updated[existingIndex].quantity + addQty)
+          quantity: Math.min(stockLimit ?? 99, updated[existingIndex].quantity + addQty)
         };
         return updated;
       }
@@ -473,17 +543,45 @@ export default function App() {
 
   // Favorites Actions
   const handleToggleFavorite = useCallback((productId) => {
-    setFavorites((prev) =>
-      prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
-    );
+    setFavorites((prev) => {
+      if (prev.includes(productId)) {
+        return prev.filter((id) => id !== productId);
+      }
+      trackProductEvent(productId, 'fav');
+      return [...prev, productId];
+    });
   }, []);
+
+  const handleOpenProduct = useCallback((product) => {
+    setSelectedProduct(product);
+    if (product?.id) {
+      trackProductEvent(product.id, 'view');
+    }
+  }, []);
+
+  const similarProducts = useMemo(() => {
+    if (!selectedProduct) return [];
+    const targetBrand = (selectedProduct.brand || '').trim().toLowerCase();
+    const targetCat = selectedProduct.category;
+    const scored = [];
+    for (const p of products) {
+      if (p.id === selectedProduct.id) continue;
+      const sameCat = p.category === targetCat;
+      const sameBrand = targetBrand && (p.brand || '').trim().toLowerCase() === targetBrand;
+      if (!sameCat && !sameBrand) continue;
+      const score = (sameBrand ? 2 : 0) + (sameCat ? 1 : 0);
+      scored.push({ product: p, score });
+    }
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 4).map((x) => x.product);
+  }, [selectedProduct, products]);
 
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
 
   // Progressive catalog batching so initial mount & mobile scroll stay smooth
   useEffect(() => {
     setVisibleCount(CATALOG_PAGE_SIZE);
-  }, [activeCategory, availabilityFilter, searchQuery, sortBy, minPrice, maxPrice]);
+  }, [activeCategory, availabilityFilter, brandFilter, searchQuery, sortBy, minPrice, maxPrice]);
 
   const visibleProducts = useMemo(
     () => filteredProducts.slice(0, visibleCount),
@@ -588,6 +686,31 @@ export default function App() {
     setOrders((prev) => [orderRecord, ...prev]);
     setCart([]);
     setAppliedPromo(null);
+    if (Array.isArray(orderRecord?.items) && orderRecord.items.length > 0) {
+      const deductedByProd = new Map();
+      for (const it of orderRecord.items) {
+        if (!it?.id || !it?.size) continue;
+        const map = deductedByProd.get(it.id) || {};
+        map[it.size] = (map[it.size] || 0) + (Number(it.quantity) || 1);
+        deductedByProd.set(it.id, map);
+      }
+      setProducts((prev) =>
+        prev.map((p) => {
+          if (p.availability !== 'in_stock' || !p.sizeStock) return p;
+          const ded = deductedByProd.get(p.id);
+          if (!ded) return p;
+          const nextStock = { ...p.sizeStock };
+          let changed = false;
+          for (const [sz, qty] of Object.entries(ded)) {
+            if (typeof nextStock[sz] === 'number') {
+              nextStock[sz] = Math.max(0, nextStock[sz] - qty);
+              changed = true;
+            }
+          }
+          return changed ? { ...p, sizeStock: nextStock } : p;
+        })
+      );
+    }
   };
 
   // Admin / Support CRUD Actions (writes to Turso via /api/admin when configured)
@@ -912,6 +1035,9 @@ export default function App() {
         onAvailabilityChange={handleSelectAvailability}
         activeCategory={activeCategory}
         onSelectCategory={handleSelectCategory}
+        brandFilter={brandFilter}
+        onBrandChange={setBrandFilter}
+        availableBrands={availableBrands}
         sortBy={sortBy}
         onSortChange={setSortBy}
         minPrice={minPrice}
@@ -1045,7 +1171,7 @@ export default function App() {
                       <ProductCard
                         key={product.id}
                         product={product}
-                        onSelectProduct={setSelectedProduct}
+                        onSelectProduct={handleOpenProduct}
                         isFavorite={favoriteSet.has(product.id)}
                         onToggleFavorite={handleToggleFavorite}
                         onQuickAddToCart={handleQuickAddCard}
@@ -1080,7 +1206,7 @@ export default function App() {
             <FavoritesView
               favoriteIds={favorites}
               products={products}
-              onSelectProduct={setSelectedProduct}
+              onSelectProduct={handleOpenProduct}
               onToggleFavorite={handleToggleFavorite}
               onAddToCart={handleAddToCart}
               onGoToCatalog={handleGoToCatalogTab}
@@ -1135,7 +1261,8 @@ export default function App() {
               localSyncNotice={localSyncNotice}
               onDismissLocalSyncNotice={() => setLocalSyncNotice('')}
               onSyncLocalToTurso={handleSyncLocalToTurso}
-              onOpenProduct={setSelectedProduct}
+              onOpenProduct={handleOpenProduct}
+              productStats={productStats}
             />
           )}
         </Suspense>
@@ -1189,6 +1316,9 @@ export default function App() {
           isFavorite={favoriteSet.has(selectedProduct.id)}
           onToggleFavorite={handleToggleFavorite}
           supportUsername={supportUsername}
+          botUsername={botUsername}
+          similarProducts={similarProducts}
+          onSelectProduct={handleOpenProduct}
         />
       )}
 

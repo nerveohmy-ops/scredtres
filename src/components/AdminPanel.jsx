@@ -15,7 +15,8 @@ import {
   RefreshCw,
   Tag,
   Copy,
-  Search
+  Search,
+  BarChart3
 } from 'lucide-react';
 import {
   CATEGORIES,
@@ -40,6 +41,7 @@ const EMPTY_PRODUCT_FORM = {
   oldPrice: '',
   sizes: ['S', 'M', 'L', 'XL'],
   customSizesInput: '',
+  sizeStock: {},
   images: [],
   description: '',
   detailsText: ''
@@ -71,7 +73,8 @@ export default function AdminPanel({
   localSyncNotice = '',
   onDismissLocalSyncNotice,
   onSyncLocalToTurso,
-  onOpenProduct
+  onOpenProduct,
+  productStats = []
 }) {
   const isOwner = canManageSettings(role);
   const [section, setSection] = useState('products');
@@ -167,6 +170,7 @@ export default function AdminPanel({
       oldPrice: p.oldPrice ? String(p.oldPrice) : '',
       sizes: selectedDefaults,
       customSizesInput: customSizes.join(', '),
+      sizeStock: p.sizeStock && typeof p.sizeStock === 'object' ? { ...p.sizeStock } : {},
       images: p.images || [],
       description: p.description || '',
       detailsText: (p.details || []).join('\n')
@@ -261,6 +265,18 @@ export default function AdminPanel({
     const combinedSizes = [...new Set([...editingProduct.sizes, ...customSizes])];
     const finalSizes = combinedSizes.length > 0 ? combinedSizes : ['ONE SIZE'];
 
+    const cleanSizeStock = {};
+    if (editingProduct.availability === 'in_stock' && editingProduct.sizeStock) {
+      for (const sz of finalSizes) {
+        const rawVal = editingProduct.sizeStock[sz];
+        if (rawVal === '' || rawVal === null || rawVal === undefined) continue;
+        const parsed = Number(rawVal);
+        if (Number.isFinite(parsed) && parsed >= 0) {
+          cleanSizeStock[sz] = Math.min(9999, Math.floor(parsed));
+        }
+      }
+    }
+
     const detailsList = editingProduct.detailsText
       .split('\n')
       .map((line) => line.trim())
@@ -276,6 +292,7 @@ export default function AdminPanel({
       price: numericPrice,
       oldPrice: numericOldPrice && numericOldPrice > numericPrice ? numericOldPrice : null,
       sizes: finalSizes,
+      sizeStock: cleanSizeStock,
       images: editingProduct.images,
       description: editingProduct.description.trim(),
       details: detailsList,
@@ -470,8 +487,61 @@ export default function AdminPanel({
     { id: 'info', label: `Инфо (${infoItems.length})`, icon: FileText },
     { id: 'orders', label: `Заказы (${orders.length})`, icon: ShoppingBag },
     { id: 'promos', label: `Промокоды (${promos.length})`, icon: Tag },
+    { id: 'analytics', label: 'Аналитика', icon: BarChart3 },
     ...(isOwner ? [{ id: 'settings', label: 'Настройки', icon: Settings }] : [])
   ];
+
+  const analyticsSummary = useMemo(() => {
+    const activeOrders = orders.filter((o) => o.status !== 'cancelled');
+    const revenue = activeOrders.reduce((sum, o) => sum + Number(o.pricing?.total || 0), 0);
+    const avgCheck = activeOrders.length > 0 ? Math.round(revenue / activeOrders.length) : 0;
+    const inStockCount = products.filter((p) => p.availability === 'in_stock').length;
+
+    const orderedQtyById = new Map();
+    for (const ord of activeOrders) {
+      for (const it of ord.items || []) {
+        if (!it?.id) continue;
+        orderedQtyById.set(it.id, (orderedQtyById.get(it.id) || 0) + (Number(it.quantity) || 1));
+      }
+    }
+
+    const productById = new Map(products.map((p) => [p.id, p]));
+    const statsById = new Map();
+    for (const s of productStats || []) {
+      if (s?.productId) statsById.set(s.productId, s);
+    }
+    for (const [pid, qty] of orderedQtyById.entries()) {
+      if (!statsById.has(pid)) {
+        statsById.set(pid, { productId: pid, views: 0, cartAdds: 0, favAdds: 0 });
+      }
+    }
+
+    const topProducts = Array.from(statsById.values())
+      .map((s) => {
+        const prod = productById.get(s.productId) || null;
+        const ordersQty = orderedQtyById.get(s.productId) || 0;
+        const score = (Number(s.views) || 0) + (Number(s.cartAdds) || 0) * 5 + (Number(s.favAdds) || 0) * 3 + ordersQty * 10;
+        return {
+          ...s,
+          ordersQty,
+          score,
+          product: prod
+        };
+      })
+      .filter((row) => row.product && row.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 15);
+
+    return {
+      totalOrders: orders.length,
+      activeOrdersCount: activeOrders.length,
+      revenue,
+      avgCheck,
+      inStockCount,
+      preOrderCount: Math.max(0, products.length - inStockCount),
+      topProducts
+    };
+  }, [orders, products, productStats]);
 
   const filteredAdminProducts = useMemo(() => {
     const q = productSearchQuery.trim().toLowerCase();
@@ -602,7 +672,7 @@ export default function AdminPanel({
               onClick={() => {
                 haptic.select();
                 setSection(tab.id);
-                if (tab.id === 'orders' && typeof onRefreshCatalog === 'function') {
+                if ((tab.id === 'orders' || tab.id === 'analytics') && typeof onRefreshCatalog === 'function') {
                   onRefreshCatalog();
                 }
               }}
@@ -960,6 +1030,49 @@ export default function AdminPanel({
                   placeholder="Свои размеры через запятую (напр. 40, 41, 42, 43)"
                   className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2 rounded-xl outline-none mt-1"
                 />
+                {editingProduct.availability === 'in_stock' && (() => {
+                  const customList = editingProduct.customSizesInput
+                    .split(',')
+                    .map((s) => s.trim().toUpperCase())
+                    .filter(Boolean);
+                  const activeSizes = [...new Set([...editingProduct.sizes, ...customList])];
+                  const sizesForStock = activeSizes.length > 0 ? activeSizes : ['ONE SIZE'];
+                  return (
+                    <div className="pt-2 space-y-1.5">
+                      <span className="block text-[11px] text-[#777777]">
+                        Остаток по размерам (пусто = без лимита, 0 = закончился)
+                      </span>
+                      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                        {sizesForStock.map((sz) => (
+                          <label
+                            key={sz}
+                            className="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl bg-black border border-[#222222] text-xs"
+                          >
+                            <span className="text-[#aaaaaa] font-medium truncate">{sz}</span>
+                            <input
+                              type="number"
+                              min="0"
+                              max="9999"
+                              placeholder="∞"
+                              value={editingProduct.sizeStock?.[sz] ?? ''}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setEditingProduct((prev) => ({
+                                  ...prev,
+                                  sizeStock: {
+                                    ...(prev.sizeStock || {}),
+                                    [sz]: val === '' ? '' : Math.max(0, Math.floor(Number(val) || 0))
+                                  }
+                                }));
+                              }}
+                              className="w-12 bg-transparent text-right text-white outline-none placeholder-[#444444]"
+                            />
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Images */}
@@ -1827,6 +1940,95 @@ export default function AdminPanel({
                                 <Trash2 className="w-3 h-3" />
                               )}
                             </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ==================== SECTION: ANALYTICS ==================== */}
+      {section === 'analytics' && (
+        <div className="space-y-4 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="p-3.5 rounded-2xl bg-[#080808] border border-[#1a1a1a] space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#777777]">Выручка</div>
+              <div className="text-base font-bold text-white">{formatPrice(analyticsSummary.revenue)}</div>
+              <div className="text-[10px] text-[#666666]">Активных заказов: {analyticsSummary.activeOrdersCount}</div>
+            </div>
+            <div className="p-3.5 rounded-2xl bg-[#080808] border border-[#1a1a1a] space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#777777]">Средний чек</div>
+              <div className="text-base font-bold text-white">{formatPrice(analyticsSummary.avgCheck)}</div>
+              <div className="text-[10px] text-[#666666]">Всего заказов: {analyticsSummary.totalOrders}</div>
+            </div>
+            <div className="p-3.5 rounded-2xl bg-[#080808] border border-[#1a1a1a] space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#777777]">В наличии</div>
+              <div className="text-base font-bold text-white">{analyticsSummary.inStockCount} шт.</div>
+              <div className="text-[10px] text-[#666666]">Быстрая отправка</div>
+            </div>
+            <div className="p-3.5 rounded-2xl bg-[#080808] border border-[#1a1a1a] space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#777777]">Под заказ</div>
+              <div className="text-base font-bold text-white">{analyticsSummary.preOrderCount} шт.</div>
+              <div className="text-[10px] text-[#666666]">Из Китая 7–15 дн.</div>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#080808] border border-[#1a1a1a] space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-white">Топ популярных товаров</h3>
+              <span className="text-[11px] text-[#666666]">Просмотры · Корзина · Избр. · Заказы</span>
+            </div>
+
+            {analyticsSummary.topProducts.length === 0 ? (
+              <p className="text-xs text-[#666666] py-6 text-center">
+                Статистика пока накапливается — она появится, как только покупатели начнут открывать карточки товаров.
+              </p>
+            ) : (
+              <div className="space-y-2">
+                {analyticsSummary.topProducts.map((row, idx) => {
+                  const thumb = row.product.images?.[0];
+                  return (
+                    <div
+                      key={row.productId}
+                      onClick={() => onOpenProduct?.(row.product)}
+                      className="p-2.5 rounded-xl bg-black border border-[#18181b] hover:border-[#333336] flex items-center justify-between gap-3 cursor-pointer transition-colors"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-5 text-[11px] font-bold text-[#666666] shrink-0">
+                          #{idx + 1}
+                        </span>
+                        <div className="w-9 h-9 rounded-lg bg-[#111114] overflow-hidden shrink-0">
+                          {thumb ? (
+                            <img src={thumb} alt="" className="w-full h-full object-cover" />
+                          ) : (
+                            <Package className="w-4 h-4 text-[#444444] m-2.5" />
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-medium text-white truncate">
+                            {row.product.name}
+                          </div>
+                          <div className="text-[10.5px] text-[#777777]">
+                            {formatPrice(row.product.price)}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2.5 shrink-0 text-[11px] text-[#aaaaaa]">
+                        <span title="Просмотры">{row.views} просм.</span>
+                        <span className="text-[#444444]">·</span>
+                        <span title="В корзину">{row.cartAdds} корз.</span>
+                        <span className="text-[#444444]">·</span>
+                        <span title="В избранное">{row.favAdds} избр.</span>
+                        {row.ordersQty > 0 && (
+                          <>
+                            <span className="text-[#444444]">·</span>
+                            <span className="text-white font-semibold">{row.ordersQty} зак.</span>
                           </>
                         )}
                       </div>

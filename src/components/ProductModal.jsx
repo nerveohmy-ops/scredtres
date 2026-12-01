@@ -12,19 +12,23 @@ import {
   ShoppingBag,
   ChevronLeft,
   ChevronRight,
-  ZoomIn
+  ZoomIn,
+  Share2
 } from 'lucide-react';
 import { haptic, registerBackHandler } from '../utils/telegram';
 import { formatPrice } from '../utils/store';
 import { CATEGORIES, DEFAULT_DELIVERY_DAYS } from '../data/products';
 
-export default function ProductModal({ 
-  product, 
-  onClose, 
-  onAddToCart, 
-  isFavorite, 
+export default function ProductModal({
+  product,
+  onClose,
+  onAddToCart,
+  isFavorite,
   onToggleFavorite,
-  supportUsername = 'dybriansik'
+  supportUsername = 'dybriansik',
+  botUsername = '',
+  similarProducts = [],
+  onSelectProduct
 }) {
   const sizesList = product?.sizes && product.sizes.length > 0 ? product.sizes : ['ONE SIZE'];
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -34,7 +38,10 @@ export default function ProductModal({
   const [addedAnimation, setAddedAnimation] = useState(false);
   const [brokenImages, setBrokenImages] = useState({});
   const [zoomOpen, setZoomOpen] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
   const addTimerRef = useRef(null);
+  const shareTimerRef = useRef(null);
+  const bodyScrollRef = useRef(null);
   const touchStartXRef = useRef(null);
 
   const images = product?.images || [];
@@ -52,13 +59,26 @@ export default function ProductModal({
   useEffect(() => {
     if (!product) return;
     const nextSizes = product.sizes && product.sizes.length > 0 ? product.sizes : ['ONE SIZE'];
+    const stockMap =
+      product.availability === 'in_stock' && product.sizeStock && typeof product.sizeStock === 'object'
+        ? product.sizeStock
+        : {};
+    const firstAvailable =
+      nextSizes.find((sz) => {
+        const count = stockMap[sz];
+        return typeof count !== 'number' || count > 0;
+      }) || nextSizes[0];
     setActiveImageIndex(0);
-    setSelectedSize(nextSizes[0]);
+    setSelectedSize(firstAvailable);
     setQuantity(1);
     setShowSizeGuide(false);
     setAddedAnimation(false);
     setBrokenImages({});
     setZoomOpen(false);
+    setShareCopied(false);
+    if (bodyScrollRef.current) {
+      bodyScrollRef.current.scrollTop = 0;
+    }
   }, [product?.id]);
 
   useEffect(() => {
@@ -79,6 +99,7 @@ export default function ProductModal({
   useEffect(() => {
     return () => {
       if (addTimerRef.current) clearTimeout(addTimerRef.current);
+      if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
     };
   }, []);
 
@@ -88,6 +109,47 @@ export default function ProductModal({
   const isPreOrder = product.availability === 'pre_order';
   const categoryName = CATEGORIES.find((c) => c.id === product.category)?.name || product.category;
   const supportHandle = (supportUsername || 'dybriansik').replace(/^@/, '').trim() || 'dybriansik';
+  const sizeStockMap =
+    !isPreOrder && product.sizeStock && typeof product.sizeStock === 'object' ? product.sizeStock : {};
+  const getSizeStock = (sz) => {
+    const val = sizeStockMap[sz];
+    return typeof val === 'number' && Number.isFinite(val) ? val : null;
+  };
+  const selectedSizeStock = getSizeStock(selectedSize);
+  const isSelectedSizeSoldOut = selectedSizeStock !== null && selectedSizeStock <= 0;
+  const allSizesSoldOut = sizesList.every((sz) => {
+    const c = getSizeStock(sz);
+    return c !== null && c <= 0;
+  });
+  const maxSelectableQty =
+    selectedSizeStock !== null && selectedSizeStock > 0 ? Math.min(99, selectedSizeStock) : 99;
+
+  const handleShareProduct = async () => {
+    haptic.light();
+    const cleanBot = (botUsername || '').trim().replace(/^@+/, '');
+    const shareUrl = cleanBot
+      ? `https://t.me/${cleanBot}?startapp=product_${encodeURIComponent(product.id)}`
+      : `${window.location.origin}/?product=${encodeURIComponent(product.id)}`;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+      }
+      setShareCopied(true);
+      if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
+      shareTimerRef.current = setTimeout(() => setShareCopied(false), 1800);
+    } catch {}
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: product.name,
+          text: `${product.name} — ${formatPrice(product.price)}`,
+          url: shareUrl
+        });
+      } catch {}
+    }
+  };
 
   const handleTouchStart = (e) => {
     touchStartXRef.current = e.touches?.[0]?.clientX ?? null;
@@ -129,6 +191,26 @@ export default function ProductModal({
           
           <div className="flex items-center gap-2">
             <button
+              type="button"
+              onClick={handleShareProduct}
+              aria-label="Поделиться товаром"
+              title="Поделиться товаром"
+              className={`h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                shareCopied
+                  ? 'px-2.5 gap-1 border-white bg-white text-black text-[10px] font-semibold'
+                  : 'w-8 border-[#222222] text-[#888888] hover:text-white hover:border-white'
+              }`}
+            >
+              {shareCopied ? (
+                <>
+                  <Check className="w-3 h-3" />
+                  <span>Скопировано</span>
+                </>
+              ) : (
+                <Share2 className="w-3.5 h-3.5" />
+              )}
+            </button>
+            <button
               onClick={() => {
                 haptic.light();
                 onToggleFavorite(product.id);
@@ -152,7 +234,7 @@ export default function ProductModal({
         </div>
 
         {/* Modal Body */}
-        <div className="overflow-y-auto flex-1 p-4 sm:p-6 space-y-6">
+        <div ref={bodyScrollRef} className="overflow-y-auto flex-1 p-4 sm:p-6 space-y-6">
           
           {/* Main Visual (auto-fits exact photo aspect ratio, swipe + click to zoom) */}
           <div className="space-y-2.5">
@@ -311,18 +393,27 @@ export default function ProductModal({
             <div className="grid grid-cols-4 gap-2">
               {sizesList.map((size) => {
                 const isSelected = selectedSize === size;
+                const stockVal = getSizeStock(size);
+                const isSoldOut = stockVal !== null && stockVal <= 0;
                 return (
                   <button
                     key={size}
                     type="button"
+                    disabled={isSoldOut}
                     onClick={() => {
+                      if (isSoldOut) return;
                       haptic.select();
                       setSelectedSize(size);
+                      if (stockVal !== null && stockVal > 0 && quantity > stockVal) {
+                        setQuantity(stockVal);
+                      }
                     }}
-                    className={`py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all border cursor-pointer ${
-                      isSelected
-                        ? 'bg-white text-black border-white shadow-sm'
-                        : 'bg-black text-[#888888] border-[#222222] hover:border-[#444444] hover:text-white'
+                    className={`py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all border ${
+                      isSoldOut
+                        ? 'bg-black/40 text-[#444444] border-[#181818] line-through cursor-not-allowed'
+                        : isSelected
+                        ? 'bg-white text-black border-white shadow-sm cursor-pointer'
+                        : 'bg-black text-[#888888] border-[#222222] hover:border-[#444444] hover:text-white cursor-pointer'
                     }`}
                   >
                     {size}
@@ -330,6 +421,14 @@ export default function ProductModal({
                 );
               })}
             </div>
+
+            {selectedSizeStock !== null && (
+              <div className="text-[11px] text-[#888888]">
+                {selectedSizeStock > 0
+                  ? `В наличии (${selectedSize}): ${selectedSizeStock} шт.`
+                  : `Размер ${selectedSize} закончился`}
+              </div>
+            )}
 
             {showSizeGuide && (
               <div className="p-3.5 bg-black border border-[#1a1a1a] rounded-xl text-xs space-y-2 text-[#888888]">
@@ -365,9 +464,10 @@ export default function ProductModal({
                 type="button"
                 onClick={() => {
                   haptic.light();
-                  setQuantity(quantity + 1);
+                  setQuantity(Math.min(maxSelectableQty, quantity + 1));
                 }}
-                className="text-[#888888] hover:text-white cursor-pointer"
+                disabled={quantity >= maxSelectableQty || isSelectedSizeSoldOut}
+                className="text-[#888888] hover:text-white disabled:opacity-30 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
@@ -396,21 +496,75 @@ export default function ProductModal({
             </div>
           )}
 
+          {/* Similar Products */}
+          {Array.isArray(similarProducts) && similarProducts.length > 0 && typeof onSelectProduct === 'function' && (
+            <div className="space-y-3 pt-2 border-t border-[#141414]">
+              <div className="text-xs text-[#aaaaaa] uppercase tracking-wider">
+                Похожие товары
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {similarProducts.map((sim) => {
+                  const simImg = Array.isArray(sim.images) && sim.images.length > 0 ? sim.images[0] : '';
+                  return (
+                    <button
+                      key={sim.id}
+                      type="button"
+                      onClick={() => {
+                        haptic.light();
+                        onSelectProduct(sim);
+                      }}
+                      className="text-left rounded-xl bg-[#0d0d10] border border-[#1c1c1f] hover:border-white/40 overflow-hidden transition-colors cursor-pointer flex flex-col"
+                    >
+                      <div className="aspect-square w-full bg-[#121215] overflow-hidden">
+                        {simImg ? (
+                          <img
+                            src={simImg}
+                            alt={sim.name}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover object-center"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-[#3a3a3a]">
+                            <ImageOff className="w-4 h-4" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-2 space-y-0.5">
+                        <div className="text-[11px] font-medium text-white line-clamp-1">
+                          {sim.name}
+                        </div>
+                        <div className="text-[11px] font-bold text-[#cccccc]">
+                          {formatPrice(sim.price)}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
         </div>
 
         {/* Bottom Rounded Action: Add to Cart Only */}
         <div className="p-4 border-t border-[#141414] bg-black safe-pb">
           <button
             type="button"
+            disabled={allSizesSoldOut || isSelectedSizeSoldOut}
             onClick={handleAddToCart}
             aria-label="Добавить в корзину"
-            className={`w-full py-3.5 px-5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all border cursor-pointer flex items-center justify-center gap-2 shadow-md ${
-              addedAnimation
-                ? 'bg-[#e5e5e5] text-black border-white'
-                : 'bg-white text-black border-white hover:bg-[#dddddd]'
+            className={`w-full py-3.5 px-5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all border flex items-center justify-center gap-2 shadow-md ${
+              allSizesSoldOut || isSelectedSizeSoldOut
+                ? 'bg-[#141414] text-[#555555] border-[#222222] cursor-not-allowed'
+                : addedAnimation
+                ? 'bg-[#e5e5e5] text-black border-white cursor-pointer'
+                : 'bg-white text-black border-white hover:bg-[#dddddd] cursor-pointer'
             }`}
           >
-            {addedAnimation ? (
+            {allSizesSoldOut || isSelectedSizeSoldOut ? (
+              <span>Нет в наличии</span>
+            ) : addedAnimation ? (
               <>
                 <Check className="w-4 h-4 shrink-0" />
                 <span>Добавлено в корзину</span>

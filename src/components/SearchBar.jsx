@@ -12,6 +12,9 @@ export default function SearchBar({
   onAvailabilityChange,
   activeCategory,
   onSelectCategory,
+  brandFilter = 'all',
+  onBrandChange,
+  availableBrands = [],
   sortBy,
   onSortChange,
   minPrice,
@@ -138,6 +141,51 @@ export default function SearchBar({
               })}
             </div>
           </div>
+
+          {/* Brand Filter */}
+          {Array.isArray(availableBrands) && availableBrands.length > 0 && typeof onBrandChange === 'function' && (
+            <div className="space-y-2">
+              <span className="text-[11px] uppercase tracking-wider text-[#777777] block">
+                Бренд
+              </span>
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptic.select();
+                    onBrandChange('all');
+                  }}
+                  className={`px-3.5 py-1.5 rounded-full text-xs border shrink-0 transition-all cursor-pointer ${
+                    brandFilter === 'all'
+                      ? 'bg-white text-black font-semibold border-white'
+                      : 'bg-black text-[#888888] border-[#222222] hover:border-[#444444] hover:text-white'
+                  }`}
+                >
+                  Все бренды
+                </button>
+                {availableBrands.map((brandItem) => {
+                  const isActive = brandFilter === brandItem.name;
+                  return (
+                    <button
+                      key={brandItem.name}
+                      type="button"
+                      onClick={() => {
+                        haptic.select();
+                        onBrandChange(brandItem.name);
+                      }}
+                      className={`px-3.5 py-1.5 rounded-full text-xs border shrink-0 transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-white text-black font-semibold border-white'
+                          : 'bg-black text-[#888888] border-[#222222] hover:border-[#444444] hover:text-white'
+                      }`}
+                    >
+                      {brandItem.name} ({brandItem.count})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Price Range & Sort */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">

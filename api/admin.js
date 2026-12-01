@@ -15,6 +15,7 @@ import {
   safeJsonParse,
   readSettings,
   buildProductStatement,
+  sanitizeSizeStock,
   buildInfoStatement,
   buildOrderStatement,
   recordAuditLog,
@@ -149,6 +150,9 @@ function validateProductPayload(p) {
       ? new Date(p.createdAt).toISOString()
       : new Date().toISOString();
 
+  const sizeStock =
+    availability === 'in_stock' ? sanitizeSizeStock(p.sizeStock, sizes) : {};
+
   return {
     value: {
       id: idCheck.value,
@@ -160,6 +164,7 @@ function validateProductPayload(p) {
       price: Math.round(price),
       oldPrice,
       sizes,
+      sizeStock,
       images,
       description: descCheck.value,
       details,

@@ -14,7 +14,9 @@ import {
   mapOrderRow,
   readSettings,
   safeJsonParse,
-  sanitizeImageUrl
+  sanitizeImageUrl,
+  sanitizeSizeStock,
+  bumpCatalogVersion
 } from '../lib/turso.js';
 
 function collectStaffChatIds() {
@@ -277,7 +279,7 @@ export default async function handler(req, res) {
       if (productIds.length > 0) {
         const placeholders = productIds.map(() => '?').join(', ');
         const prodRes = await db.execute({
-          sql: `SELECT id, name, price, availability, images_json, sizes_json FROM products WHERE id IN (${placeholders})`,
+          sql: `SELECT id, name, price, availability, images_json, sizes_json, size_stock_json FROM products WHERE id IN (${placeholders})`,
           args: productIds
         });
         for (const row of prodRes.rows) {
@@ -285,7 +287,15 @@ export default async function handler(req, res) {
         }
       }
 
-      // Reject order if ANY item id does not exist in products table or size is invalid
+      // Aggregate requested quantity per (productId, size) for accurate stock check
+      const requestedPerSize = new Map();
+      for (const item of normalizedInputItems) {
+        const key = `${item.id}::${item.size}`;
+        requestedPerSize.set(key, (requestedPerSize.get(key) || 0) + item.quantity);
+      }
+
+      // Reject order if ANY item id does not exist in products table, size is invalid, or stock is insufficient
+      const stockSnapshots = new Map();
       for (const item of normalizedInputItems) {
         const dbProd = dbProducts.get(item.id);
         if (!dbProd) {
@@ -302,6 +312,26 @@ export default async function handler(req, res) {
             configured: true,
             error: `Недоступный размер (${item.size}) для товара «${dbProd.name}»`
           });
+        }
+        if (dbProd.availability === 'in_stock') {
+          let stockObj = stockSnapshots.get(item.id);
+          if (!stockObj) {
+            stockObj = sanitizeSizeStock(safeJsonParse(dbProd.size_stock_json, {}), allowedSizes);
+            stockSnapshots.set(item.id, stockObj);
+          }
+          if (typeof stockObj[item.size] === 'number') {
+            const needed = requestedPerSize.get(`${item.id}::${item.size}`) || item.quantity;
+            if (stockObj[item.size] < needed) {
+              return res.status(400).json({
+                ok: false,
+                configured: true,
+                error:
+                  stockObj[item.size] <= 0
+                    ? `Товар «${dbProd.name}» (${item.size}) уже распродан`
+                    : `Доступно только ${stockObj[item.size]} шт. для «${dbProd.name}» (${item.size})`
+              });
+            }
+          }
         }
       }
 
@@ -411,9 +441,45 @@ export default async function handler(req, res) {
         }
       }
 
+      const updatedStockList = [];
+      for (const [prodId, origStock] of stockSnapshots.entries()) {
+        const nextStock = { ...origStock };
+        let changed = false;
+        for (const [key, needed] of requestedPerSize.entries()) {
+          if (!key.startsWith(`${prodId}::`)) continue;
+          const sz = key.slice(prodId.length + 2);
+          if (typeof nextStock[sz] === 'number') {
+            nextStock[sz] = Math.max(0, nextStock[sz] - needed);
+            changed = true;
+          }
+        }
+        if (changed) {
+          updatedStockList.push({
+            prodId,
+            origJson: JSON.stringify(origStock),
+            nextJson: JSON.stringify(nextStock)
+          });
+        }
+      }
+
       try {
+        for (const st of updatedStockList) {
+          await db.execute({
+            sql: `UPDATE products SET size_stock_json = ? WHERE id = ?`,
+            args: [st.nextJson, st.prodId]
+          });
+        }
         await db.execute(buildOrderStatement(finalOrder));
+        if (updatedStockList.length > 0) {
+          await bumpCatalogVersion(db);
+        }
       } catch (insertErr) {
+        for (const st of updatedStockList) {
+          await db.execute({
+            sql: `UPDATE products SET size_stock_json = ? WHERE id = ?`,
+            args: [st.origJson, st.prodId]
+          }).catch(() => {});
+        }
         if (appliedPromoCode) {
           await db.execute({
             sql: `UPDATE promos SET used_count = MAX(0, COALESCE(used_count, 0) - 1) WHERE code = ?`,
