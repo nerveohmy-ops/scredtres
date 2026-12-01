@@ -128,7 +128,7 @@ export default function ProductModal({
     haptic.light();
     const cleanBot = (botUsername || '').trim().replace(/^@+/, '');
     const shareUrl = cleanBot
-      ? `https://t.me/${cleanBot}?start=product_${encodeURIComponent(product.id)}`
+      ? `https://t.me/${cleanBot}?startapp=product_${encodeURIComponent(product.id)}`
       : `${window.location.origin}/?product=${encodeURIComponent(product.id)}`;
 
     try {
