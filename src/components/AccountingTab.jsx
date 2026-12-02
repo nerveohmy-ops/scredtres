@@ -4,7 +4,11 @@ import {
   Pencil,
   X,
   Calculator,
-  Truck
+  Truck,
+  Bot,
+  PenLine,
+  CheckCircle2,
+  Clock
 } from 'lucide-react';
 import { formatPrice } from '../utils/store';
 import { haptic } from '../utils/telegram';
@@ -29,31 +33,32 @@ function saveLastYuanRate(rate) {
   } catch {}
 }
 
-function computeEntryNumbers(entry, includeDeliveryOverride = null) {
+export function calculateAccountingEntry(entry) {
+  const source = entry?.source === 'from_bot' ? 'from_bot' : entry?.orderId ? 'from_bot' : 'manual';
+  const buyoutType = entry?.buyoutType === 'without_delivery' ? 'without_delivery' : 'with_delivery';
   const yuanPrice = Math.max(0, Number(entry?.yuanPrice) || 0);
   const yuanRate = Math.max(0, Number(entry?.yuanRate) || 0);
   const clientPaid = Math.max(0, Number(entry?.clientPaid) || 0);
-  const deliveryCost = Math.max(0, Number(entry?.deliveryCost) || 0);
-  const includeDelivery =
-    includeDeliveryOverride !== null
-      ? Boolean(includeDeliveryOverride)
-      : entry?.includeDelivery !== false;
+  const deliveryCost =
+    buyoutType === 'with_delivery' ? Math.max(0, Number(entry?.deliveryCost) || 0) : 0;
 
-  const purchaseRub = Math.round(yuanPrice * yuanRate);
-  const revenueWithOrWithoutDelivery = includeDelivery
-    ? clientPaid + deliveryCost
-    : clientPaid;
-  const profit = revenueWithOrWithoutDelivery - purchaseRub;
+  const costRub = Math.round(yuanPrice * yuanRate);
+  const fullCost = buyoutType === 'with_delivery' ? costRub + deliveryCost : costRub;
+  const profit = clientPaid - fullCost;
+  const needsSetup = yuanPrice <= 0 || yuanRate <= 0;
 
   return {
+    source,
+    buyoutType,
     yuanPrice,
     yuanRate,
-    purchaseRub,
     clientPaid,
     deliveryCost,
-    includeDelivery,
-    grossTotal: revenueWithOrWithoutDelivery,
-    profit
+    deliveryPaid: buyoutType === 'without_delivery' ? Boolean(entry?.deliveryPaid) : false,
+    costRub,
+    fullCost,
+    profit,
+    needsSetup
   };
 }
 
@@ -64,118 +69,197 @@ export default function AccountingTab({
   onDeleteEntry,
   requestConfirmDelete
 }) {
-  const [viewIncludeDelivery, setViewIncludeDelivery] = useState(true);
+  const [sourceFilter, setSourceFilter] = useState('all'); // 'all' | 'from_bot' | 'manual'
+  const [buyoutFilter, setBuyoutFilter] = useState('all'); // 'all' | 'with_delivery' | 'without_delivery'
+  const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'needs_setup' | 'delivery_unpaid'
+
   const [editingEntry, setEditingEntry] = useState(null);
-  const [selectedOrderId, setSelectedOrderId] = useState('');
+  const [formSource, setFormSource] = useState('manual');
+  const [formOrderId, setFormOrderId] = useState('');
+  const [buyoutType, setBuyoutType] = useState('with_delivery');
   const [title, setTitle] = useState('');
+  const [itemDetails, setItemDetails] = useState('');
+  const [customerInfo, setCustomerInfo] = useState('');
   const [yuanPrice, setYuanPrice] = useState('');
   const [yuanRate, setYuanRate] = useState(() => getSavedYuanRate());
   const [clientPaid, setClientPaid] = useState('');
   const [deliveryCost, setDeliveryCost] = useState('0');
-  const [formIncludeDelivery, setFormIncludeDelivery] = useState(true);
+  const [deliveryPaid, setDeliveryPaid] = useState(false);
   const [note, setNote] = useState('');
   const [formError, setFormError] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const [togglingId, setTogglingId] = useState('');
+
+  const orderStatusById = useMemo(() => {
+    const map = new Map();
+    for (const o of orders) {
+      if (o?.orderId) map.set(o.orderId, o.status || 'new');
+    }
+    return map;
+  }, [orders]);
 
   useEffect(() => {
     if (!editingEntry && entries.length > 0) {
-      const latestRate = Number(entries[0]?.yuanRate);
-      if (Number.isFinite(latestRate) && latestRate > 0) {
-        saveLastYuanRate(latestRate);
-      }
+      const valid = entries.find((e) => Number(e?.yuanRate) > 0);
+      if (valid) saveLastYuanRate(valid.yuanRate);
     }
   }, [entries, editingEntry]);
 
   const summary = useMemo(() => {
-    let totalProfit = 0;
-    let totalGross = 0;
-    let totalPurchaseRub = 0;
-    let totalYuan = 0;
-    let totalDelivery = 0;
+    const overall = {
+      activeCount: 0,
+      cancelledCount: 0,
+      needsSetupCount: 0,
+      clientPaid: 0,
+      costRub: 0,
+      yuan: 0,
+      profit: 0
+    };
+    const withDelivery = {
+      count: 0,
+      clientPaid: 0,
+      costRub: 0,
+      deliveryCost: 0,
+      fullCost: 0,
+      profit: 0
+    };
+    const withoutDelivery = {
+      count: 0,
+      clientPaid: 0,
+      costRub: 0,
+      profit: 0,
+      paidCount: 0,
+      unpaidCount: 0
+    };
 
-    for (const e of entries) {
-      const calc = computeEntryNumbers(e, viewIncludeDelivery);
-      totalProfit += calc.profit;
-      totalGross += calc.grossTotal;
-      totalPurchaseRub += calc.purchaseRub;
-      totalYuan += calc.yuanPrice;
-      totalDelivery += calc.deliveryCost;
+    for (const entry of entries) {
+      const calc = calculateAccountingEntry(entry);
+      const linkedOrderStatus =
+        calc.source === 'from_bot' && entry.orderId
+          ? orderStatusById.get(entry.orderId)
+          : null;
+      if (linkedOrderStatus === 'cancelled') {
+        overall.cancelledCount += 1;
+        continue;
+      }
+
+      overall.activeCount += 1;
+      if (calc.needsSetup) {
+        overall.needsSetupCount += 1;
+      }
+
+      if (calc.buyoutType === 'without_delivery') {
+        if (calc.deliveryPaid) withoutDelivery.paidCount += 1;
+        else withoutDelivery.unpaidCount += 1;
+      }
+
+      // Include in monetary totals once procurement fields are filled (or manual record)
+      if (!calc.needsSetup) {
+        overall.clientPaid += calc.clientPaid;
+        overall.costRub += calc.costRub;
+        overall.yuan += calc.yuanPrice;
+        overall.profit += calc.profit;
+
+        if (calc.buyoutType === 'with_delivery') {
+          withDelivery.count += 1;
+          withDelivery.clientPaid += calc.clientPaid;
+          withDelivery.costRub += calc.costRub;
+          withDelivery.deliveryCost += calc.deliveryCost;
+          withDelivery.fullCost += calc.fullCost;
+          withDelivery.profit += calc.profit;
+        } else {
+          withoutDelivery.count += 1;
+          withoutDelivery.clientPaid += calc.clientPaid;
+          withoutDelivery.costRub += calc.costRub;
+          withoutDelivery.profit += calc.profit;
+        }
+      }
     }
 
-    return {
-      count: entries.length,
-      totalProfit,
-      totalGross,
-      totalPurchaseRub,
-      totalYuan: Math.round(totalYuan * 100) / 100,
-      totalDelivery
-    };
-  }, [entries, viewIncludeDelivery]);
+    overall.yuan = Math.round(overall.yuan * 100) / 100;
+    return { overall, withDelivery, withoutDelivery };
+  }, [entries, orderStatusById]);
+
+  const filteredEntries = useMemo(() => {
+    return entries.filter((entry) => {
+      const calc = calculateAccountingEntry(entry);
+      if (sourceFilter !== 'all' && calc.source !== sourceFilter) return false;
+      if (buyoutFilter !== 'all' && calc.buyoutType !== buyoutFilter) return false;
+      if (statusFilter === 'needs_setup' && !calc.needsSetup) return false;
+      if (
+        statusFilter === 'delivery_unpaid' &&
+        (calc.buyoutType !== 'without_delivery' || calc.deliveryPaid)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [entries, sourceFilter, buyoutFilter, statusFilter]);
 
   const liveFormCalc = useMemo(
     () =>
-      computeEntryNumbers(
-        {
-          yuanPrice,
-          yuanRate,
-          clientPaid,
-          deliveryCost,
-          includeDelivery: formIncludeDelivery
-        },
-        formIncludeDelivery
-      ),
-    [yuanPrice, yuanRate, clientPaid, deliveryCost, formIncludeDelivery]
+      calculateAccountingEntry({
+        source: formSource,
+        orderId: formOrderId,
+        buyoutType,
+        yuanPrice,
+        yuanRate,
+        clientPaid,
+        deliveryCost,
+        deliveryPaid
+      }),
+    [formSource, formOrderId, buyoutType, yuanPrice, yuanRate, clientPaid, deliveryCost, deliveryPaid]
   );
 
-  const openNewForm = () => {
+  const openNewManualForm = () => {
     haptic.light();
     setEditingEntry({ id: null });
-    setSelectedOrderId('');
+    setFormSource('manual');
+    setFormOrderId('');
+    setBuyoutType('with_delivery');
     setTitle('');
+    setItemDetails('');
+    setCustomerInfo('');
     setYuanPrice('');
     setYuanRate(getSavedYuanRate());
     setClientPaid('');
     setDeliveryCost('0');
-    setFormIncludeDelivery(viewIncludeDelivery);
+    setDeliveryPaid(false);
     setNote('');
     setFormError('');
   };
 
   const openEditForm = (entry) => {
     haptic.light();
+    const calc = calculateAccountingEntry(entry);
     setEditingEntry(entry);
-    setSelectedOrderId(entry.orderId || '');
+    setFormSource(calc.source);
+    setFormOrderId(entry.orderId || '');
+    setBuyoutType(calc.buyoutType);
     setTitle(entry.title || '');
-    setYuanPrice(String(entry.yuanPrice ?? ''));
-    setYuanRate(String(entry.yuanRate || getSavedYuanRate()));
+    setItemDetails(entry.itemDetails || '');
+    setCustomerInfo(entry.customerInfo || '');
+    setYuanPrice(Number(entry.yuanPrice) > 0 ? String(entry.yuanPrice) : '');
+    setYuanRate(Number(entry.yuanRate) > 0 ? String(entry.yuanRate) : getSavedYuanRate());
     setClientPaid(String(entry.clientPaid ?? ''));
-    setDeliveryCost(String(entry.deliveryCost ?? '0'));
-    setFormIncludeDelivery(entry.includeDelivery !== false);
+    setDeliveryCost(String(calc.deliveryCost ?? 0));
+    setDeliveryPaid(calc.deliveryPaid);
     setNote(entry.note || '');
     setFormError('');
   };
 
-  const handlePickOrder = (orderId) => {
-    setSelectedOrderId(orderId);
-    if (!orderId) return;
-    const ord = orders.find((o) => o.orderId === orderId);
-    if (!ord) return;
-
-    const firstItems = (ord.items || [])
-      .map((it) => `${it.name}${it.size ? ` (${it.size})` : ''}${it.quantity > 1 ? ` ×${it.quantity}` : ''}`)
-      .join(', ');
-    const customerTag = ord.customer?.telegramUsername || ord.customer?.fullName || '';
-    const autoTitle = [firstItems || ord.orderId, customerTag].filter(Boolean).join(' · ').slice(0, 175);
-
-    const itemsSubtotal = Math.max(
-      0,
-      (Number(ord.pricing?.subtotal) || 0) - (Number(ord.pricing?.discount) || 0)
-    );
-    const shipping = Math.max(0, Number(ord.pricing?.shipping) || 0);
-
-    setTitle(autoTitle);
-    setClientPaid(String(itemsSubtotal > 0 ? itemsSubtotal : Number(ord.pricing?.total) || 0));
-    setDeliveryCost(String(shipping));
+  const handleToggleDeliveryPaid = async (entry) => {
+    if (togglingId === entry.id) return;
+    haptic.light();
+    setTogglingId(entry.id);
+    await onSaveEntry({
+      ...entry,
+      buyoutType: 'without_delivery',
+      deliveryCost: 0,
+      deliveryPaid: !entry.deliveryPaid,
+      updatedAt: new Date().toISOString()
+    });
+    setTogglingId('');
   };
 
   const handleSubmit = async (e) => {
@@ -187,10 +271,10 @@ export default function AccountingTab({
     const numYuan = Number(yuanPrice || 0);
     const numRate = Number(yuanRate);
     const numClientPaid = Number(clientPaid || 0);
-    const numDelivery = Number(deliveryCost || 0);
+    const numDelivery = buyoutType === 'with_delivery' ? Number(deliveryCost || 0) : 0;
 
     if (!cleanTitle) {
-      setFormError('Введите название товара или сделки.');
+      setFormError('Введите название товара.');
       haptic.error();
       return;
     }
@@ -209,8 +293,8 @@ export default function AccountingTab({
       haptic.error();
       return;
     }
-    if (!Number.isFinite(numDelivery) || numDelivery < 0) {
-      setFormError('Укажите корректную стоимость доставки (или 0).');
+    if (buyoutType === 'with_delivery' && (!Number.isFinite(numDelivery) || numDelivery < 0)) {
+      setFormError('Укажите корректную стоимость доставки из Китая (или 0).');
       haptic.error();
       return;
     }
@@ -219,14 +303,19 @@ export default function AccountingTab({
     const now = new Date().toISOString();
     const payload = {
       id: editingEntry?.id || `acc-${Date.now()}`,
-      orderId: selectedOrderId.trim(),
+      orderId: formOrderId.trim(),
+      source: formSource,
+      buyoutType,
       title: cleanTitle,
+      itemDetails: itemDetails.trim(),
+      customerInfo: customerInfo.trim(),
       yuanPrice: Math.round(numYuan * 100) / 100,
       yuanRate: Math.round(numRate * 100) / 100,
       clientPaid: Math.round(numClientPaid),
-      deliveryCost: Math.round(numDelivery),
-      includeDelivery: formIncludeDelivery,
+      deliveryCost: buyoutType === 'with_delivery' ? Math.round(numDelivery) : 0,
+      deliveryPaid: buyoutType === 'without_delivery' ? Boolean(deliveryPaid) : false,
       note: note.trim(),
+      createdBy: editingEntry?.createdBy || '',
       createdAt: editingEntry?.createdAt || now,
       updatedAt: now
     };
@@ -247,114 +336,217 @@ export default function AccountingTab({
 
   return (
     <div className="space-y-4 text-xs">
-      {/* Delivery mode toggle + Summary cards */}
+      {/* Overall + Separated Mode Reports */}
       <div className="p-3.5 rounded-2xl bg-[#08080a] border border-[#1c1c20] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-white font-semibold">
             <Calculator className="w-4 h-4" />
-            <span>Финансовый учёт ({summary.count})</span>
+            <span>Учёт выкупа и финансов</span>
+          </div>
+          <span className="text-[11px] text-[#777777]">
+            Активных сделок: {summary.overall.activeCount}
+            {summary.overall.cancelledCount > 0 ? ` · отменённых: ${summary.overall.cancelledCount}` : ''}
+          </span>
+        </div>
+
+        {/* Overall totals */}
+        <div className="grid grid-cols-3 gap-2">
+          <div className="p-3 rounded-xl bg-black border border-[#18181b] space-y-0.5">
+            <div className="text-[10px] uppercase tracking-wider text-[#777777]">Общая выручка</div>
+            <div
+              className={`text-sm sm:text-base font-bold ${
+                summary.overall.profit >= 0 ? 'text-white' : 'text-red-400'
+              }`}
+            >
+              {summary.overall.profit >= 0
+                ? `+${formatPrice(summary.overall.profit)}`
+                : formatPrice(summary.overall.profit)}
+            </div>
           </div>
 
-          <div className="inline-flex rounded-full bg-black border border-[#222226] p-0.5">
-            <button
-              type="button"
-              onClick={() => {
-                haptic.select();
-                setViewIncludeDelivery(true);
-              }}
-              className={`px-3 py-1 rounded-full text-[10.5px] transition-colors cursor-pointer ${
-                viewIncludeDelivery
-                  ? 'bg-white text-black font-semibold'
-                  : 'text-[#888888] hover:text-white'
-              }`}
-            >
-              С учётом доставки
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                haptic.select();
-                setViewIncludeDelivery(false);
-              }}
-              className={`px-3 py-1 rounded-full text-[10.5px] transition-colors cursor-pointer ${
-                !viewIncludeDelivery
-                  ? 'bg-white text-black font-semibold'
-                  : 'text-[#888888] hover:text-white'
-              }`}
-            >
-              Без учёта доставки
-            </button>
+          <div className="p-3 rounded-xl bg-black border border-[#18181b] space-y-0.5">
+            <div className="text-[10px] uppercase tracking-wider text-[#777777]">Оплата клиентов</div>
+            <div className="text-sm sm:text-base font-bold text-white">
+              {formatPrice(summary.overall.clientPaid)}
+            </div>
+          </div>
+
+          <div className="p-3 rounded-xl bg-black border border-[#18181b] space-y-0.5">
+            <div className="text-[10px] uppercase tracking-wider text-[#777777]">Себестоимость</div>
+            <div className="text-sm sm:text-base font-bold text-white">
+              {formatPrice(summary.overall.costRub)}
+            </div>
+            <div className="text-[10px] text-[#666666]">{summary.overall.yuan} ¥</div>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div className="p-3 rounded-xl bg-black border border-[#18181b] space-y-0.5">
-            <div className="text-[10px] uppercase tracking-wider text-[#777777]">
-              Выручка ({viewIncludeDelivery ? 'с дост.' : 'без дост.'})
+        {/* Separated summaries for Variant A & Variant B */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="p-3 rounded-xl bg-black border border-[#1a1a1f] space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-semibold text-white">
+                С учётом доставки ({summary.withDelivery.count})
+              </span>
+              <span
+                className={`font-bold text-xs ${
+                  summary.withDelivery.profit >= 0 ? 'text-white' : 'text-red-400'
+                }`}
+              >
+                {summary.withDelivery.profit >= 0
+                  ? `+${formatPrice(summary.withDelivery.profit)}`
+                  : formatPrice(summary.withDelivery.profit)}
+              </span>
             </div>
-            <div
-              className={`text-base font-bold ${
-                summary.totalProfit >= 0 ? 'text-white' : 'text-red-400'
-              }`}
-            >
-              {summary.totalProfit >= 0 ? `+${formatPrice(summary.totalProfit)}` : formatPrice(summary.totalProfit)}
+            <div className="grid grid-cols-2 gap-1.5 text-[10.5px] text-[#888888]">
+              <div>Доставка (КНР): <span className="text-white">{formatPrice(summary.withDelivery.deliveryCost)}</span></div>
+              <div>Полная стоим.: <span className="text-white">{formatPrice(summary.withDelivery.fullCost)}</span></div>
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-black border border-[#18181b] space-y-0.5">
-            <div className="text-[10px] uppercase tracking-wider text-[#777777]">
-              Заплатили клиенты
+          <div className="p-3 rounded-xl bg-black border border-[#1a1a1f] space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-semibold text-white">
+                Без учёта доставки ({summary.withoutDelivery.count})
+              </span>
+              <span
+                className={`font-bold text-xs ${
+                  summary.withoutDelivery.profit >= 0 ? 'text-white' : 'text-red-400'
+                }`}
+              >
+                {summary.withoutDelivery.profit >= 0
+                  ? `+${formatPrice(summary.withoutDelivery.profit)}`
+                  : formatPrice(summary.withoutDelivery.profit)}
+              </span>
             </div>
-            <div className="text-base font-bold text-white">
-              {formatPrice(summary.totalGross)}
-            </div>
-          </div>
-
-          <div className="p-3 rounded-xl bg-black border border-[#18181b] space-y-0.5">
-            <div className="text-[10px] uppercase tracking-wider text-[#777777]">
-              Закупка в Китае
-            </div>
-            <div className="text-base font-bold text-white">
-              {formatPrice(summary.totalPurchaseRub)}
-            </div>
-            <div className="text-[10px] text-[#666666]">{summary.totalYuan} ¥</div>
-          </div>
-
-          <div className="p-3 rounded-xl bg-black border border-[#18181b] space-y-0.5">
-            <div className="text-[10px] uppercase tracking-wider text-[#777777]">
-              Вышло за доставку
-            </div>
-            <div className="text-base font-bold text-white">
-              {formatPrice(summary.totalDelivery)}
+            <div className="flex items-center justify-between text-[10.5px] text-[#888888]">
+              <span>Отдельная доставка:</span>
+              <span>
+                <span className="text-white">Опл.: {summary.withoutDelivery.paidCount}</span>
+                {' · '}
+                <span className={summary.withoutDelivery.unpaidCount > 0 ? 'text-amber-300' : 'text-[#888888]'}>
+                  Не опл.: {summary.withoutDelivery.unpaidCount}
+                </span>
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Add Entry Button / Form */}
+      {/* Add Manual Order + Filters */}
       {!editingEntry ? (
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] text-[#777777]">
-            Записи видны владельцу и поддержке
-          </span>
-          <button
-            type="button"
-            onClick={openNewForm}
-            className="px-4 py-2.5 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Добавить запись</span>
-          </button>
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] text-[#777777]">
+              Заказы из бота попадают сюда автоматически
+            </span>
+            <button
+              type="button"
+              onClick={openNewManualForm}
+              className="px-4 py-2 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Ручной заказ</span>
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              { id: 'all', label: 'Все источники' },
+              { id: 'from_bot', label: 'Через бота' },
+              { id: 'manual', label: 'Вручную' }
+            ].map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => {
+                  haptic.select();
+                  setSourceFilter(f.id);
+                }}
+                className={`px-3 py-1 rounded-full text-[11px] border cursor-pointer transition-colors ${
+                  sourceFilter === f.id
+                    ? 'bg-white text-black font-semibold border-white'
+                    : 'bg-black text-[#888888] border-[#222226] hover:text-white'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+
+            {[
+              { id: 'all', label: 'Любой выкуп' },
+              { id: 'with_delivery', label: 'С доставкой' },
+              { id: 'without_delivery', label: 'Без доставки' }
+            ].map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => {
+                  haptic.select();
+                  setBuyoutFilter(f.id);
+                }}
+                className={`px-3 py-1 rounded-full text-[11px] border cursor-pointer transition-colors ${
+                  buyoutFilter === f.id
+                    ? 'bg-[#1a1a1f] text-white font-semibold border-white/50'
+                    : 'bg-black text-[#888888] border-[#222226] hover:text-white'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+
+            {summary.overall.needsSetupCount > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  haptic.select();
+                  setStatusFilter((prev) => (prev === 'needs_setup' ? 'all' : 'needs_setup'));
+                }}
+                className={`px-3 py-1 rounded-full text-[11px] border cursor-pointer transition-colors ${
+                  statusFilter === 'needs_setup'
+                    ? 'bg-amber-400 text-black font-semibold border-amber-400'
+                    : 'bg-amber-500/10 text-amber-300 border-amber-500/30 hover:border-amber-400'
+                }`}
+              >
+                Заполнить ({summary.overall.needsSetupCount})
+              </button>
+            )}
+
+            {summary.withoutDelivery.unpaidCount > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  haptic.select();
+                  setStatusFilter((prev) => (prev === 'delivery_unpaid' ? 'all' : 'delivery_unpaid'));
+                }}
+                className={`px-3 py-1 rounded-full text-[11px] border cursor-pointer transition-colors ${
+                  statusFilter === 'delivery_unpaid'
+                    ? 'bg-white text-black font-semibold border-white'
+                    : 'bg-black text-[#cccccc] border-[#333338] hover:border-white'
+                }`}
+              >
+                Доставка не опл. ({summary.withoutDelivery.unpaidCount})
+              </button>
+            )}
+          </div>
         </div>
       ) : (
         <form
           onSubmit={handleSubmit}
           className="p-4 rounded-2xl bg-[#08080a] border border-[#222226] space-y-3.5"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-white">
-              {editingEntry.id ? 'Редактировать запись' : 'Новая запись учёта'}
-            </span>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-semibold text-white">
+                {editingEntry.id
+                  ? formSource === 'from_bot'
+                    ? `Заказ из бота ${formOrderId || ''}`
+                    : 'Редактировать ручной заказ'
+                  : 'Новый ручной заказ (вне бота)'}
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-[#141418] border border-[#26262c] text-[10px] text-[#aaaaaa]">
+                {formSource === 'from_bot' ? 'from_bot' : 'manual'}
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => setEditingEntry(null)}
@@ -370,44 +562,102 @@ export default function AccountingTab({
             </div>
           )}
 
-          {orders.length > 0 && (
-            <div>
-              <label className="block text-[11px] text-[#777777] mb-1">
-                Подтянуть из заказа (необязательно)
-              </label>
-              <select
-                value={selectedOrderId}
-                onChange={(e) => handlePickOrder(e.target.value)}
-                className="w-full bg-black border border-[#222226] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
-              >
-                <option value="">— Ввести вручную —</option>
-                {orders.slice(0, 80).map((o) => (
-                  <option key={o.orderId} value={o.orderId}>
-                    {o.orderId} · {o.customer?.fullName || 'Покупатель'} · {formatPrice(o.pricing?.total)}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
           <div>
             <label className="block text-[11px] text-[#777777] mb-1">
-              Название вещи / клиент *
+              Название товара *
             </label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Напр. Rick Owens Hoodie · @username"
+              placeholder="Напр. Rick Owens Zip Hoodie"
               className="w-full bg-black border border-[#222226] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-[11px] text-[#777777] mb-1">
-                Цена в Китае (¥) *
+                Характеристики / ссылка
+              </label>
+              <input
+                type="text"
+                value={itemDetails}
+                onChange={(e) => setItemDetails(e.target.value)}
+                placeholder="Размер M, цвет чёрный, ссылка на маркет"
+                className="w-full bg-black border border-[#222226] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] text-[#777777] mb-1">
+                Данные клиента
+              </label>
+              <input
+                type="text"
+                value={customerInfo}
+                onChange={(e) => setCustomerInfo(e.target.value)}
+                placeholder="Имя, @username, телефон / город"
+                className="w-full bg-black border border-[#222226] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
+              />
+            </div>
+          </div>
+
+          {/* Buyout Type Switcher */}
+          <div className="space-y-1.5">
+            <label className="block text-[11px] text-[#777777]">Вид выкупа *</label>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  haptic.select();
+                  setBuyoutType('with_delivery');
+                }}
+                className={`p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                  buyoutType === 'with_delivery'
+                    ? 'bg-white text-black border-white font-semibold'
+                    : 'bg-black text-[#aaaaaa] border-[#222226] hover:border-[#44444a]'
+                }`}
+              >
+                <div className="text-xs">С учётом доставки</div>
+                <div
+                  className={`text-[10px] mt-0.5 ${
+                    buyoutType === 'with_delivery' ? 'text-black/70' : 'text-[#666666]'
+                  }`}
+                >
+                  Доставка КНР входит в полную стоимость
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  haptic.select();
+                  setBuyoutType('without_delivery');
+                }}
+                className={`p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                  buyoutType === 'without_delivery'
+                    ? 'bg-white text-black border-white font-semibold'
+                    : 'bg-black text-[#aaaaaa] border-[#222226] hover:border-[#44444a]'
+                }`}
+              >
+                <div className="text-xs">Без учёта доставки</div>
+                <div
+                  className={`text-[10px] mt-0.5 ${
+                    buyoutType === 'without_delivery' ? 'text-black/70' : 'text-[#666666]'
+                  }`}
+                >
+                  Доставка отдельно (только статус)
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div>
+              <label className="block text-[11px] text-[#777777] mb-1">
+                Цена в юанях (¥) *
               </label>
               <input
                 type="number"
@@ -436,12 +686,10 @@ export default function AccountingTab({
                 className="w-full bg-black border border-[#222226] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
               />
             </div>
-          </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <label className="block text-[11px] text-[#777777] mb-1">
-                Заплатил клиент (₽) *
+                Оплата клиента (₽) *
               </label>
               <input
                 type="number"
@@ -453,10 +701,12 @@ export default function AccountingTab({
                 className="w-full bg-black border border-[#222226] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
               />
             </div>
+          </div>
 
+          {buyoutType === 'with_delivery' ? (
             <div>
               <label className="block text-[11px] text-[#777777] mb-1">
-                Доставка (₽, или 0)
+                Доставка из Китая (₽)
               </label>
               <input
                 type="number"
@@ -467,60 +717,70 @@ export default function AccountingTab({
                 className="w-full bg-black border border-[#222226] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
               />
             </div>
-          </div>
-
-          {/* Toggle: include delivery in revenue or not */}
-          <div className="flex items-center justify-between gap-2 pt-1">
-            <span className="text-[11px] text-[#aaaaaa] flex items-center gap-1.5">
-              <Truck className="w-3.5 h-3.5" />
-              <span>Расчёт выручки:</span>
-            </span>
-            <div className="inline-flex rounded-full bg-black border border-[#222226] p-0.5">
-              <button
-                type="button"
-                onClick={() => {
-                  haptic.select();
-                  setFormIncludeDelivery(true);
-                }}
-                className={`px-3 py-1 rounded-full text-[10.5px] transition-colors cursor-pointer ${
-                  formIncludeDelivery
-                    ? 'bg-white text-black font-semibold'
-                    : 'text-[#888888] hover:text-white'
-                }`}
-              >
-                С учётом доставки
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  haptic.select();
-                  setFormIncludeDelivery(false);
-                }}
-                className={`px-3 py-1 rounded-full text-[10.5px] transition-colors cursor-pointer ${
-                  !formIncludeDelivery
-                    ? 'bg-white text-black font-semibold'
-                    : 'text-[#888888] hover:text-white'
-                }`}
-              >
-                Без учёта доставки
-              </button>
+          ) : (
+            <div className="p-3 rounded-xl bg-black border border-[#1a1a1f] flex flex-wrap items-center justify-between gap-2">
+              <div className="space-y-0.5">
+                <div className="text-[11px] text-white font-medium flex items-center gap-1.5">
+                  <Truck className="w-3.5 h-3.5" />
+                  <span>Отдельная доставка (после прихода товара)</span>
+                </div>
+                <div className="text-[10px] text-[#666666]">
+                  Не участвует в расчёте себестоимости, полной стоимости и выручки
+                </div>
+              </div>
+              <div className="inline-flex rounded-full bg-[#08080a] border border-[#26262c] p-0.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptic.select();
+                    setDeliveryPaid(false);
+                  }}
+                  className={`px-3 py-1 rounded-full text-[10.5px] cursor-pointer transition-colors ${
+                    !deliveryPaid
+                      ? 'bg-white text-black font-semibold'
+                      : 'text-[#888888] hover:text-white'
+                  }`}
+                >
+                  Не оплачена
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptic.select();
+                    setDeliveryPaid(true);
+                  }}
+                  className={`px-3 py-1 rounded-full text-[10.5px] cursor-pointer transition-colors ${
+                    deliveryPaid
+                      ? 'bg-white text-black font-semibold'
+                      : 'text-[#888888] hover:text-white'
+                  }`}
+                >
+                  Оплачена
+                </button>
+              </div>
             </div>
-          </div>
+          )}
 
-          {/* Live Calculation Preview */}
+          {/* Live Financial Calculation Preview */}
           <div className="p-3 rounded-xl bg-black border border-[#1a1a1f] space-y-1 text-[11px]">
             <div className="flex justify-between text-[#888888]">
-              <span>Закупка ({liveFormCalc.yuanPrice} ¥ × {liveFormCalc.yuanRate} ₽):</span>
-              <span className="text-white">{formatPrice(liveFormCalc.purchaseRub)}</span>
+              <span>Себестоимость ({liveFormCalc.yuanPrice} ¥ × {liveFormCalc.yuanRate} ₽):</span>
+              <span className="text-white">{formatPrice(liveFormCalc.costRub)}</span>
             </div>
-            <div className="flex justify-between text-[#888888]">
-              <span>Доставка:</span>
-              <span className="text-white">{formatPrice(liveFormCalc.deliveryCost)}</span>
-            </div>
+            {buyoutType === 'with_delivery' && (
+              <>
+                <div className="flex justify-between text-[#888888]">
+                  <span>Доставка из Китая:</span>
+                  <span className="text-white">{formatPrice(liveFormCalc.deliveryCost)}</span>
+                </div>
+                <div className="flex justify-between text-[#888888]">
+                  <span>Полная стоимость (себест. + доставка):</span>
+                  <span className="text-white font-medium">{formatPrice(liveFormCalc.fullCost)}</span>
+                </div>
+              </>
+            )}
             <div className="flex justify-between pt-1 border-t border-[#141418] text-xs font-semibold">
-              <span className="text-[#aaaaaa]">
-                Выручка ({formIncludeDelivery ? 'с доставкой' : 'без доставки'}):
-              </span>
+              <span className="text-[#aaaaaa]">Выручка:</span>
               <span className={liveFormCalc.profit >= 0 ? 'text-white' : 'text-red-400'}>
                 {liveFormCalc.profit >= 0
                   ? `+${formatPrice(liveFormCalc.profit)}`
@@ -537,7 +797,7 @@ export default function AccountingTab({
               type="text"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="Напр. трек, маркет, комментарий"
+              placeholder="Комментарий по выкупу или доставке"
               className="w-full bg-black border border-[#222226] focus:border-white text-white px-3.5 py-2 rounded-xl outline-none"
             />
           </div>
@@ -555,33 +815,88 @@ export default function AccountingTab({
               disabled={isSaving}
               className="flex-1 py-2.5 rounded-full bg-white text-black hover:bg-[#dddddd] font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
             >
-              {isSaving ? 'Сохранение...' : 'Сохранить запись'}
+              {isSaving ? 'Сохранение...' : 'Сохранить'}
             </button>
           </div>
         </form>
       )}
 
       {/* Entries List */}
-      {entries.length === 0 ? (
+      {filteredEntries.length === 0 ? (
         <div className="p-8 text-center border border-[#161616] rounded-2xl text-[#666666]">
-          Записей учёта пока нет — нажмите «Добавить запись», чтобы внести первую сделку.
+          {entries.length === 0
+            ? 'Записей учёта пока нет. Новые заказы из бота появятся здесь автоматически, либо добавьте ручной заказ.'
+            : 'Нет записей по выбранным фильтрам.'}
         </div>
       ) : (
         <div className="space-y-2.5">
-          {entries.map((entry) => {
-            const calc = computeEntryNumbers(entry, viewIncludeDelivery);
+          {filteredEntries.map((entry) => {
+            const calc = calculateAccountingEntry(entry);
             const deleteKey = `accounting:${entry.id}`;
+            const orderStatus =
+              calc.source === 'from_bot' && entry.orderId
+                ? orderStatusById.get(entry.orderId)
+                : null;
+            const isCancelled = orderStatus === 'cancelled';
+
             return (
               <div
                 key={entry.id}
-                className="p-3.5 rounded-2xl bg-[#08080a] border border-[#1a1a1f] space-y-2.5"
+                className={`p-3.5 rounded-2xl bg-[#08080a] border space-y-2.5 ${
+                  isCancelled
+                    ? 'border-[#18181b] opacity-60'
+                    : calc.needsSetup
+                    ? 'border-amber-500/35'
+                    : 'border-[#1a1a1f]'
+                }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="text-xs font-semibold text-white truncate">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] border ${
+                          calc.source === 'from_bot'
+                            ? 'bg-white text-black border-white font-semibold'
+                            : 'bg-[#121216] text-[#cccccc] border-[#26262c]'
+                        }`}
+                      >
+                        {calc.source === 'from_bot' ? (
+                          <Bot className="w-2.5 h-2.5" />
+                        ) : (
+                          <PenLine className="w-2.5 h-2.5" />
+                        )}
+                        <span>{calc.source === 'from_bot' ? 'Через бота' : 'Вручную'}</span>
+                      </span>
+
+                      <span className="px-2 py-0.5 rounded-full bg-black border border-[#242429] text-[10px] text-[#aaaaaa]">
+                        {calc.buyoutType === 'with_delivery' ? 'С доставкой' : 'Без доставки'}
+                      </span>
+
+                      {calc.needsSetup && !isCancelled && (
+                        <span className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-medium">
+                          Заполнить выкуп
+                        </span>
+                      )}
+
+                      {isCancelled && (
+                        <span className="px-2 py-0.5 rounded-full bg-red-500/15 border border-red-500/40 text-red-300 text-[10px]">
+                          Отменён в боте
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="text-xs font-semibold text-white">
                       {entry.title}
                     </div>
-                    <div className="text-[10.5px] text-[#666666] flex flex-wrap items-center gap-1.5 mt-0.5">
+
+                    {(entry.itemDetails || entry.customerInfo) && (
+                      <div className="text-[11px] text-[#888888] space-y-0.5">
+                        {entry.itemDetails && <div>{entry.itemDetails}</div>}
+                        {entry.customerInfo && <div className="text-[#aaaaaa]">{entry.customerInfo}</div>}
+                      </div>
+                    )}
+
+                    <div className="text-[10.5px] text-[#666666] flex flex-wrap items-center gap-1.5">
                       {entry.orderId && <span className="text-[#aaaaaa]">{entry.orderId}</span>}
                       {entry.orderId && <span>·</span>}
                       <span>
@@ -611,44 +926,82 @@ export default function AccountingTab({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-2 border-t border-[#141418]">
-                  <div>
-                    <div className="text-[#666666]">Закупка</div>
-                    <div className="text-white font-medium">
-                      {formatPrice(calc.purchaseRub)}
-                    </div>
-                    <div className="text-[10px] text-[#666666]">
-                      {calc.yuanPrice} ¥ × {calc.yuanRate}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="text-[#666666]">Доставка</div>
-                    <div className="text-white font-medium">
-                      {formatPrice(calc.deliveryCost)}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="text-[#666666]">Оплата клиента</div>
-                    <div className="text-white font-medium">
-                      {formatPrice(calc.grossTotal)}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="text-[#666666]">
-                      Выручка ({viewIncludeDelivery ? 'с дост.' : 'без'})
-                    </div>
-                    <div
-                      className={`font-bold ${
-                        calc.profit >= 0 ? 'text-white' : 'text-red-400'
-                      }`}
+                {calc.needsSetup ? (
+                  <div className="pt-2 border-t border-[#141418] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span className="text-[#888888]">
+                      Оплата клиента: <span className="text-white font-semibold">{formatPrice(calc.clientPaid)}</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => openEditForm(entry)}
+                      className="px-3 py-1 rounded-full bg-white text-black font-semibold text-[10.5px] cursor-pointer hover:bg-[#dddddd]"
                     >
-                      {calc.profit >= 0 ? `+${formatPrice(calc.profit)}` : formatPrice(calc.profit)}
+                      Заполнить ¥ и курс
+                    </button>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-2 border-t border-[#141418]">
+                    <div>
+                      <div className="text-[#666666]">Себестоимость</div>
+                      <div className="text-white font-medium">{formatPrice(calc.costRub)}</div>
+                      <div className="text-[10px] text-[#666666]">
+                        {calc.yuanPrice} ¥ × {calc.yuanRate}
+                      </div>
+                    </div>
+
+                    {calc.buyoutType === 'with_delivery' ? (
+                      <div>
+                        <div className="text-[#666666]">Полная стоимость</div>
+                        <div className="text-white font-medium">{formatPrice(calc.fullCost)}</div>
+                        <div className="text-[10px] text-[#666666]">
+                          в т.ч. дост. {formatPrice(calc.deliveryCost)}
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <div className="text-[#666666]">Отд. доставка</div>
+                        <button
+                          type="button"
+                          disabled={togglingId === entry.id}
+                          onClick={() => handleToggleDeliveryPaid(entry)}
+                          className={`mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] border cursor-pointer transition-colors disabled:opacity-50 ${
+                            calc.deliveryPaid
+                              ? 'bg-white text-black border-white font-semibold'
+                              : 'bg-black text-amber-300 border-amber-500/40 hover:border-amber-400'
+                          }`}
+                        >
+                          {calc.deliveryPaid ? (
+                            <>
+                              <CheckCircle2 className="w-3 h-3" />
+                              <span>Оплачена</span>
+                            </>
+                          ) : (
+                            <>
+                              <Clock className="w-3 h-3" />
+                              <span>Не оплачена</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    )}
+
+                    <div>
+                      <div className="text-[#666666]">Оплата клиента</div>
+                      <div className="text-white font-medium">{formatPrice(calc.clientPaid)}</div>
+                    </div>
+
+                    <div>
+                      <div className="text-[#666666]">Выручка</div>
+                      <div
+                        className={`font-bold ${
+                          calc.profit >= 0 ? 'text-white' : 'text-red-400'
+                        }`}
+                      >
+                        {calc.profit >= 0 ? `+${formatPrice(calc.profit)}` : formatPrice(calc.profit)}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
 
                 {entry.note && (
                   <div className="text-[11px] text-[#888888] bg-black border border-[#161619] rounded-lg px-2.5 py-1.5">

@@ -11,6 +11,7 @@ import {
   getTursoDb,
   formatTursoError,
   buildOrderStatement,
+  buildAccountingStatement,
   mapOrderRow,
   readSettings,
   safeJsonParse,
@@ -473,6 +474,55 @@ export default async function handler(req, res) {
         if (updatedStockList.length > 0) {
           await bumpCatalogVersion(db);
         }
+
+        // Auto-create accounting entry for orders placed through the bot (from_bot)
+        const autoTitle = (finalOrder.items || [])
+          .map((it) => `${it.name}${it.size ? ` (${it.size})` : ''}${it.quantity > 1 ? ` ×${it.quantity}` : ''}`)
+          .join(', ')
+          .slice(0, 180) || finalOrder.orderId;
+        const autoDetails = (finalOrder.items || [])
+          .map((it) => `${it.name} [${it.size}] ×${it.quantity} (${it.availability === 'in_stock' ? 'В наличии' : 'Под заказ'})`)
+          .join('; ')
+          .slice(0, 1000);
+        const autoCustomer = [
+          finalOrder.customer?.fullName,
+          finalOrder.customer?.telegramUsername,
+          finalOrder.customer?.phone,
+          finalOrder.delivery?.method === 'pickup_blg'
+            ? 'Самовывоз (Благовещенск)'
+            : [finalOrder.delivery?.city, finalOrder.delivery?.address].filter(Boolean).join(', ')
+        ]
+          .filter(Boolean)
+          .join(' · ')
+          .slice(0, 500);
+
+        await db
+          .execute(
+            buildAccountingStatement(
+              {
+                id: `acc-${finalOrder.orderId}`,
+                orderId: finalOrder.orderId,
+                source: 'from_bot',
+                buyoutType: 'with_delivery',
+                title: autoTitle,
+                itemDetails: autoDetails,
+                customerInfo: autoCustomer,
+                yuanPrice: 0,
+                yuanRate: 0,
+                clientPaid: Number(finalOrder.pricing?.total || 0),
+                deliveryCost: 0,
+                deliveryPaid: false,
+                note: finalOrder.comment || '',
+                createdBy: 'bot',
+                createdAt: finalOrder.timestamp,
+                updatedAt: finalOrder.timestamp
+              },
+              { ignoreConflict: true }
+            )
+          )
+          .catch((accErr) => {
+            console.warn('Auto accounting entry insert skipped:', accErr?.message || accErr);
+          });
       } catch (insertErr) {
         for (const st of updatedStockList) {
           await db.execute({

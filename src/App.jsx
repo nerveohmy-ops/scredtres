@@ -743,6 +743,53 @@ export default function App() {
     setOrders((prev) => [orderRecord, ...prev]);
     setCart([]);
     setAppliedPromo(null);
+    if (isStaff && orderRecord?.orderId) {
+      const autoTitle =
+        (orderRecord.items || [])
+          .map((it) => `${it.name}${it.size ? ` (${it.size})` : ''}${it.quantity > 1 ? ` ×${it.quantity}` : ''}`)
+          .join(', ')
+          .slice(0, 180) || orderRecord.orderId;
+      const autoDetails = (orderRecord.items || [])
+        .map((it) => `${it.name} [${it.size}] ×${it.quantity} (${it.availability === 'in_stock' ? 'В наличии' : 'Под заказ'})`)
+        .join('; ')
+        .slice(0, 1000);
+      const autoCustomer = [
+        orderRecord.customer?.fullName,
+        orderRecord.customer?.telegramUsername,
+        orderRecord.customer?.phone,
+        orderRecord.delivery?.method === 'pickup_blg'
+          ? 'Самовывоз (Благовещенск)'
+          : [orderRecord.delivery?.city, orderRecord.delivery?.address].filter(Boolean).join(', ')
+      ]
+        .filter(Boolean)
+        .join(' · ')
+        .slice(0, 500);
+      setAccountingEntries((prev) => {
+        const entryId = `acc-${orderRecord.orderId}`;
+        if (prev.some((e) => e.id === entryId || e.orderId === orderRecord.orderId)) return prev;
+        return [
+          {
+            id: entryId,
+            orderId: orderRecord.orderId,
+            source: 'from_bot',
+            buyoutType: 'with_delivery',
+            title: autoTitle,
+            itemDetails: autoDetails,
+            customerInfo: autoCustomer,
+            yuanPrice: 0,
+            yuanRate: 0,
+            clientPaid: Number(orderRecord.pricing?.total || 0),
+            deliveryCost: 0,
+            deliveryPaid: false,
+            note: orderRecord.comment || '',
+            createdBy: 'bot',
+            createdAt: orderRecord.timestamp || new Date().toISOString(),
+            updatedAt: orderRecord.timestamp || new Date().toISOString()
+          },
+          ...prev
+        ];
+      });
+    }
     if (Array.isArray(orderRecord?.items) && orderRecord.items.length > 0) {
       const deductedByProd = new Map();
       for (const it of orderRecord.items) {

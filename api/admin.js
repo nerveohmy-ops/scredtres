@@ -332,32 +332,51 @@ function validateAccountingPayload(raw, actor) {
 
   const titleCheck = validateOptionalString(raw.title, 180, 'title');
   if (titleCheck.error || !titleCheck.value) {
-    return { error: titleCheck.error || 'Укажите название товара или сделки' };
+    return { error: titleCheck.error || 'Укажите название товара' };
   }
 
   const orderIdCheck = validateOptionalString(raw.orderId, 100, 'orderId');
   if (orderIdCheck.error) return orderIdCheck;
 
+  const itemDetailsCheck = validateOptionalString(raw.itemDetails, 1000, 'itemDetails');
+  if (itemDetailsCheck.error) return itemDetailsCheck;
+
+  const customerInfoCheck = validateOptionalString(raw.customerInfo, 500, 'customerInfo');
+  if (customerInfoCheck.error) return customerInfoCheck;
+
   const noteCheck = validateOptionalString(raw.note, 1000, 'note');
   if (noteCheck.error) return noteCheck;
 
-  const yuanPrice = Number(raw.yuanPrice);
-  const yuanRate = Number(raw.yuanRate);
-  const clientPaid = Number(raw.clientPaid);
-  const deliveryCost = Number(raw.deliveryCost ?? 0);
+  const source = raw.source === 'from_bot' ? 'from_bot' : orderIdCheck.value ? 'from_bot' : 'manual';
+  const buyoutType = raw.buyoutType === 'without_delivery' ? 'without_delivery' : 'with_delivery';
+
+  const yuanPrice = Number(raw.yuanPrice ?? 0);
+  const yuanRate = Number(raw.yuanRate ?? 0);
+  const clientPaid = Number(raw.clientPaid ?? 0);
+  const rawDeliveryCost = Number(raw.deliveryCost ?? 0);
 
   if (!Number.isFinite(yuanPrice) || yuanPrice < 0 || yuanPrice > 10000000) {
     return { error: 'Некорректная цена в юанях' };
   }
-  if (!Number.isFinite(yuanRate) || yuanRate <= 0 || yuanRate > 10000) {
+  const allowZeroRateForBotToggle = source === 'from_bot' && yuanRate === 0 && yuanPrice === 0;
+  if (
+    !Number.isFinite(yuanRate) ||
+    yuanRate < 0 ||
+    yuanRate > 10000 ||
+    (!allowZeroRateForBotToggle && yuanRate <= 0)
+  ) {
     return { error: 'Укажите корректный курс юаня (> 0)' };
   }
   if (!Number.isFinite(clientPaid) || clientPaid < 0 || clientPaid > 100000000) {
     return { error: 'Некорректная сумма оплаты клиента' };
   }
-  if (!Number.isFinite(deliveryCost) || deliveryCost < 0 || deliveryCost > 10000000) {
+  if (!Number.isFinite(rawDeliveryCost) || rawDeliveryCost < 0 || rawDeliveryCost > 10000000) {
     return { error: 'Некорректная стоимость доставки' };
   }
+
+  // Enforce strict separation of buyout modes
+  const deliveryCost = buyoutType === 'with_delivery' ? Math.round(rawDeliveryCost) : 0;
+  const deliveryPaid = buyoutType === 'without_delivery' ? Boolean(raw.deliveryPaid) : false;
 
   const now = new Date().toISOString();
   const createdAt =
@@ -369,14 +388,23 @@ function validateAccountingPayload(raw, actor) {
     value: {
       id: idCheck.value,
       orderId: orderIdCheck.value,
+      source,
+      buyoutType,
       title: titleCheck.value,
+      itemDetails: itemDetailsCheck.value,
+      customerInfo: customerInfoCheck.value,
       yuanPrice: Math.round(yuanPrice * 100) / 100,
       yuanRate: Math.round(yuanRate * 100) / 100,
       clientPaid: Math.round(clientPaid),
-      deliveryCost: Math.round(deliveryCost),
-      includeDelivery: raw.includeDelivery === false ? false : true,
+      deliveryCost,
+      deliveryPaid,
       note: noteCheck.value,
-      createdBy: actor?.username ? `@${actor.username}` : `ID ${actor?.id || 0}`,
+      createdBy:
+        typeof raw.createdBy === 'string' && raw.createdBy.trim()
+          ? raw.createdBy.trim().slice(0, 80)
+          : actor?.username
+          ? `@${actor.username}`
+          : `ID ${actor?.id || 0}`,
       createdAt,
       updatedAt: now
     }
@@ -983,12 +1011,14 @@ export default async function handler(req, res) {
           action: 'save_accounting',
           targetId: check.value.id,
           details: {
+            source: check.value.source,
+            buyoutType: check.value.buyoutType,
             title: check.value.title,
             yuanPrice: check.value.yuanPrice,
             yuanRate: check.value.yuanRate,
             clientPaid: check.value.clientPaid,
             deliveryCost: check.value.deliveryCost,
-            includeDelivery: check.value.includeDelivery
+            deliveryPaid: check.value.deliveryPaid
           }
         });
         return res.status(200).json({ ok: true, entry: check.value });
