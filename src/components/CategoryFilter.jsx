@@ -33,6 +33,10 @@ function CategoryFilter({
   const activeSortLabel = SORT_LABELS[sortBy] || SORT_LABELS.newest;
   const isBrandActive = brandFilter !== 'all';
   const isSortActive = sortBy !== 'newest';
+  const activeCategoryName =
+    activeCategory !== 'all'
+      ? CATEGORIES.find((c) => c.id === activeCategory)?.name || ''
+      : '';
 
   useEffect(() => {
     if (!brandSheetOpen && !sortMenuOpen) return undefined;
@@ -234,10 +238,10 @@ function CategoryFilter({
           <div className="relative z-10 w-full max-w-md bg-[#08080a] border border-[#222226] card-specular rounded-t-2xl sm:rounded-2xl max-h-[78dvh] flex flex-col overflow-hidden shadow-2xl animate-sheet-up">
             {/* Sheet Header */}
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#151518] bg-black">
-              <div className="flex items-center gap-2">
-                <Tag className="w-3.5 h-3.5 text-white" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-white">
-                  Выбор бренда
+              <div className="flex items-center gap-2 min-w-0">
+                <Tag className="w-3.5 h-3.5 text-white shrink-0" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-white truncate">
+                  {activeCategoryName ? `Бренды · ${activeCategoryName}` : 'Выбор бренда'}
                 </span>
               </div>
               <button

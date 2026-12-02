@@ -427,8 +427,21 @@ export default function App() {
   }, [selectedProduct, cartOpen, checkoutOpen]);
 
   const availableBrands = useMemo(() => {
+    const query = deferredSearchQuery.trim().toLowerCase();
+    const min = minPrice !== '' ? Number(minPrice) : null;
+    const max = maxPrice !== '' ? Number(maxPrice) : null;
+
     const counts = new Map();
     for (const p of products) {
+      if (activeCategory !== 'all' && p.category !== activeCategory) continue;
+      if (availabilityFilter !== 'all' && p.availability !== availabilityFilter) continue;
+      if (query) {
+        const hay = `${p.name || ''} ${p.brand || ''} ${p.description || ''}`.toLowerCase();
+        if (!hay.includes(query)) continue;
+      }
+      if (min !== null && !Number.isNaN(min) && Number(p.price) < min) continue;
+      if (max !== null && !Number.isNaN(max) && Number(p.price) > max) continue;
+
       const b = (p.brand || '').trim();
       if (!b) continue;
       counts.set(b, (counts.get(b) || 0) + 1);
@@ -437,7 +450,13 @@ export default function App() {
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
       .slice(0, 50);
-  }, [products]);
+  }, [products, activeCategory, availabilityFilter, deferredSearchQuery, minPrice, maxPrice]);
+
+  useEffect(() => {
+    if (brandFilter !== 'all' && !availableBrands.some((b) => b.name === brandFilter)) {
+      setBrandFilter('all');
+    }
+  }, [brandFilter, availableBrands]);
 
   // Filtered & sorted catalog list (uses deferredSearchQuery to keep typing responsive)
   const filteredProducts = useMemo(() => {
