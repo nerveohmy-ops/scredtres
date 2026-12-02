@@ -436,7 +436,7 @@ export default function App() {
     return Array.from(counts.entries())
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-      .slice(0, 18);
+      .slice(0, 50);
   }, [products]);
 
   // Filtered & sorted catalog list (uses deferredSearchQuery to keep typing responsive)
@@ -1092,6 +1092,11 @@ export default function App() {
                 onSelectCategory={handleSelectCategory}
                 availabilityFilter={availabilityFilter}
                 onAvailabilityChange={handleSelectAvailability}
+                brandFilter={brandFilter}
+                onBrandChange={setBrandFilter}
+                availableBrands={availableBrands}
+                sortBy={sortBy}
+                onSortChange={setSortBy}
               />
             </div>
 
