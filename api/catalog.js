@@ -10,6 +10,7 @@ import {
   mapInfoRow,
   mapOrderRow,
   mapPromoRow,
+  mapAccountingRow,
   safeJsonParse,
   bumpCatalogVersion
 } from '../lib/turso.js';
@@ -116,6 +117,10 @@ export default async function handler(req, res) {
         sql: `SELECT product_id, views, cart_adds, fav_adds, updated_at FROM product_stats ORDER BY views DESC, cart_adds DESC LIMIT 100`,
         args: []
       });
+      batchStmts.push({
+        sql: `SELECT * FROM accounting_entries ORDER BY created_at DESC LIMIT 500`,
+        args: []
+      });
     }
 
     const [results, botUsername] = await Promise.all([
@@ -171,6 +176,7 @@ export default async function handler(req, res) {
     const allOrdersRes = isStaff ? results[idx++] : null;
     const promosRes = isStaff ? results[idx++] : null;
     const statsRes = isStaff ? results[idx++] : null;
+    const accountingRes = isStaff ? results[idx++] : null;
 
     const payload = {
       ok: true,
@@ -195,7 +201,8 @@ export default async function handler(req, res) {
             favAdds: Number(r.fav_adds) || 0,
             updatedAt: r.updated_at || ''
           }))
-        : null
+        : null,
+      accountingEntries: accountingRes ? accountingRes.rows.map(mapAccountingRow) : null
     };
 
     return res.status(200).json(payload);

@@ -18,6 +18,7 @@ import {
   sanitizeSizeStock,
   buildInfoStatement,
   buildOrderStatement,
+  buildAccountingStatement,
   recordAuditLog,
   bumpCatalogVersion
 } from '../lib/turso.js';
@@ -320,6 +321,64 @@ function validatePromoPayload(pr) {
       maxUses: maxUsesCheck.value,
       expiresAt,
       createdAt
+    }
+  };
+}
+
+function validateAccountingPayload(raw, actor) {
+  if (!isPlainObject(raw)) return { error: 'Invalid accounting payload' };
+  const idCheck = validateIdString(raw.id, 'id');
+  if (idCheck.error) return idCheck;
+
+  const titleCheck = validateOptionalString(raw.title, 180, 'title');
+  if (titleCheck.error || !titleCheck.value) {
+    return { error: titleCheck.error || 'Укажите название товара или сделки' };
+  }
+
+  const orderIdCheck = validateOptionalString(raw.orderId, 100, 'orderId');
+  if (orderIdCheck.error) return orderIdCheck;
+
+  const noteCheck = validateOptionalString(raw.note, 1000, 'note');
+  if (noteCheck.error) return noteCheck;
+
+  const yuanPrice = Number(raw.yuanPrice);
+  const yuanRate = Number(raw.yuanRate);
+  const clientPaid = Number(raw.clientPaid);
+  const deliveryCost = Number(raw.deliveryCost ?? 0);
+
+  if (!Number.isFinite(yuanPrice) || yuanPrice < 0 || yuanPrice > 10000000) {
+    return { error: 'Некорректная цена в юанях' };
+  }
+  if (!Number.isFinite(yuanRate) || yuanRate <= 0 || yuanRate > 10000) {
+    return { error: 'Укажите корректный курс юаня (> 0)' };
+  }
+  if (!Number.isFinite(clientPaid) || clientPaid < 0 || clientPaid > 100000000) {
+    return { error: 'Некорректная сумма оплаты клиента' };
+  }
+  if (!Number.isFinite(deliveryCost) || deliveryCost < 0 || deliveryCost > 10000000) {
+    return { error: 'Некорректная стоимость доставки' };
+  }
+
+  const now = new Date().toISOString();
+  const createdAt =
+    typeof raw.createdAt === 'string' && Number.isFinite(Date.parse(raw.createdAt))
+      ? new Date(raw.createdAt).toISOString()
+      : now;
+
+  return {
+    value: {
+      id: idCheck.value,
+      orderId: orderIdCheck.value,
+      title: titleCheck.value,
+      yuanPrice: Math.round(yuanPrice * 100) / 100,
+      yuanRate: Math.round(yuanRate * 100) / 100,
+      clientPaid: Math.round(clientPaid),
+      deliveryCost: Math.round(deliveryCost),
+      includeDelivery: raw.includeDelivery === false ? false : true,
+      note: noteCheck.value,
+      createdBy: actor?.username ? `@${actor.username}` : `ID ${actor?.id || 0}`,
+      createdAt,
+      updatedAt: now
     }
   };
 }
@@ -909,6 +968,45 @@ export default async function handler(req, res) {
           action: 'import_backup',
           targetId: 'backup',
           details: counts
+        });
+        return res.status(200).json({ ok: true });
+      }
+
+      case 'save_accounting': {
+        const check = validateAccountingPayload(payload, actor);
+        if (check.error) {
+          return res.status(400).json({ ok: false, error: check.error });
+        }
+        await db.execute(buildAccountingStatement(check.value));
+        await recordAuditLog(db, {
+          actor,
+          action: 'save_accounting',
+          targetId: check.value.id,
+          details: {
+            title: check.value.title,
+            yuanPrice: check.value.yuanPrice,
+            yuanRate: check.value.yuanRate,
+            clientPaid: check.value.clientPaid,
+            deliveryCost: check.value.deliveryCost,
+            includeDelivery: check.value.includeDelivery
+          }
+        });
+        return res.status(200).json({ ok: true, entry: check.value });
+      }
+
+      case 'delete_accounting': {
+        const idCheck = validateIdString(payload?.entryId, 'entryId');
+        if (idCheck.error) {
+          return res.status(400).json({ ok: false, error: idCheck.error });
+        }
+        await db.execute({
+          sql: `DELETE FROM accounting_entries WHERE id = ?`,
+          args: [idCheck.value]
+        });
+        await recordAuditLog(db, {
+          actor,
+          action: 'delete_accounting',
+          targetId: idCheck.value
         });
         return res.status(200).json({ ok: true });
       }

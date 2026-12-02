@@ -16,8 +16,10 @@ import {
   Tag,
   Copy,
   Search,
-  BarChart3
+  BarChart3,
+  Calculator
 } from 'lucide-react';
+import AccountingTab from './AccountingTab';
 import {
   CATEGORIES,
   ORDER_STATUSES,
@@ -74,7 +76,10 @@ export default function AdminPanel({
   onDismissLocalSyncNotice,
   onSyncLocalToTurso,
   onOpenProduct,
-  productStats = []
+  productStats = [],
+  accountingEntries = [],
+  onSaveAccounting,
+  onDeleteAccounting
 }) {
   const isOwner = canManageSettings(role);
   const [section, setSection] = useState('products');
@@ -110,6 +115,31 @@ export default function AdminPanel({
     setConfirmDeleteKey(null);
     haptic.medium();
     onConfirm();
+  };
+
+  const renderInlineDeleteButton = (key, onConfirm) => {
+    const isConfirming = confirmDeleteKey === key;
+    return (
+      <button
+        type="button"
+        onClick={() => handleRequestDelete(key, onConfirm)}
+        aria-label={isConfirming ? 'Подтвердить удаление' : 'Удалить'}
+        className={`h-7 rounded-full border flex items-center justify-center cursor-pointer transition-all ${
+          isConfirming
+            ? 'px-2.5 gap-1 bg-red-500/20 border-red-500 text-red-400 text-[10px] font-semibold'
+            : 'w-7 border-[#222226] hover:border-white text-[#777777] hover:text-white'
+        }`}
+      >
+        {isConfirming ? (
+          <>
+            <Check className="w-3 h-3" />
+            <span>Удалить</span>
+          </>
+        ) : (
+          <Trash2 className="w-3 h-3" />
+        )}
+      </button>
+    );
   };
 
   // Info / Support answer editor state
@@ -521,6 +551,7 @@ export default function AdminPanel({
     { id: 'orders', label: `Заказы (${orders.length})`, icon: ShoppingBag },
     { id: 'promos', label: `Промокоды (${promos.length})`, icon: Tag },
     { id: 'analytics', label: 'Аналитика', icon: BarChart3 },
+    { id: 'accounting', label: `Учёт (${accountingEntries.length})`, icon: Calculator },
     ...(isOwner ? [{ id: 'settings', label: 'Настройки', icon: Settings }] : [])
   ];
 
@@ -705,7 +736,10 @@ export default function AdminPanel({
               onClick={() => {
                 haptic.select();
                 setSection(tab.id);
-                if ((tab.id === 'orders' || tab.id === 'analytics') && typeof onRefreshCatalog === 'function') {
+                if (
+                  (tab.id === 'orders' || tab.id === 'analytics' || tab.id === 'accounting') &&
+                  typeof onRefreshCatalog === 'function'
+                ) {
                   onRefreshCatalog();
                 }
               }}
@@ -2079,6 +2113,17 @@ export default function AdminPanel({
             )}
           </div>
         </div>
+      )}
+
+      {/* ==================== SECTION: ACCOUNTING (ADMIN & SUPPORT) ==================== */}
+      {section === 'accounting' && (
+        <AccountingTab
+          entries={accountingEntries}
+          orders={orders}
+          onSaveEntry={onSaveAccounting}
+          onDeleteEntry={onDeleteAccounting}
+          requestConfirmDelete={renderInlineDeleteButton}
+        />
       )}
 
       {/* ==================== SECTION: SETTINGS (OWNER ONLY) ==================== */}

@@ -141,6 +141,7 @@ export default function App() {
   const [serverRole, setServerRole] = useState(null);
   const [botUsername, setBotUsername] = useState('');
   const [productStats, setProductStats] = useState([]);
+  const [accountingEntries, setAccountingEntries] = useState([]);
   const tgUser = getTelegramUser(devRoleOverride);
   const role = resolveUserRole(tgUser, devRoleOverride, serverRole);
   const isStaff = canManageProducts(role);
@@ -272,10 +273,12 @@ export default function App() {
       setOrders(data.adminOrders);
       setPromos(data.promos || []);
       setProductStats(Array.isArray(data.productStats) ? data.productStats : []);
+      setAccountingEntries(Array.isArray(data.accountingEntries) ? data.accountingEntries : []);
     } else {
       setOrders(data.myOrders || []);
       setPromos([]);
       setProductStats([]);
+      setAccountingEntries([]);
     }
   }, []);
 
@@ -778,9 +781,9 @@ export default function App() {
 
     try {
       setSyncError('');
-      await sendAdminAction(action, payload);
-      applyLocal();
-      return { ok: true };
+      const res = await sendAdminAction(action, payload);
+      applyLocal(res);
+      return { ok: true, data: res };
     } catch (err) {
       haptic.error();
       const message = err.message || 'Ошибка синхронизации с базой данных';
@@ -1047,6 +1050,41 @@ export default function App() {
     runAdminMutation('save_settings', nextSettings, () => {
       setSettings(nextSettings);
     });
+
+  const handleSaveAccounting = (entry) =>
+    runAdminMutation('save_accounting', entry, (res) => {
+      const saved = res?.entry || entry;
+      setAccountingEntries((prev) => {
+        const exists = prev.some((e) => e.id === saved.id);
+        if (exists) {
+          return prev.map((e) => (e.id === saved.id ? saved : e));
+        }
+        return [saved, ...prev];
+      });
+    });
+
+  const handleDeleteAccounting = (entryId) => {
+    const removedIndex = accountingEntries.findIndex((e) => e.id === entryId);
+    const removedEntry = removedIndex >= 0 ? accountingEntries[removedIndex] : null;
+    return runOptimisticDelete(
+      `accounting:${entryId}`,
+      'delete_accounting',
+      { entryId },
+      () => {
+        setAccountingEntries((prev) => prev.filter((e) => e.id !== entryId));
+      },
+      () => {
+        if (!removedEntry) return;
+        setAccountingEntries((prev) => {
+          if (prev.some((e) => e.id === entryId)) return prev;
+          const next = [...prev];
+          const insertAt = removedIndex >= 0 && removedIndex <= next.length ? removedIndex : 0;
+          next.splice(insertAt, 0, removedEntry);
+          return next;
+        });
+      }
+    );
+  };
 
   const handleImportBackup = (backup) =>
     runAdminMutation('import_backup', backup, () => {
@@ -1322,6 +1360,9 @@ export default function App() {
               onSyncLocalToTurso={handleSyncLocalToTurso}
               onOpenProduct={handleOpenProduct}
               productStats={productStats}
+              accountingEntries={accountingEntries}
+              onSaveAccounting={handleSaveAccounting}
+              onDeleteAccounting={handleDeleteAccounting}
             />
           )}
         </Suspense>
