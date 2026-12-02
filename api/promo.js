@@ -1,13 +1,25 @@
 // Promo validation endpoint: POST /api/promo
+import { getBotToken, verifyTelegramInitData } from '../lib/auth.js';
 import { getClientIpHash, checkRateLimitPersistent } from '../lib/rateLimit.js';
 import {
   isTursoConfigured,
   getTursoDb,
   formatTursoError,
-  mapPromoRow
+  mapPromoRow,
+  hasUserUsedPromo
 } from '../lib/turso.js';
 
 const PROMO_CODE_RE = /^[A-Z0-9_-]{2,32}$/;
+
+function getHeader(headers, name) {
+  if (!headers || typeof headers !== 'object') return undefined;
+  const target = name.toLowerCase();
+  if (headers[target] !== undefined) return headers[target];
+  for (const [k, v] of Object.entries(headers)) {
+    if (k.toLowerCase() === target) return v;
+  }
+  return undefined;
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -28,6 +40,14 @@ export default async function handler(req, res) {
   if (!PROMO_CODE_RE.test(code)) {
     return res.status(400).json({ ok: false, error: 'Некорректный формат промокода' });
   }
+
+  const headerInit = getHeader(req.headers, 'x-telegram-init-data');
+  const rawInitData =
+    (typeof headerInit === 'string' && headerInit) ||
+    (typeof req.body?.initData === 'string' && req.body.initData) ||
+    '';
+  const verifiedUser = verifyTelegramInitData(rawInitData, getBotToken());
+  const verifiedUserId = Number(verifiedUser?.id);
 
   if (!isTursoConfigured()) {
     return res.status(200).json({ ok: false, configured: false });
@@ -50,6 +70,18 @@ export default async function handler(req, res) {
     }
     if (promo.maxUses !== null && promo.usedCount >= promo.maxUses) {
       return res.status(400).json({ ok: false, configured: true, error: 'Лимит использований промокода исчерпан' });
+    }
+
+    if (Number.isSafeInteger(verifiedUserId) && verifiedUserId > 0) {
+      const alreadyUsed = await hasUserUsedPromo(db, code, verifiedUserId);
+      if (alreadyUsed) {
+        return res.status(400).json({
+          ok: false,
+          configured: true,
+          alreadyUsed: true,
+          error: 'Вы уже использовали этот промокод ранее'
+        });
+      }
     }
 
     return res.status(200).json({

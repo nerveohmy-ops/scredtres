@@ -666,6 +666,56 @@ export default function App() {
     );
   };
 
+  const handleChangeCartItemSize = useCallback((productId, oldSize, newSize) => {
+    if (!productId || !newSize || oldSize === newSize) return;
+    setCart((prev) => {
+      const currentIdx = prev.findIndex(
+        (item) => item.product.id === productId && item.size === oldSize
+      );
+      if (currentIdx === -1) return prev;
+      const current = prev[currentIdx];
+      const targetLimit = getItemStockLimit(current.product, newSize);
+      if (targetLimit !== null && targetLimit <= 0) return prev;
+      const maxAllowed = targetLimit !== null ? targetLimit : 99;
+
+      const existingTargetIdx = prev.findIndex(
+        (item) => item.product.id === productId && item.size === newSize
+      );
+      if (existingTargetIdx > -1) {
+        return prev
+          .map((item, idx) =>
+            idx === existingTargetIdx
+              ? {
+                  ...item,
+                  quantity: Math.min(maxAllowed, item.quantity + current.quantity)
+                }
+              : item
+          )
+          .filter((_, idx) => idx !== currentIdx);
+      }
+
+      return prev.map((item, idx) =>
+        idx === currentIdx
+          ? {
+              ...item,
+              size: newSize,
+              quantity: Math.min(maxAllowed, Math.max(1, item.quantity))
+            }
+          : item
+      );
+    });
+  }, []);
+
+  const usedPromoCodes = useMemo(() => {
+    const set = new Set();
+    for (const o of orders) {
+      if (!o || o.status === 'cancelled') continue;
+      const code = String(o.pricing?.promoCode || '').trim().toUpperCase();
+      if (code) set.add(code);
+    }
+    return Array.from(set);
+  }, [orders]);
+
   const favoritesRef = useRef(favorites);
   favoritesRef.current = favorites;
 
@@ -1585,6 +1635,7 @@ export default function App() {
           promos={promos}
           appliedPromo={appliedPromo}
           onAppliedPromoChange={setAppliedPromo}
+          usedPromoCodes={usedPromoCodes}
           hasPromos={hasPromosServer}
           dbConfigured={dbConfigured}
           isBrowserGuest={isBrowserGuest}
@@ -1592,6 +1643,7 @@ export default function App() {
           onDismissCartNotice={() => setCartNotice('')}
           settings={settings}
           onUpdateQuantity={handleUpdateCartQuantity}
+          onChangeSize={handleChangeCartItemSize}
           onRemoveItem={handleRemoveCartItem}
           onProceedToCheckout={handleProceedToCheckout}
         />

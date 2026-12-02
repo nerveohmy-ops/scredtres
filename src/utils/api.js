@@ -72,10 +72,14 @@ export async function sendAdminAction(action, payload) {
 
 export async function validatePromoCodeServer(code) {
   try {
+    const initData = getTg()?.initData || '';
     const res = await fetch('/api/promo', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code })
+      headers: {
+        'Content-Type': 'application/json',
+        'x-telegram-init-data': initData
+      },
+      body: JSON.stringify({ code, initData })
     });
     const data = await parseJsonSafe(res);
     if (!data) return { configured: false };

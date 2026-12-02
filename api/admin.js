@@ -777,6 +777,10 @@ export default async function handler(req, res) {
           sql: `DELETE FROM orders WHERE order_id = ?`,
           args: [idCheck.value]
         });
+        await db.execute({
+          sql: `DELETE FROM promo_redemptions WHERE order_id = ?`,
+          args: [idCheck.value]
+        }).catch(() => {});
         await bumpStaffVersion(db);
         await recordAuditLog(db, {
           actor,
@@ -837,6 +841,10 @@ export default async function handler(req, res) {
           sql: `DELETE FROM promos WHERE code = ?`,
           args: [cleanCode]
         });
+        await db.execute({
+          sql: `DELETE FROM promo_redemptions WHERE promo_code = ?`,
+          args: [cleanCode]
+        }).catch(() => {});
         await bumpCatalogVersion(db);
         await recordAuditLog(db, {
           actor,

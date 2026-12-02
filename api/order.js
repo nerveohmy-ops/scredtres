@@ -17,6 +17,7 @@ import {
   safeJsonParse,
   sanitizeImageUrl,
   sanitizeSizeStock,
+  hasUserUsedPromo,
   bumpCatalogVersion,
   bumpStaffVersion
 } from '../lib/turso.js';
@@ -406,6 +407,13 @@ export default async function handler(req, res) {
             error: `Промокод действует при заказе от ${Number(pr.min_subtotal)} ₽.`
           });
         }
+        if (hasVerifiedUser && (await hasUserUsedPromo(db, pr.code, verifiedUserId))) {
+          return res.status(400).json({
+            ok: false,
+            configured: true,
+            error: 'Вы уже использовали этот промокод ранее. Один промокод можно применить только один раз.'
+          });
+        }
         appliedPromoCode = pr.code;
         discount = Math.round((subtotal * Number(pr.discount_percent)) / 100);
       }
@@ -426,7 +434,27 @@ export default async function handler(req, res) {
         }
       };
 
+      let promoRedemptionInserted = false;
       if (appliedPromoCode) {
+        if (hasVerifiedUser) {
+          try {
+            await db.execute({
+              sql: `INSERT INTO promo_redemptions (promo_code, user_id, order_id, created_at) VALUES (?, ?, ?, ?)`,
+              args: [appliedPromoCode, verifiedUserId, finalOrder.orderId, finalOrder.timestamp]
+            });
+            promoRedemptionInserted = true;
+          } catch (redErr) {
+            if (/UNIQUE constraint/i.test(String(redErr?.message || ''))) {
+              return res.status(400).json({
+                ok: false,
+                configured: true,
+                error: 'Вы уже использовали этот промокод ранее. Один промокод можно применить только один раз.'
+              });
+            }
+            throw redErr;
+          }
+        }
+
         const claimRes = await db.execute({
           sql: `UPDATE promos
                 SET used_count = COALESCE(used_count, 0) + 1
@@ -435,6 +463,12 @@ export default async function handler(req, res) {
           args: [appliedPromoCode]
         });
         if (Number(claimRes.rowsAffected || 0) === 0) {
+          if (promoRedemptionInserted) {
+            await db.execute({
+              sql: `DELETE FROM promo_redemptions WHERE promo_code = ? AND user_id = ? AND order_id = ?`,
+              args: [appliedPromoCode, verifiedUserId, finalOrder.orderId]
+            }).catch(() => {});
+          }
           return res.status(400).json({
             ok: false,
             configured: true,
@@ -533,6 +567,12 @@ export default async function handler(req, res) {
           }).catch(() => {});
         }
         if (appliedPromoCode) {
+          if (promoRedemptionInserted && hasVerifiedUser) {
+            await db.execute({
+              sql: `DELETE FROM promo_redemptions WHERE promo_code = ? AND user_id = ? AND order_id = ?`,
+              args: [appliedPromoCode, verifiedUserId, finalOrder.orderId]
+            }).catch(() => {});
+          }
           await db.execute({
             sql: `UPDATE promos SET used_count = MAX(0, COALESCE(used_count, 0) - 1) WHERE code = ?`,
             args: [appliedPromoCode]

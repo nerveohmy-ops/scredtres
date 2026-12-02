@@ -11,6 +11,7 @@ export default function CartDrawer({
   promos = [],
   appliedPromo = null,
   onAppliedPromoChange,
+  usedPromoCodes = [],
   hasPromos = false,
   dbConfigured = false,
   isBrowserGuest = false,
@@ -18,6 +19,7 @@ export default function CartDrawer({
   onDismissCartNotice,
   settings,
   onUpdateQuantity,
+  onChangeSize,
   onRemoveItem,
   onProceedToCheckout
 }) {
@@ -44,11 +46,21 @@ export default function CartDrawer({
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
 
+  const usedPromoSet = new Set(
+    (Array.isArray(usedPromoCodes) ? usedPromoCodes : []).map((c) => String(c || '').trim().toUpperCase())
+  );
+
   const handleApplyPromo = async (e) => {
     e.preventDefault();
     haptic.medium();
     const code = promoInput.trim().toUpperCase();
     if (!code) return;
+
+    if (usedPromoSet.has(code)) {
+      setPromoError('Вы уже использовали этот промокод ранее');
+      haptic.error();
+      return;
+    }
 
     if (dbConfigured) {
       setCheckingPromo(true);
@@ -216,7 +228,7 @@ export default function CartDrawer({
                   </div>
 
                   {/* Details */}
-                  <div className="flex-1 flex flex-col justify-between py-0.5">
+                  <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
                     <div>
                       <div className="flex items-start justify-between gap-1">
                         <h4 className="text-xs font-medium text-white line-clamp-1">
@@ -228,13 +240,13 @@ export default function CartDrawer({
                             onRemoveItem(item.product.id, item.size);
                           }}
                           aria-label="Удалить"
-                          className="text-[#666666] hover:text-white p-0.5 cursor-pointer"
+                          className="text-[#666666] hover:text-white p-0.5 shrink-0 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
-                      <div className="text-[11px] text-[#777777] mt-1 flex items-center gap-2">
+                      <div className="text-[11px] text-[#777777] mt-1 flex items-center flex-wrap gap-x-2 gap-y-0.5">
                         <span>Размер: <span className="text-white">{item.size}</span></span>
                         <span>·</span>
                         <span>{isPreOrder ? 'Под заказ' : 'В наличии'}</span>
@@ -245,6 +257,40 @@ export default function CartDrawer({
                           </>
                         )}
                       </div>
+
+                      {typeof onChangeSize === 'function' &&
+                        Array.isArray(item.product.sizes) &&
+                        item.product.sizes.length > 1 && (
+                          <div className="flex items-center flex-wrap gap-1 mt-2">
+                            {item.product.sizes.map((sz) => {
+                              const szLimit = getItemStockLimit(item.product, sz);
+                              const outOfStock = szLimit !== null && szLimit <= 0;
+                              const isSelected = sz === item.size;
+                              return (
+                                <button
+                                  key={sz}
+                                  type="button"
+                                  disabled={outOfStock}
+                                  onClick={() => {
+                                    if (isSelected || outOfStock) return;
+                                    haptic.select();
+                                    onChangeSize(item.product.id, item.size, sz);
+                                  }}
+                                  aria-label={`Выбрать размер ${sz}`}
+                                  className={`px-2 py-0.5 rounded-md text-[10px] border transition-colors ${
+                                    isSelected
+                                      ? 'bg-white text-black border-white font-semibold cursor-default'
+                                      : outOfStock
+                                      ? 'bg-black text-[#444444] border-[#18181c] line-through cursor-not-allowed'
+                                      : 'bg-black text-[#aaaaaa] border-[#242428] hover:border-white/60 hover:text-white cursor-pointer'
+                                  }`}
+                                >
+                                  {sz}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
                     </div>
 
                     <div className="flex items-center justify-between pt-2 border-t border-[#141414]">
@@ -294,18 +340,21 @@ export default function CartDrawer({
             
             {(hasPromos || promos.length > 0) && (
               <>
-                <form onSubmit={handleApplyPromo} className="flex gap-2">
+                <form onSubmit={handleApplyPromo} className="flex items-center gap-2 w-full">
                   <input
                     type="text"
                     value={promoInput}
-                    onChange={(e) => setPromoInput(e.target.value)}
+                    onChange={(e) => {
+                      setPromoInput(e.target.value);
+                      if (promoError) setPromoError('');
+                    }}
                     placeholder="Промокод"
-                    className="flex-1 bg-[#0a0a0a] border border-[#222222] focus:border-white text-xs text-white px-4 py-2.5 rounded-full outline-none uppercase placeholder-[#555555]"
+                    className="flex-1 min-w-0 w-0 bg-[#0a0a0a] border border-[#222222] focus:border-white text-xs text-white px-3.5 py-2.5 rounded-full outline-none uppercase placeholder-[#555555]"
                   />
                   <button
                     type="submit"
                     disabled={checkingPromo}
-                    className="px-4 py-2.5 rounded-full border border-[#262626] hover:border-white text-xs text-white uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50"
+                    className="shrink-0 px-3.5 sm:px-4 py-2.5 rounded-full border border-[#262626] hover:border-white text-[11px] sm:text-xs font-medium text-white uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {checkingPromo ? '...' : 'Применить'}
                   </button>
