@@ -8,8 +8,7 @@ import {
   Play,
   ArrowLeft,
   MessageSquareQuote,
-  Camera,
-  RefreshCw
+  Camera
 } from 'lucide-react';
 import { REVIEWS_CHANNEL_URL } from '../data/reviews';
 import { haptic, openTelegramLink, registerBackHandler } from '../utils/telegram';
@@ -94,7 +93,6 @@ export default function ReviewsView({ onGoToCatalog }) {
   const [liveReviews, setLiveReviews] = useState(() => (hasFreshCache ? cachedReviewsData : []));
   const [isLoading, setIsLoading] = useState(!hasFreshCache);
   const [loadError, setLoadError] = useState(false);
-  const manualAbortRef = useRef(null);
 
   const loadReviews = useCallback(async (signal, force = false) => {
     if (!force && Array.isArray(cachedReviewsData) && Date.now() - cachedReviewsAt < REVIEWS_CACHE_TTL_MS) {
@@ -122,22 +120,8 @@ export default function ReviewsView({ onGoToCatalog }) {
     loadReviews(controller.signal, false);
     return () => {
       controller.abort();
-      if (manualAbortRef.current) {
-        manualAbortRef.current.abort();
-        manualAbortRef.current = null;
-      }
     };
   }, [loadReviews]);
-
-  const handleManualRefresh = () => {
-    haptic.light();
-    if (manualAbortRef.current) {
-      manualAbortRef.current.abort();
-    }
-    const controller = new AbortController();
-    manualAbortRef.current = controller;
-    loadReviews(controller.signal, true);
-  };
 
   const allReviews = liveReviews;
 
@@ -218,26 +202,14 @@ export default function ReviewsView({ onGoToCatalog }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
-          <button
-            type="button"
-            disabled={isLoading}
-            onClick={handleManualRefresh}
-            className="px-3.5 py-2.5 rounded-full border border-[#222222] hover:border-white text-xs text-[#aaaaaa] hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
-            aria-label="Обновить отзывы"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
-            <span>Обновить</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleOpenTelegram(REVIEWS_CHANNEL_URL)}
-            className="px-5 py-2.5 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold tracking-wider uppercase flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
-          >
-            <span>Канал @reviewscred</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => handleOpenTelegram(REVIEWS_CHANNEL_URL)}
+          className="btn-sheen self-start sm:self-auto shrink-0 px-5 py-2.5 rounded-full bg-white text-black hover:bg-[#e5e5e5] active:scale-95 text-xs font-semibold tracking-wider uppercase flex items-center gap-2 transition-all cursor-pointer shadow-sm"
+        >
+          <span>Канал @reviewscred</span>
+          <ExternalLink className="w-3.5 h-3.5" />
+        </button>
       </div>
 
       {/* Quick Filters */}
