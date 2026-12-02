@@ -860,7 +860,10 @@ export default function App() {
       const next = !prev;
       if (next) {
         setTimeout(() => {
-          catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const anchorTop = catalogRef.current?.getBoundingClientRect().top ?? 0;
+          if (anchorTop > 80) {
+            catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }, 40);
       }
       return next;
