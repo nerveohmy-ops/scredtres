@@ -2027,38 +2027,54 @@ export default function AdminPanel({
 
       {/* ==================== SECTION: ANALYTICS ==================== */}
       {section === 'analytics' && (
-        <div className="space-y-4 text-xs">
+        <div className="space-y-4 text-xs animate-fade-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="p-3.5 rounded-2xl bg-[#080808] border border-[#1a1a1a] space-y-1">
-              <div className="text-[10px] uppercase tracking-wider text-[#777777]">Выручка</div>
-              <div className="text-base font-bold text-white">{formatPrice(analyticsSummary.revenue)}</div>
-              <div className="text-[10px] text-[#666666]">Активных заказов: {analyticsSummary.activeOrdersCount}</div>
+            <div className="p-3.5 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">Оборот (бот)</div>
+              <div className="text-base font-bold text-white tabular-nums">{formatPrice(analyticsSummary.revenue)}</div>
+              <div className="text-[10px] text-[#66666e]">Активных заказов: {analyticsSummary.activeOrdersCount}</div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#080808] border border-[#1a1a1a] space-y-1">
-              <div className="text-[10px] uppercase tracking-wider text-[#777777]">Средний чек</div>
-              <div className="text-base font-bold text-white">{formatPrice(analyticsSummary.avgCheck)}</div>
-              <div className="text-[10px] text-[#666666]">Всего заказов: {analyticsSummary.totalOrders}</div>
+            <div className="p-3.5 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">Средний чек</div>
+              <div className="text-base font-bold text-white tabular-nums">{formatPrice(analyticsSummary.avgCheck)}</div>
+              <div className="text-[10px] text-[#66666e]">Всего заказов: {analyticsSummary.totalOrders}</div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#080808] border border-[#1a1a1a] space-y-1">
-              <div className="text-[10px] uppercase tracking-wider text-[#777777]">В наличии</div>
-              <div className="text-base font-bold text-white">{analyticsSummary.inStockCount} шт.</div>
-              <div className="text-[10px] text-[#666666]">Быстрая отправка</div>
+            <div className="p-3.5 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">В наличии</div>
+              <div className="text-base font-bold text-white tabular-nums">{analyticsSummary.inStockCount} шт.</div>
+              <div className="text-[10px] text-[#66666e]">Быстрая отправка</div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#080808] border border-[#1a1a1a] space-y-1">
-              <div className="text-[10px] uppercase tracking-wider text-[#777777]">Под заказ</div>
-              <div className="text-base font-bold text-white">{analyticsSummary.preOrderCount} шт.</div>
-              <div className="text-[10px] text-[#666666]">Из Китая 7–15 дн.</div>
+            <div className="p-3.5 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">Под заказ</div>
+              <div className="text-base font-bold text-white tabular-nums">{analyticsSummary.preOrderCount} шт.</div>
+              <div className="text-[10px] text-[#66666e]">Из Китая 7–15 дн.</div>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#080808] border border-[#1a1a1a] space-y-3">
-            <div className="flex items-center justify-between gap-2">
+          <div className="px-3.5 py-2.5 rounded-xl bg-[#08080a] border border-[#18181f] text-[11px] text-[#808088] flex flex-wrap items-center justify-between gap-2">
+            <span>
+              Здесь показан валовый оборот заказов из бота. Чистая прибыль с учётом курса ¥, доставки и ручных сделок — во вкладке «Учёт».
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                haptic.light();
+                setSection('accounting');
+              }}
+              className="text-white font-semibold underline underline-offset-4 cursor-pointer shrink-0"
+            >
+              Открыть Учёт
+            </button>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-white">Топ популярных товаров</h3>
-              <span className="text-[11px] text-[#666666]">Просмотры · Корзина · Избр. · Заказы</span>
+              <span className="text-[11px] text-[#66666e]">Просмотры · Корзина · Избр. · Заказы</span>
             </div>
 
             {analyticsSummary.topProducts.length === 0 ? (
-              <p className="text-xs text-[#666666] py-6 text-center">
+              <p className="text-xs text-[#66666e] py-6 text-center">
                 Статистика пока накапливается — она появится, как только покупатели начнут открывать карточки товаров.
               </p>
             ) : (
@@ -2069,38 +2085,38 @@ export default function AdminPanel({
                     <div
                       key={row.productId}
                       onClick={() => onOpenProduct?.(row.product)}
-                      className="p-2.5 rounded-xl bg-black border border-[#18181b] hover:border-[#333336] flex items-center justify-between gap-3 cursor-pointer transition-colors"
+                      className="p-2.5 rounded-xl bg-black border border-[#18181d] hover:border-[#33333c] flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer transition-colors"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="w-5 text-[11px] font-bold text-[#666666] shrink-0">
+                        <span className="w-5 text-[11px] font-bold text-[#66666e] shrink-0">
                           #{idx + 1}
                         </span>
-                        <div className="w-9 h-9 rounded-lg bg-[#111114] overflow-hidden shrink-0">
+                        <div className="w-10 h-10 rounded-lg bg-[#111115] overflow-hidden shrink-0">
                           {thumb ? (
                             <img src={thumb} alt="" className="w-full h-full object-cover" />
                           ) : (
-                            <Package className="w-4 h-4 text-[#444444] m-2.5" />
+                            <Package className="w-4 h-4 text-[#444444] m-3" />
                           )}
                         </div>
                         <div className="min-w-0">
                           <div className="text-xs font-medium text-white truncate">
                             {row.product.name}
                           </div>
-                          <div className="text-[10.5px] text-[#777777]">
+                          <div className="text-[10.5px] text-[#77777e] tabular-nums">
                             {formatPrice(row.product.price)}
                           </div>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2.5 shrink-0 text-[11px] text-[#aaaaaa]">
+                      <div className="flex items-center flex-wrap gap-2 pl-7 sm:pl-0 shrink-0 text-[10.5px] text-[#aaaaaa] tabular-nums">
                         <span title="Просмотры">{row.views} просм.</span>
-                        <span className="text-[#444444]">·</span>
+                        <span className="text-[#44444c]">·</span>
                         <span title="В корзину">{row.cartAdds} корз.</span>
-                        <span className="text-[#444444]">·</span>
+                        <span className="text-[#44444c]">·</span>
                         <span title="В избранное">{row.favAdds} избр.</span>
                         {row.ordersQty > 0 && (
                           <>
-                            <span className="text-[#444444]">·</span>
+                            <span className="text-[#44444c]">·</span>
                             <span className="text-white font-semibold">{row.ordersQty} зак.</span>
                           </>
                         )}
