@@ -2,6 +2,7 @@ import React, { memo, useState, useEffect, useMemo } from 'react';
 import { ArrowUpDown, ChevronDown, Tag, Check, X, Search } from 'lucide-react';
 import { CATEGORIES, AVAILABILITY_OPTIONS } from '../data/products';
 import { haptic, registerBackHandler } from '../utils/telegram';
+import { matchesBrandSearch } from '../utils/search';
 
 const SORT_OPTIONS = [
   { id: 'newest', label: 'Сначала новые' },
@@ -24,7 +25,11 @@ function CategoryFilter({
   onBrandChange,
   availableBrands = [],
   sortBy = 'newest',
-  onSortChange
+  onSortChange,
+  searchQuery = '',
+  onOpenSearch,
+  onClearSearch,
+  totalResults
 }) {
   const [brandSheetOpen, setBrandSheetOpen] = useState(false);
   const [sortMenuOpen, setSortMenuOpen] = useState(false);
@@ -64,9 +69,9 @@ function CategoryFilter({
   }, [brandSheetOpen]);
 
   const filteredBrands = useMemo(() => {
-    const q = brandQuery.trim().toLowerCase();
+    const q = brandQuery.trim();
     if (!q) return availableBrands;
-    return availableBrands.filter((b) => b.name.toLowerCase().includes(q));
+    return availableBrands.filter((b) => matchesBrandSearch(b.name, q));
   }, [availableBrands, brandQuery]);
 
   return (
@@ -123,10 +128,10 @@ function CategoryFilter({
         })}
       </div>
 
-      {/* Compact Brand & Sort Controls */}
+      {/* Compact Brand, Search & Sort Controls */}
       <div className="max-w-6xl mx-auto px-4 pb-2.5 flex items-center gap-2">
         {typeof onBrandChange === 'function' && availableBrands.length > 0 && (
-          <div className="flex items-center gap-1 min-w-0 max-w-[54%]">
+          <div className="flex items-center gap-1 min-w-0 max-w-[44%] sm:max-w-[54%]">
             <button
               type="button"
               onClick={() => {
@@ -143,7 +148,7 @@ function CategoryFilter({
             >
               <Tag className="w-3 h-3 shrink-0 opacity-80" />
               <span className="truncate">
-                {isBrandActive ? brandFilter : 'Бренд: Все'}
+                {isBrandActive ? brandFilter : 'Бренд'}
               </span>
               <ChevronDown className="w-3 h-3 shrink-0 opacity-70" />
             </button>
@@ -161,6 +166,27 @@ function CategoryFilter({
               </button>
             )}
           </div>
+        )}
+
+        {typeof onOpenSearch === 'function' && (
+          <button
+            type="button"
+            onClick={() => {
+              haptic.light();
+              setBrandSheetOpen(false);
+              setSortMenuOpen(false);
+              onOpenSearch();
+            }}
+            aria-label="Открыть поиск"
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] border transition-[background-color,border-color,color,transform] duration-150 active:scale-95 shrink-0 cursor-pointer ${
+              searchQuery.trim()
+                ? 'bg-white text-black font-semibold border-white'
+                : 'bg-[#0a0a0b] text-[#cccccc] border-[#202022] hover:border-[#444444] hover:text-white card-specular'
+            }`}
+          >
+            <Search className="w-3 h-3 shrink-0 opacity-80" />
+            <span>Поиск</span>
+          </button>
         )}
 
         {typeof onSortChange === 'function' && (
@@ -224,6 +250,41 @@ function CategoryFilter({
           </div>
         )}
       </div>
+
+      {/* Active Search Query Strip */}
+      {searchQuery.trim() && (
+        <div className="max-w-6xl mx-auto px-4 pb-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => {
+                haptic.light();
+                onOpenSearch?.();
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141418] border border-white/25 text-white text-[11px] min-w-0 cursor-pointer hover:border-white/50 transition-colors"
+            >
+              <Search className="w-3 h-3 shrink-0 text-[#999999]" />
+              <span className="truncate">«{searchQuery.trim()}»</span>
+              {typeof totalResults === 'number' && (
+                <span className="text-[#888888] shrink-0">({totalResults})</span>
+              )}
+            </button>
+            {typeof onClearSearch === 'function' && (
+              <button
+                type="button"
+                onClick={() => {
+                  haptic.light();
+                  onClearSearch();
+                }}
+                aria-label="Сбросить поиск"
+                className="w-6 h-6 rounded-full border border-[#242428] bg-[#0d0d10] text-[#888888] hover:text-white hover:border-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+              >
+                <X className="w-3 h-3" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Custom Brand Picker Bottom Sheet */}
       {brandSheetOpen && (

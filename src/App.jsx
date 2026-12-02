@@ -14,6 +14,7 @@ import {
   haptic
 } from './utils/telegram';
 import { ROLES, resolveUserRole, canManageProducts, isLocalDevEnvironment } from './utils/roles';
+import { matchesProductSearch, scoreProductSearch } from './utils/search';
 
 import Header from './components/Header';
 import HeroBanner from './components/HeroBanner';
@@ -496,15 +497,15 @@ export default function App() {
 
   // Lock background scroll when modal/drawer is open
   useEffect(() => {
-    const isLocked = Boolean(selectedProduct || cartOpen || checkoutOpen);
+    const isLocked = Boolean(selectedProduct || cartOpen || checkoutOpen || searchOpen);
     document.body.style.overflow = isLocked ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProduct, cartOpen, checkoutOpen]);
+  }, [selectedProduct, cartOpen, checkoutOpen, searchOpen]);
 
   const availableBrands = useMemo(() => {
-    const query = deferredSearchQuery.trim().toLowerCase();
+    const query = deferredSearchQuery.trim();
     const min = minPrice !== '' ? Number(minPrice) : null;
     const max = maxPrice !== '' ? Number(maxPrice) : null;
 
@@ -512,10 +513,7 @@ export default function App() {
     for (const p of products) {
       if (activeCategory !== 'all' && p.category !== activeCategory) continue;
       if (availabilityFilter !== 'all' && p.availability !== availabilityFilter) continue;
-      if (query) {
-        const hay = `${p.name || ''} ${p.brand || ''} ${p.description || ''}`.toLowerCase();
-        if (!hay.includes(query)) continue;
-      }
+      if (query && !matchesProductSearch(p, query)) continue;
       if (min !== null && !Number.isNaN(min) && Number(p.price) < min) continue;
       if (max !== null && !Number.isNaN(max) && Number(p.price) > max) continue;
 
@@ -526,7 +524,7 @@ export default function App() {
     return Array.from(counts.entries())
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-      .slice(0, 50);
+      .slice(0, 80);
   }, [products, activeCategory, availabilityFilter, deferredSearchQuery, minPrice, maxPrice]);
 
   useEffect(() => {
@@ -537,7 +535,7 @@ export default function App() {
 
   // Filtered & sorted catalog list (uses deferredSearchQuery to keep typing responsive)
   const filteredProducts = useMemo(() => {
-    const query = deferredSearchQuery.trim().toLowerCase();
+    const query = deferredSearchQuery.trim();
     const min = minPrice !== '' ? Number(minPrice) : null;
     const max = maxPrice !== '' ? Number(maxPrice) : null;
 
@@ -546,10 +544,7 @@ export default function App() {
       if (availabilityFilter !== 'all' && p.availability !== availabilityFilter) return false;
       if (brandFilter !== 'all' && (p.brand || '').trim() !== brandFilter) return false;
 
-      if (query) {
-        const hay = `${p.name || ''} ${p.brand || ''} ${p.description || ''}`.toLowerCase();
-        if (!hay.includes(query)) return false;
-      }
+      if (query && !matchesProductSearch(p, query)) return false;
 
       if (min !== null && !Number.isNaN(min) && Number(p.price) < min) return false;
       if (max !== null && !Number.isNaN(max) && Number(p.price) > max) return false;
@@ -564,15 +559,30 @@ export default function App() {
       sorted.sort((a, b) => Number(b.price) - Number(a.price));
     } else {
       const tsById = new Map();
+      const relById = new Map();
       for (const item of sorted) {
         const ts = Date.parse(item.createdAt || '');
         tsById.set(item.id, Number.isFinite(ts) ? ts : 0);
+        if (query) {
+          relById.set(item.id, scoreProductSearch(item, query));
+        }
       }
-      sorted.sort((a, b) => tsById.get(b.id) - tsById.get(a.id));
+      sorted.sort((a, b) => {
+        if (query) {
+          const diff = (relById.get(b.id) || 0) - (relById.get(a.id) || 0);
+          if (diff !== 0) return diff;
+        }
+        return tsById.get(b.id) - tsById.get(a.id);
+      });
     }
 
     return sorted;
   }, [products, activeCategory, availabilityFilter, brandFilter, deferredSearchQuery, sortBy, minPrice, maxPrice]);
+
+  const instantSearchResults = useMemo(
+    () => (deferredSearchQuery.trim() ? filteredProducts.slice(0, 6) : []),
+    [filteredProducts, deferredSearchQuery]
+  );
 
   const handleResetFilters = useCallback(() => {
     setActiveCategory('all');
@@ -585,10 +595,11 @@ export default function App() {
   }, []);
 
   const scrollToCatalog = useCallback(() => {
+    setSearchOpen(false);
     navigateTab('catalog');
     setTimeout(() => {
-      catalogRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
+      catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   }, [navigateTab]);
 
   // Cart Actions (stored strictly as { product, size, quantity })
@@ -1264,6 +1275,8 @@ export default function App() {
         onMaxPriceChange={setMaxPrice}
         onResetFilters={handleResetFilters}
         totalResults={filteredProducts.length}
+        instantResults={instantSearchResults}
+        onSelectProduct={handleOpenProduct}
         onApplyAndScroll={scrollToCatalog}
       />
 
@@ -1290,7 +1303,7 @@ export default function App() {
           <>
             <HeroBanner onExploreCatalog={scrollToCatalog} />
 
-            <div ref={catalogRef}>
+            <div ref={catalogRef} className="scroll-mt-[66px]">
               <CategoryFilter
                 activeCategory={activeCategory}
                 onSelectCategory={handleSelectCategory}
@@ -1301,6 +1314,10 @@ export default function App() {
                 availableBrands={availableBrands}
                 sortBy={sortBy}
                 onSortChange={setSortBy}
+                searchQuery={searchQuery}
+                onOpenSearch={handleToggleSearch}
+                onClearSearch={() => setSearchQuery('')}
+                totalResults={filteredProducts.length}
               />
             </div>
 

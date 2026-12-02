@@ -31,6 +31,7 @@ import {
 import { compressImageFile, formatPrice } from '../utils/store';
 import { ROLES, canManageSettings } from '../utils/roles';
 import { haptic, openTelegramLink } from '../utils/telegram';
+import { matchesProductSearch, matchesTextTokens } from '../utils/search';
 
 const EMPTY_PRODUCT_FORM = {
   id: null,
@@ -608,12 +609,11 @@ export default function AdminPanel({
   }, [orders, products, productStats]);
 
   const filteredAdminProducts = useMemo(() => {
-    const q = productSearchQuery.trim().toLowerCase();
+    const q = productSearchQuery.trim();
     return products.filter((p) => {
       if (productAvailFilter !== 'all' && p.availability !== productAvailFilter) return false;
       if (!q) return true;
-      const hay = `${p.name || ''} ${p.brand || ''} ${p.id || ''} ${p.category || ''}`.toLowerCase();
-      return hay.includes(q);
+      return matchesProductSearch(p, q);
     });
   }, [products, productSearchQuery, productAvailFilter]);
 
@@ -1380,9 +1380,8 @@ export default function AdminPanel({
             itemsHay
           ]
             .filter(Boolean)
-            .join(' ')
-            .toLowerCase();
-          return hay.includes(query);
+            .join(' ');
+          return matchesTextTokens(hay, query);
         });
 
         const handleCopyTgId = async (tgId) => {
