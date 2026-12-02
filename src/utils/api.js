@@ -11,9 +11,15 @@ async function parseJsonSafe(res) {
   }
 }
 
-export async function fetchCatalogBootstrap({ knownVersion = '' } = {}) {
+export async function fetchCatalogBootstrap({ knownVersion = '', knownStaffVersion = '', staffPoll = false } = {}) {
   try {
-    const qs = knownVersion ? `?cv=${encodeURIComponent(knownVersion)}` : '';
+    const params = new URLSearchParams();
+    if (staffPoll && knownStaffVersion) {
+      params.set('scv', knownStaffVersion);
+    } else if (knownVersion) {
+      params.set('cv', knownVersion);
+    }
+    const qs = params.toString() ? `?${params.toString()}` : '';
     const res = await fetch(`/api/catalog${qs}`, {
       method: 'GET',
       cache: 'no-store',

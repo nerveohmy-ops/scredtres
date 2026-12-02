@@ -17,7 +17,8 @@ import {
   safeJsonParse,
   sanitizeImageUrl,
   sanitizeSizeStock,
-  bumpCatalogVersion
+  bumpCatalogVersion,
+  bumpStaffVersion
 } from '../lib/turso.js';
 
 function collectStaffChatIds() {
@@ -523,6 +524,7 @@ export default async function handler(req, res) {
           .catch((accErr) => {
             console.warn('Auto accounting entry insert skipped:', accErr?.message || accErr);
           });
+        await bumpStaffVersion(db);
       } catch (insertErr) {
         for (const st of updatedStockList) {
           await db.execute({

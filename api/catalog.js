@@ -12,7 +12,8 @@ import {
   mapPromoRow,
   mapAccountingRow,
   safeJsonParse,
-  bumpCatalogVersion
+  bumpCatalogVersion,
+  bumpStaffVersion
 } from '../lib/turso.js';
 
 let cachedBotUsername = (process.env.BOT_USERNAME || '').trim().replace(/^@+/, '');
@@ -41,17 +42,20 @@ export default async function handler(req, res) {
 
   res.setHeader('Cache-Control', 'no-store');
 
-  const ipHash = getClientIpHash(req);
-  const rate = await checkRateLimitPersistent(`catalog:${ipHash}`, { windowMs: 60000, max: 90 });
-  if (!rate.allowed) {
-    res.setHeader('Retry-After', String(Math.ceil(rate.retryAfterMs / 1000)));
-    return res.status(429).json({ ok: false, error: 'Слишком много запросов каталога. Подождите минуту.' });
-  }
-
   const auth = authenticateRequest(req);
   const viewerId = auth.ok ? Number(auth.user.id) : 0;
   const role = auth.ok ? auth.role : ROLES.USER;
   const isStaff = auth.ok && (role === ROLES.ADMIN || role === ROLES.SUPPORT);
+
+  const ipHash = getClientIpHash(req);
+  const rate = await checkRateLimitPersistent(`catalog:${ipHash}`, {
+    windowMs: 60000,
+    max: isStaff ? 160 : 90
+  });
+  if (!rate.allowed) {
+    res.setHeader('Retry-After', String(Math.ceil(rate.retryAfterMs / 1000)));
+    return res.status(429).json({ ok: false, error: 'Слишком много запросов каталога. Подождите минуту.' });
+  }
 
   if (!isTursoConfigured()) {
     return res.status(200).json({ ok: true, configured: false, viewerId, role });
@@ -59,10 +63,31 @@ export default async function handler(req, res) {
 
   const rawCv = typeof req.query?.cv === 'string' ? req.query.cv.trim().slice(0, 64) : '';
   const knownVersion = /^[a-zA-Z0-9_-]{2,64}$/.test(rawCv) ? rawCv : '';
+  const rawScv = typeof req.query?.scv === 'string' ? req.query.scv.trim().slice(0, 64) : '';
+  const knownStaffVersion = /^[a-zA-Z0-9_-]{2,64}$/.test(rawScv) ? rawScv : '';
 
   try {
     const db = await getTursoDb();
     const hasMyOrders = auth.ok && viewerId > 0;
+
+    // Ultra-lightweight staff polling path (reads 1 key from settings)
+    if (isStaff && knownStaffVersion) {
+      const staffVerRes = await db.execute({
+        sql: `SELECT value FROM settings WHERE key = 'staff_version' LIMIT 1`,
+        args: []
+      });
+      const serverStaffVersion = String(staffVerRes?.rows?.[0]?.value || '').trim();
+      if (serverStaffVersion && serverStaffVersion === knownStaffVersion) {
+        return res.status(200).json({
+          ok: true,
+          configured: true,
+          viewerId,
+          role,
+          staffVersion: serverStaffVersion,
+          staffUnchanged: true
+        });
+      }
+    }
 
     // Fast path for repeat buyer visits when catalog content has not changed
     if (knownVersion && !isStaff) {
@@ -121,6 +146,10 @@ export default async function handler(req, res) {
         sql: `SELECT * FROM accounting_entries ORDER BY created_at DESC LIMIT 500`,
         args: []
       });
+      batchStmts.push({
+        sql: `SELECT value FROM settings WHERE key = 'staff_version' LIMIT 1`,
+        args: []
+      });
     }
 
     const [results, botUsername] = await Promise.all([
@@ -177,6 +206,15 @@ export default async function handler(req, res) {
     const promosRes = isStaff ? results[idx++] : null;
     const statsRes = isStaff ? results[idx++] : null;
     const accountingRes = isStaff ? results[idx++] : null;
+    const staffVersionRes = isStaff ? results[idx++] : null;
+
+    let staffVersion = '';
+    if (isStaff) {
+      staffVersion = String(staffVersionRes?.rows?.[0]?.value || '').trim();
+      if (!staffVersion) {
+        staffVersion = (await bumpStaffVersion(db)) || '';
+      }
+    }
 
     const payload = {
       ok: true,
@@ -185,7 +223,9 @@ export default async function handler(req, res) {
       role,
       botUsername,
       catalogVersion,
+      staffVersion,
       catalogUnchanged: false,
+      staffUnchanged: false,
       products: productsRes.rows.map(mapProductRow),
       infoItems: infoRes.rows.map(mapInfoRow),
       settings,

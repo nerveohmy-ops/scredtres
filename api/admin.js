@@ -20,7 +20,8 @@ import {
   buildOrderStatement,
   buildAccountingStatement,
   recordAuditLog,
-  bumpCatalogVersion
+  bumpCatalogVersion,
+  bumpStaffVersion
 } from '../lib/turso.js';
 
 const escapeHtml = (value) =>
@@ -701,6 +702,7 @@ export default async function handler(req, res) {
           sql: `UPDATE orders SET ${updates.join(', ')} WHERE order_id = ?`,
           args
         });
+        await bumpStaffVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'update_order',
@@ -775,6 +777,7 @@ export default async function handler(req, res) {
           sql: `DELETE FROM orders WHERE order_id = ?`,
           args: [idCheck.value]
         });
+        await bumpStaffVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'delete_order',
@@ -1006,6 +1009,7 @@ export default async function handler(req, res) {
           return res.status(400).json({ ok: false, error: check.error });
         }
         await db.execute(buildAccountingStatement(check.value));
+        await bumpStaffVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'save_accounting',
@@ -1033,6 +1037,7 @@ export default async function handler(req, res) {
           sql: `DELETE FROM accounting_entries WHERE id = ?`,
           args: [idCheck.value]
         });
+        await bumpStaffVersion(db);
         await recordAuditLog(db, {
           actor,
           action: 'delete_accounting',

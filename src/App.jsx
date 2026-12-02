@@ -179,22 +179,39 @@ export default function App() {
       ? initialCache.catalogVersion
       : ''
   );
+  const staffVersionRef = useRef('');
+  const syncInFlightRef = useRef(false);
+  const isStaffRef = useRef(isStaff);
+  isStaffRef.current = isStaff;
+  const activeTabRef = useRef(activeTab);
+  activeTabRef.current = activeTab;
   const cartToastTimerRef = useRef(null);
 
-  const syncCatalogFromServer = useCallback(async (force = false) => {
+  const syncCatalogFromServer = useCallback(async (force = false, { silent = false, staffPoll = false } = {}) => {
     const now = Date.now();
     if (!force && now - lastSyncRef.current < 120_000) return;
+    if (staffPoll && syncInFlightRef.current) return;
     lastSyncRef.current = now;
+    syncInFlightRef.current = true;
 
-    setIsRefreshing(true);
-    const data = await fetchCatalogBootstrap({
-      knownVersion: catalogVersionRef.current
-    });
-    setIsRefreshing(false);
-    setBootstrapDone(true);
+    if (!silent) setIsRefreshing(true);
+    let data;
+    try {
+      data = await fetchCatalogBootstrap({
+        knownVersion: catalogVersionRef.current,
+        knownStaffVersion: staffVersionRef.current,
+        staffPoll
+      });
+    } finally {
+      syncInFlightRef.current = false;
+      if (!silent) setIsRefreshing(false);
+      setBootstrapDone(true);
+    }
 
     if (data?.networkError) {
-      setSyncError('Нет соединения с сервером. Проверьте интернет и обновите страницу.');
+      if (!silent) {
+        setSyncError('Нет соединения с сервером. Проверьте интернет и обновите страницу.');
+      }
       return;
     }
 
@@ -202,8 +219,17 @@ export default function App() {
 
     setDbConfigured(true);
     if (data.dbError) {
-      setDbError(data.dbError);
-      setSyncError(`Ошибка Turso: ${data.dbError}`);
+      if (!silent) {
+        setDbError(data.dbError);
+        setSyncError(`Ошибка Turso: ${data.dbError}`);
+      }
+      return;
+    }
+
+    if (data.staffUnchanged) {
+      if (typeof data.staffVersion === 'string' && data.staffVersion) {
+        staffVersionRef.current = data.staffVersion;
+      }
       return;
     }
 
@@ -214,6 +240,9 @@ export default function App() {
     }
     if (typeof data.catalogVersion === 'string' && data.catalogVersion) {
       catalogVersionRef.current = data.catalogVersion;
+    }
+    if (typeof data.staffVersion === 'string' && data.staffVersion) {
+      staffVersionRef.current = data.staffVersion;
     }
 
     if (!data.catalogUnchanged) {
@@ -288,7 +317,14 @@ export default function App() {
 
     const handleVisible = () => {
       if (document.visibilityState === 'visible') {
-        syncCatalogFromServer(false);
+        if (isStaffRef.current) {
+          syncCatalogFromServer(true, {
+            silent: true,
+            staffPoll: activeTabRef.current === 'admin'
+          });
+        } else {
+          syncCatalogFromServer(false);
+        }
       }
     };
 
@@ -298,6 +334,17 @@ export default function App() {
       if (cartToastTimerRef.current) clearTimeout(cartToastTimerRef.current);
     };
   }, [syncCatalogFromServer]);
+
+  // Real-time-like silent 4s smart polling when Admin/Support panel is open
+  useEffect(() => {
+    if (activeTab !== 'admin' || !isStaff || !dbConfigured) return undefined;
+    const intervalId = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        syncCatalogFromServer(true, { silent: true, staffPoll: true });
+      }
+    }, 4000);
+    return () => clearInterval(intervalId);
+  }, [activeTab, isStaff, dbConfigured, syncCatalogFromServer]);
 
   const deepLinkHandledRef = useRef(false);
 
