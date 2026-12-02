@@ -1,4 +1,4 @@
-// Seeded catalog imported from https://t.me/scredtres (since 2025-10-15)
+// Auto-imported catalog from https://t.me/scredtres (from 2025-10-15)
 export const SEED_PRODUCTS = [
   {
     "id": "tg-1286",
@@ -749,7 +749,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-1251",
     "name": "No Name Jeans",
-    "brand": "",
+    "brand": "NN",
     "category": "pants",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",
@@ -4643,7 +4643,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-1011",
     "name": "NN Camo Faux Bomber",
-    "brand": "",
+    "brand": "NN",
     "category": "outerwear",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",
@@ -4669,7 +4669,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-1010",
     "name": "NN Faux Cleanfit Bomber",
-    "brand": "",
+    "brand": "NN",
     "category": "outerwear",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",
@@ -4720,7 +4720,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-1008",
     "name": "NN Archive-Vintage Long Sleeve",
-    "brand": "",
+    "brand": "NN",
     "category": "longsleeves",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",
@@ -4836,7 +4836,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-1003",
     "name": "NN Archive-Vintage Jeans",
-    "brand": "",
+    "brand": "NN",
     "category": "pants",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",
@@ -4963,7 +4963,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-998",
     "name": "NN Y2K T-shirt",
-    "brand": "",
+    "brand": "NN",
     "category": "tees",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",
@@ -5543,7 +5543,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-973",
     "name": "No Name Can Be Hoodie",
-    "brand": "",
+    "brand": "NN",
     "category": "hoodies",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",
@@ -5567,7 +5567,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-972",
     "name": "No Name OV Faux Jacket",
-    "brand": "",
+    "brand": "NN",
     "category": "outerwear",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",
@@ -5663,7 +5663,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-968",
     "name": "NN Hat",
-    "brand": "",
+    "brand": "NN",
     "category": "accessories",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",
@@ -5736,7 +5736,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-965",
     "name": "NN Timberland Type Boots",
-    "brand": "Timberland",
+    "brand": "NN",
     "category": "footwear",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",
@@ -6009,7 +6009,7 @@ export const SEED_PRODUCTS = [
   {
     "id": "tg-953",
     "name": "No Name Brand Fur Zip Hoodie",
-    "brand": "",
+    "brand": "NN",
     "category": "outerwear",
     "availability": "pre_order",
     "deliveryDays": "7-15 дней",

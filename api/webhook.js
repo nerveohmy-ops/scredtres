@@ -86,10 +86,14 @@ function parseProductPost(rawText) {
   const name = rawName.slice(0, 160);
 
   let brand = '';
-  for (const b of KNOWN_BRANDS) {
-    if (text.toLowerCase().includes(b.toLowerCase())) {
-      brand = b;
-      break;
+  if (/\bnn\b|\bno\s*name\b/i.test(text)) {
+    brand = 'NN';
+  } else {
+    for (const b of KNOWN_BRANDS) {
+      if (text.toLowerCase().includes(b.toLowerCase())) {
+        brand = b;
+        break;
+      }
     }
   }
 
