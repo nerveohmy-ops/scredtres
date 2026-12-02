@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback, useDeferredValue, lazy, Suspense, memo } from 'react';
 import { Plus, MessageCircle, SearchX, Package, AlertCircle, X, ShoppingBag, Check, ArrowUp } from 'lucide-react';
-import { store, reconcileCartWithProducts } from './utils/store';
+import { store, reconcileCartWithProducts, getItemStockLimit } from './utils/store';
 import { SEED_PRODUCTS } from './data/seedProducts';
 import { fetchCatalogBootstrap, sendAdminAction } from './utils/api';
 import {
@@ -171,6 +171,8 @@ export default function App() {
   const catalogRef = useRef(null);
   const loadMoreRef = useRef(null);
   const lastSyncRef = useRef(0);
+  const latestProductsRef = useRef(products);
+  latestProductsRef.current = products;
   const catalogVersionRef = useRef(
     Array.isArray(initialCache?.products) && typeof initialCache?.catalogVersion === 'string'
       ? initialCache.catalogVersion
@@ -231,7 +233,7 @@ export default function App() {
       });
       setCart((prevCart) => {
         if (prevCart.length === 0) return prevCart;
-        const { nextCart, removedNames, priceUpdated } = reconcileCartWithProducts(
+        const { nextCart, removedNames, priceUpdated, stockAdjusted } = reconcileCartWithProducts(
           prevCart,
           serverProducts
         );
@@ -239,6 +241,26 @@ export default function App() {
           setCartNotice(
             `Сняты с продажи и убраны из корзины: ${removedNames.join(', ')}`
           );
+        } else if (stockAdjusted) {
+          setCartNotice('Количество некоторых товаров в корзине обновлено с учётом остатка.');
+        } else if (priceUpdated) {
+          setCartNotice('Цены товаров в корзине обновлены по актуальному каталогу.');
+        }
+        return nextCart;
+      });
+    } else if (Array.isArray(latestProductsRef.current) && latestProductsRef.current.length > 0) {
+      setCart((prevCart) => {
+        if (prevCart.length === 0) return prevCart;
+        const { nextCart, removedNames, priceUpdated, stockAdjusted } = reconcileCartWithProducts(
+          prevCart,
+          latestProductsRef.current
+        );
+        if (removedNames.length > 0) {
+          setCartNotice(
+            `Сняты с продажи и убраны из корзины: ${removedNames.join(', ')}`
+          );
+        } else if (stockAdjusted) {
+          setCartNotice('Количество некоторых товаров в корзине обновлено с учётом остатка.');
         } else if (priceUpdated) {
           setCartNotice('Цены товаров в корзине обновлены по актуальному каталогу.');
         }
@@ -517,12 +539,7 @@ export default function App() {
   // Cart Actions (stored strictly as { product, size, quantity })
   const handleAddToCart = useCallback((product, size, quantity = 1) => {
     const chosenSize = size || product.sizes?.[0] || 'ONE SIZE';
-    const stockLimit =
-      product.availability === 'in_stock' &&
-      product.sizeStock &&
-      typeof product.sizeStock[chosenSize] === 'number'
-        ? product.sizeStock[chosenSize]
-        : null;
+    const stockLimit = getItemStockLimit(product, chosenSize);
     if (stockLimit !== null && stockLimit <= 0) return;
 
     const addQty = Math.max(1, Math.min(stockLimit ?? 99, Number(quantity) || 1));
@@ -558,13 +575,17 @@ export default function App() {
       handleRemoveCartItem(productId, size);
       return;
     }
-    const clamped = Math.min(99, Math.max(1, Math.floor(Number(newQuantity) || 1)));
     setCart((prev) =>
-      prev.map((item) =>
-        item.product.id === productId && item.size === size
-          ? { ...item, quantity: clamped }
-          : item
-      )
+      prev.map((item) => {
+        if (item.product.id !== productId || item.size !== size) return item;
+        const stockLimit = getItemStockLimit(item.product, size);
+        if (stockLimit !== null && stockLimit <= 0) {
+          return item;
+        }
+        const maxAllowed = stockLimit !== null ? stockLimit : 99;
+        const clamped = Math.min(maxAllowed, Math.max(1, Math.floor(Number(newQuantity) || 1)));
+        return { ...item, quantity: clamped };
+      })
     );
   };
 

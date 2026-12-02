@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import {
   ExternalLink,
   X,
@@ -94,6 +94,7 @@ export default function ReviewsView({ onGoToCatalog }) {
   const [liveReviews, setLiveReviews] = useState(() => (hasFreshCache ? cachedReviewsData : []));
   const [isLoading, setIsLoading] = useState(!hasFreshCache);
   const [loadError, setLoadError] = useState(false);
+  const manualAbortRef = useRef(null);
 
   const loadReviews = useCallback(async (signal, force = false) => {
     if (!force && Array.isArray(cachedReviewsData) && Date.now() - cachedReviewsAt < REVIEWS_CACHE_TTL_MS) {
@@ -119,8 +120,24 @@ export default function ReviewsView({ onGoToCatalog }) {
   useEffect(() => {
     const controller = new AbortController();
     loadReviews(controller.signal, false);
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      if (manualAbortRef.current) {
+        manualAbortRef.current.abort();
+        manualAbortRef.current = null;
+      }
+    };
   }, [loadReviews]);
+
+  const handleManualRefresh = () => {
+    haptic.light();
+    if (manualAbortRef.current) {
+      manualAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    manualAbortRef.current = controller;
+    loadReviews(controller.signal, true);
+  };
 
   const allReviews = liveReviews;
 
@@ -205,10 +222,7 @@ export default function ReviewsView({ onGoToCatalog }) {
           <button
             type="button"
             disabled={isLoading}
-            onClick={() => {
-              haptic.light();
-              loadReviews(undefined, true);
-            }}
+            onClick={handleManualRefresh}
             className="px-3.5 py-2.5 rounded-full border border-[#222222] hover:border-white text-xs text-[#aaaaaa] hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
             aria-label="Обновить отзывы"
           >

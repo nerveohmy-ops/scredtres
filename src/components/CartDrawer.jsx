@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Trash2, Plus, Minus, ShoppingBag, ImageOff, AlertCircle } from 'lucide-react';
 import { haptic, openTelegramLink } from '../utils/telegram';
-import { formatPrice } from '../utils/store';
+import { formatPrice, getItemStockLimit } from '../utils/store';
 import { validatePromoCodeServer } from '../utils/api';
 
 export default function CartDrawer({
@@ -193,6 +193,8 @@ export default function CartDrawer({
             items.map((item) => {
               const thumb = item.product.images && item.product.images[0];
               const isPreOrder = item.product.availability === 'pre_order';
+              const stockLimit = getItemStockLimit(item.product, item.size);
+              const maxQty = stockLimit !== null ? Math.max(1, stockLimit) : 99;
 
               return (
                 <div
@@ -236,6 +238,12 @@ export default function CartDrawer({
                         <span>Размер: <span className="text-white">{item.size}</span></span>
                         <span>·</span>
                         <span>{isPreOrder ? 'Под заказ' : 'В наличии'}</span>
+                        {stockLimit !== null && (
+                          <>
+                            <span>·</span>
+                            <span className="text-[#aaaaaa]">осталось {stockLimit} шт.</span>
+                          </>
+                        )}
                       </div>
                     </div>
 
@@ -257,12 +265,13 @@ export default function CartDrawer({
                         </span>
                         <button
                           type="button"
+                          disabled={item.quantity >= maxQty}
                           onClick={() => {
                             haptic.light();
                             onUpdateQuantity(item.product.id, item.size, item.quantity + 1);
                           }}
                           aria-label="Увеличить количество"
-                          className="w-7 h-7 rounded-full flex items-center justify-center text-[#888888] hover:text-white cursor-pointer"
+                          className="w-7 h-7 rounded-full flex items-center justify-center text-[#888888] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>

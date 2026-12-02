@@ -120,14 +120,27 @@ export const formatRuPhone = (subscriberDigits) => {
   return out;
 };
 
+export const getItemStockLimit = (product, size) => {
+  if (!product || product.availability !== 'in_stock') return null;
+  if (!product.sizeStock || typeof product.sizeStock !== 'object') return null;
+  const val = product.sizeStock[size];
+  return typeof val === 'number' && Number.isFinite(val) ? Math.max(0, Math.floor(val)) : null;
+};
+
 export const reconcileCartWithProducts = (cartItems, serverProducts) => {
   if (!Array.isArray(cartItems) || !Array.isArray(serverProducts)) {
-    return { nextCart: Array.isArray(cartItems) ? cartItems : [], removedNames: [], priceUpdated: false };
+    return {
+      nextCart: Array.isArray(cartItems) ? cartItems : [],
+      removedNames: [],
+      priceUpdated: false,
+      stockAdjusted: false
+    };
   }
   const byId = new Map(serverProducts.map((p) => [p.id, p]));
   const nextCart = [];
   const removedNames = [];
   let priceUpdated = false;
+  let stockAdjusted = false;
 
   for (const item of cartItems) {
     const id = item?.product?.id;
@@ -137,16 +150,27 @@ export const reconcileCartWithProducts = (cartItems, serverProducts) => {
       if (item.product?.name) removedNames.push(item.product.name);
       continue;
     }
+    const stockLimit = getItemStockLimit(fresh, item.size);
+    if (stockLimit !== null && stockLimit <= 0) {
+      if (fresh.name) removedNames.push(`${fresh.name} (${item.size})`);
+      continue;
+    }
+    let nextQty = Number(item.quantity) || 1;
+    if (stockLimit !== null && nextQty > stockLimit) {
+      nextQty = stockLimit;
+      stockAdjusted = true;
+    }
     if (Number(fresh.price) !== Number(item.product?.price)) {
       priceUpdated = true;
     }
     nextCart.push({
       ...item,
+      quantity: nextQty,
       product: fresh
     });
   }
 
-  return { nextCart, removedNames, priceUpdated };
+  return { nextCart, removedNames, priceUpdated, stockAdjusted };
 };
 
 // Fast edge-connected studio background removal (preserves inner whites/logos)

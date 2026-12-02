@@ -87,39 +87,40 @@ export const setBackButton = (visible, onClick) => {
 export const haptic = {
   light: () => {
     try {
-      tg?.HapticFeedback?.impactOccurred('light');
+      getTg()?.HapticFeedback?.impactOccurred('light');
     } catch {}
   },
   medium: () => {
     try {
-      tg?.HapticFeedback?.impactOccurred('medium');
+      getTg()?.HapticFeedback?.impactOccurred('medium');
     } catch {}
   },
   heavy: () => {
     try {
-      tg?.HapticFeedback?.impactOccurred('heavy');
+      getTg()?.HapticFeedback?.impactOccurred('heavy');
     } catch {}
   },
   success: () => {
     try {
-      tg?.HapticFeedback?.notificationOccurred('success');
+      getTg()?.HapticFeedback?.notificationOccurred('success');
     } catch {}
   },
   error: () => {
     try {
-      tg?.HapticFeedback?.notificationOccurred('error');
+      getTg()?.HapticFeedback?.notificationOccurred('error');
     } catch {}
   },
   select: () => {
     try {
-      tg?.HapticFeedback?.selectionChanged();
+      getTg()?.HapticFeedback?.selectionChanged();
     } catch {}
   }
 };
 
 export const getTelegramUser = (devRoleOverride = null) => {
-  if (tg?.initDataUnsafe?.user) {
-    return tg.initDataUnsafe.user;
+  const webApp = getTg();
+  if (webApp?.initDataUnsafe?.user) {
+    return webApp.initDataUnsafe.user;
   }
 
   if (isLocalDevEnvironment() && devRoleOverride) {
@@ -154,12 +155,13 @@ export const getTelegramUser = (devRoleOverride = null) => {
 
 export const openTelegramLink = (url) => {
   try {
-    if (tg?.openTelegramLink && url.startsWith('https://t.me/')) {
-      tg.openTelegramLink(url);
+    const webApp = getTg();
+    if (webApp?.openTelegramLink && url.startsWith('https://t.me/')) {
+      webApp.openTelegramLink(url);
       return;
     }
-    if (tg?.openLink && /^https?:\/\//i.test(url)) {
-      tg.openLink(url);
+    if (webApp?.openLink && /^https?:\/\//i.test(url)) {
+      webApp.openLink(url);
       return;
     }
   } catch {}
@@ -205,7 +207,7 @@ export const requestUserLocation = () =>
     };
 
     try {
-      const lm = tg?.LocationManager;
+      const lm = getTg()?.LocationManager;
       if (lm && typeof lm.init === 'function' && typeof lm.getLocation === 'function') {
         let settled = false;
         const done = (result) => {
@@ -249,12 +251,12 @@ export const requestUserLocation = () =>
 
 export const openTelegramLocationSettings = () => {
   try {
-    tg?.LocationManager?.openSettings?.();
+    getTg()?.LocationManager?.openSettings?.();
   } catch {}
 };
 
 export const submitOrderToServer = async (orderData) => {
-  const initData = tg?.initData || '';
+  const initData = getTg()?.initData || '';
   try {
     const response = await fetch('/api/order', {
       method: 'POST',

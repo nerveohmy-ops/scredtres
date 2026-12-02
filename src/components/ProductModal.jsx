@@ -58,6 +58,14 @@ export default function ProductModal({
 
   useEffect(() => {
     if (!product) return;
+    if (addTimerRef.current) {
+      clearTimeout(addTimerRef.current);
+      addTimerRef.current = null;
+    }
+    if (shareTimerRef.current) {
+      clearTimeout(shareTimerRef.current);
+      shareTimerRef.current = null;
+    }
     const nextSizes = product.sizes && product.sizes.length > 0 ? product.sizes : ['ONE SIZE'];
     const stockMap =
       product.availability === 'in_stock' && product.sizeStock && typeof product.sizeStock === 'object'

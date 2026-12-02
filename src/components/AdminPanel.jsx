@@ -116,6 +116,8 @@ export default function AdminPanel({
   const [editingInfo, setEditingInfo] = useState(null);
   const [infoTitle, setInfoTitle] = useState('');
   const [infoContent, setInfoContent] = useState('');
+  const [infoError, setInfoError] = useState('');
+  const [isSavingInfo, setIsSavingInfo] = useState(false);
 
   // Promo editor state
   const [editingPromoCode, setEditingPromoCode] = useState(null);
@@ -133,6 +135,9 @@ export default function AdminPanel({
   const [shipCostInput, setShipCostInput] = useState(String(settings.standardShippingCost ?? 490));
   const [supportUserInput, setSupportUserInput] = useState(settings.supportUsername || 'dybriansik');
   const [settingsSaved, setSettingsSaved] = useState(false);
+  const [settingsError, setSettingsError] = useState('');
+  const [isSavingSettings, setIsSavingSettings] = useState(false);
+  const [backupNotice, setBackupNotice] = useState('');
 
   useEffect(() => {
     setShipCostInput(String(settings.standardShippingCost ?? 490));
@@ -315,6 +320,7 @@ export default function AdminPanel({
   // Info Item handlers
   const handleStartNewInfo = () => {
     haptic.light();
+    setInfoError('');
     setEditingInfo({ id: null });
     setInfoTitle('');
     setInfoContent('');
@@ -322,21 +328,30 @@ export default function AdminPanel({
 
   const handleStartEditInfo = (item) => {
     haptic.light();
+    setInfoError('');
     setEditingInfo(item);
     setInfoTitle(item.title);
     setInfoContent(item.content);
   };
 
-  const handleSaveInfoSubmit = (e) => {
+  const handleSaveInfoSubmit = async (e) => {
     e.preventDefault();
-    if (!infoTitle.trim() || !infoContent.trim()) return;
-    haptic.success();
-    onSaveInfoItem({
+    if (!infoTitle.trim() || !infoContent.trim() || isSavingInfo) return;
+    setInfoError('');
+    setIsSavingInfo(true);
+    const res = await onSaveInfoItem({
       id: editingInfo?.id || `info-${Date.now()}`,
       title: infoTitle.trim(),
       content: infoContent.trim(),
       updatedAt: new Date().toISOString()
     });
+    setIsSavingInfo(false);
+    if (res && res.ok === false) {
+      setInfoError(res.error || 'Не удалось сохранить запись.');
+      haptic.error();
+      return;
+    }
+    haptic.success();
     setEditingInfo(null);
     setInfoTitle('');
     setInfoContent('');
@@ -440,15 +455,25 @@ export default function AdminPanel({
   };
 
   // Settings handler
-  const handleSettingsSubmit = (e) => {
+  const handleSettingsSubmit = async (e) => {
     e.preventDefault();
-    haptic.success();
-    onSaveSettings({
+    if (isSavingSettings) return;
+    setSettingsError('');
+    setSettingsSaved(false);
+    setIsSavingSettings(true);
+    const res = await onSaveSettings({
       ...settings,
       freeShippingThreshold: 0,
       standardShippingCost: Math.max(0, Number(shipCostInput) || 0),
       supportUsername: supportUserInput.replace(/^@/, '').trim() || 'dybriansik'
     });
+    setIsSavingSettings(false);
+    if (res && res.ok === false) {
+      setSettingsError(res.error || 'Не удалось сохранить настройки.');
+      haptic.error();
+      return;
+    }
+    haptic.success();
     setSettingsSaved(true);
     setTimeout(() => setSettingsSaved(false), 1800);
   };
@@ -468,13 +493,21 @@ export default function AdminPanel({
   const handleImportFile = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setBackupNotice('');
     const reader = new FileReader();
-    reader.onload = (ev) => {
+    reader.onload = async (ev) => {
       try {
         const parsed = JSON.parse(ev.target.result);
-        onImportBackup(parsed);
+        const res = await onImportBackup(parsed);
+        if (res && res.ok === false) {
+          setBackupNotice(`Ошибка: ${res.error || 'Не удалось импортировать резервную копию.'}`);
+          haptic.error();
+          return;
+        }
+        setBackupNotice('Резервная копия успешно загружена.');
         haptic.success();
       } catch {
+        setBackupNotice('Ошибка: некорректный JSON-файл.');
         haptic.error();
       }
     };
@@ -1213,6 +1246,12 @@ export default function AdminPanel({
                 className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none resize-none"
               />
 
+              {infoError && (
+                <div className="p-2.5 rounded-xl border border-red-500/40 bg-red-500/10 text-red-300 text-[11px]">
+                  {infoError}
+                </div>
+              )}
+
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -1223,9 +1262,10 @@ export default function AdminPanel({
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 rounded-full bg-white text-black font-semibold uppercase tracking-wider cursor-pointer"
+                  disabled={isSavingInfo}
+                  className="flex-1 py-2.5 rounded-full bg-white text-black font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
                 >
-                  Сохранить
+                  {isSavingInfo ? 'Сохранение...' : 'Сохранить'}
                 </button>
               </div>
             </form>
@@ -2074,17 +2114,29 @@ export default function AdminPanel({
               />
             </div>
 
+            {settingsError && (
+              <div className="p-2.5 rounded-xl border border-red-500/40 bg-red-500/10 text-red-300 text-[11px]">
+                {settingsError}
+              </div>
+            )}
+
             <button
               type="submit"
-              className="w-full py-3 rounded-full bg-white text-black font-semibold uppercase tracking-wider cursor-pointer"
+              disabled={isSavingSettings}
+              className="w-full py-3 rounded-full bg-white text-black font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
             >
-              {settingsSaved ? 'Настройки сохранены ✓' : 'Сохранить настройки'}
+              {isSavingSettings ? 'Сохранение...' : settingsSaved ? 'Настройки сохранены ✓' : 'Сохранить настройки'}
             </button>
           </form>
 
           {/* Backup & Restore */}
           <div className="p-4 bg-[#080808] border border-[#1a1a1a] rounded-2xl space-y-3">
             <h3 className="text-sm font-semibold text-white">Резервная копия данных</h3>
+            {backupNotice && (
+              <p className={`text-[11px] ${backupNotice.startsWith('Ошибка') ? 'text-red-300' : 'text-[#aaaaaa]'}`}>
+                {backupNotice}
+              </p>
+            )}
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"

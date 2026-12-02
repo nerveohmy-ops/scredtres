@@ -75,6 +75,16 @@ export default function CheckoutModal({
       if (!idempotencyKeyRef.current) {
         idempotencyKeyRef.current = createIdempotencyKey();
       }
+      const freshUser = getTelegramUser(devRoleOverride);
+      if (freshUser.last_name) {
+        setLastName((prev) => prev || freshUser.last_name);
+      }
+      if (freshUser.first_name) {
+        setFirstName((prev) => prev || freshUser.first_name);
+      }
+      if (freshUser.username) {
+        setTelegramUsername((prev) => prev || `@${freshUser.username}`);
+      }
     } else {
       setOrderComplete(null);
       setFormError('');
@@ -84,7 +94,7 @@ export default function CheckoutModal({
       submitLockRef.current = false;
       idempotencyKeyRef.current = '';
     }
-  }, [isOpen]);
+  }, [isOpen, devRoleOverride]);
 
   // Debounced live city autocomplete
   useEffect(() => {
