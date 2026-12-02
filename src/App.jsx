@@ -495,12 +495,14 @@ export default function App() {
     };
   }, [checkoutOpen, cartOpen, selectedProduct, searchOpen, activeTab, handleNativeBack]);
 
-  // Lock background scroll when modal/drawer is open
+  // Lock background scroll on desktop when modal/drawer is open without freezing Android WebView scroll
   useEffect(() => {
     const isLocked = Boolean(selectedProduct || cartOpen || checkoutOpen);
-    document.body.style.overflow = isLocked ? 'hidden' : '';
+    document.body.style.overflow = '';
+    document.documentElement.classList.toggle('modal-scroll-lock', isLocked);
     return () => {
       document.body.style.overflow = '';
+      document.documentElement.classList.remove('modal-scroll-lock');
     };
   }, [selectedProduct, cartOpen, checkoutOpen]);
 
@@ -873,11 +875,14 @@ export default function App() {
   const handleSelectBottomTab = useCallback(
     (tab) => {
       setSearchOpen(false);
+      setSelectedProduct(null);
+      setCheckoutOpen(false);
       if (tab === 'cart') {
         setCartToast(null);
         setCartOpen(true);
         return;
       }
+      setCartOpen(false);
       if (tab === 'admin') {
         syncCatalogFromServer(true);
       } else if (tab === 'profile') {

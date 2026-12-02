@@ -14,14 +14,27 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html {
+    background-color: #000000;
+    overscroll-behavior-y: contain;
+  }
+
   body {
     background-color: #000000;
     color: #ffffff;
     font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
     user-select: none;
-    touch-action: manipulation;
-    overscroll-behavior-y: contain;
+    touch-action: pan-y manipulation;
     letter-spacing: -0.01em;
+    overflow-x: clip;
+  }
+
+  /* Lock root scroll only on desktop pointers; touch WebViews rely on backdrop touch-none + overscroll-contain so Android scroll never freezes */
+  @media (hover: hover) and (pointer: fine) {
+    html.modal-scroll-lock,
+    html.modal-scroll-lock body {
+      overflow: hidden;
+    }
   }
 }
 

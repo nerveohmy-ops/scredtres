@@ -136,7 +136,7 @@ export default function CartDrawer({
           haptic.light();
           onClose();
         }}
-        className={`fixed inset-0 bg-black/82 transition-opacity duration-300 ease-out ${
+        className={`fixed inset-0 touch-none bg-black/82 transition-opacity duration-300 ease-out ${
           isOpen ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -169,7 +169,7 @@ export default function CartDrawer({
         </div>
 
         {/* Items List */}
-        <div className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-3">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-3.5 py-3.5 space-y-3">
           {cartNotice && (
             <div className="p-3 rounded-2xl bg-[#111114] border border-[#28282f] text-xs text-[#e5e5e5] flex items-start justify-between gap-2 animate-fade-up">
               <div className="flex items-start gap-2">
@@ -231,169 +231,174 @@ export default function CartDrawer({
               </button>
             </div>
           ) : (
-            items.map((item, idx) => {
-              const thumb = item.product.images && item.product.images[0];
-              const isPreOrder = item.product.availability === 'pre_order';
-              const stockLimit = getItemStockLimit(item.product, item.size);
-              const maxQty = stockLimit !== null ? Math.max(1, stockLimit) : 99;
-              const sizes =
-                Array.isArray(item.product.sizes) && item.product.sizes.length > 0
-                  ? item.product.sizes
-                  : [item.size];
+            (() => {
+              const productOccurrences = new Map();
+              return items.map((item) => {
+                const occ = productOccurrences.get(item.product.id) || 0;
+                productOccurrences.set(item.product.id, occ + 1);
+                const stableKey = `${item.product.id}#${occ}`;
+                const thumb = item.product.images && item.product.images[0];
+                const isPreOrder = item.product.availability === 'pre_order';
+                const stockLimit = getItemStockLimit(item.product, item.size);
+                const maxQty = stockLimit !== null ? Math.max(1, stockLimit) : 99;
+                const sizes =
+                  Array.isArray(item.product.sizes) && item.product.sizes.length > 0
+                    ? item.product.sizes
+                    : [item.size];
 
-              return (
-                <div
-                  key={`${item.product.id}-${item.size}`}
-                  style={{ animationDelay: `${Math.min(idx, 5) * 35}ms` }}
-                  className="animate-card-in p-3.5 bg-[#0a0a0c] border border-[#1b1b21] hover:border-[#2a2a33] card-specular rounded-2xl transition-colors duration-200"
-                >
-                  {/* Top Product Row */}
-                  <div className="flex gap-3.5 items-stretch">
-                    {/* Photo */}
-                    <div className="w-[84px] h-[98px] bg-[#111115] border border-[#1f1f25] rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
-                      {thumb ? (
-                        <img
-                          src={thumb}
-                          alt={item.product.name}
-                          decoding="async"
-                          className="w-full h-full object-cover object-center"
-                        />
-                      ) : (
-                        <ImageOff className="w-4 h-4 text-[#444444]" />
-                      )}
-                    </div>
+                return (
+                  <div
+                    key={stableKey}
+                    className="p-3.5 bg-[#0a0a0c] border border-[#1b1b21] hover:border-[#2a2a33] card-specular rounded-2xl transition-colors duration-200"
+                  >
+                    {/* Top Product Row */}
+                    <div className="flex gap-3.5 items-stretch">
+                      {/* Photo */}
+                      <div className="w-[84px] h-[98px] bg-[#111115] border border-[#1f1f25] rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
+                        {thumb ? (
+                          <img
+                            src={thumb}
+                            alt={item.product.name}
+                            decoding="sync"
+                            className="w-full h-full object-cover object-center"
+                          />
+                        ) : (
+                          <ImageOff className="w-4 h-4 text-[#444444]" />
+                        )}
+                      </div>
 
-                    {/* Details + Inline Size Selector */}
-                    <div className="flex-1 min-w-0 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            {item.product.brand && (
-                              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#77777e] truncate leading-tight">
-                                {item.product.brand}
-                              </div>
-                            )}
-                            <h4 className="text-[13px] font-semibold text-white leading-snug line-clamp-2 mt-0.5">
-                              {item.product.name}
-                            </h4>
+                      {/* Details + Inline Size Selector */}
+                      <div className="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              {item.product.brand && (
+                                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#77777e] truncate leading-tight">
+                                  {item.product.brand}
+                                </div>
+                              )}
+                              <h4 className="text-[13px] font-semibold text-white leading-snug line-clamp-2 mt-0.5">
+                                {item.product.name}
+                              </h4>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                haptic.light();
+                                onRemoveItem(item.product.id, item.size);
+                              }}
+                              aria-label="Удалить"
+                              className="w-7 h-7 rounded-full border border-[#1e1e24] bg-[#0f0f13] text-[#77777e] hover:text-white hover:border-white/40 active:scale-90 flex items-center justify-center shrink-0 transition-all cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => {
-                              haptic.light();
-                              onRemoveItem(item.product.id, item.size);
-                            }}
-                            aria-label="Удалить"
-                            className="w-7 h-7 rounded-full border border-[#1e1e24] bg-[#0f0f13] text-[#77777e] hover:text-white hover:border-white/40 active:scale-90 flex items-center justify-center shrink-0 transition-all cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          <div className="flex items-center flex-wrap gap-1.5 mt-1.5 text-[10.5px] text-[#808088]">
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                isPreOrder ? 'bg-[#777780]' : 'bg-emerald-400'
+                              }`}
+                            />
+                            <span>{isPreOrder ? 'Под заказ' : 'В наличии'}</span>
+                            {stockLimit !== null && (
+                              <>
+                                <span className="text-[#44444c]">·</span>
+                                <span className="text-[#a8a8b0]">ост. {stockLimit} шт.</span>
+                              </>
+                            )}
+                          </div>
                         </div>
 
-                        <div className="flex items-center flex-wrap gap-1.5 mt-1.5 text-[10.5px] text-[#808088]">
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                              isPreOrder ? 'bg-[#777780]' : 'bg-emerald-400'
-                            }`}
-                          />
-                          <span>{isPreOrder ? 'Под заказ' : 'В наличии'}</span>
-                          {stockLimit !== null && (
-                            <>
-                              <span className="text-[#44444c]">·</span>
-                              <span className="text-[#a8a8b0]">ост. {stockLimit} шт.</span>
-                            </>
+                        {/* Size Pills (no duplicate text label above) */}
+                        <div className="mt-2.5 flex items-center flex-wrap gap-1">
+                          <span className="text-[10px] uppercase tracking-wider text-[#66666e] mr-0.5">
+                            Размер:
+                          </span>
+                          {typeof onChangeSize === 'function' && sizes.length > 1 ? (
+                            sizes.map((sz) => {
+                              const szLimit = getItemStockLimit(item.product, sz);
+                              const outOfStock = szLimit !== null && szLimit <= 0;
+                              const isSelected = sz === item.size;
+                              return (
+                                <button
+                                  key={sz}
+                                  type="button"
+                                  disabled={outOfStock}
+                                  onClick={() => {
+                                    if (isSelected || outOfStock) return;
+                                    haptic.select();
+                                    onChangeSize(item.product.id, item.size, sz);
+                                  }}
+                                  aria-label={`Выбрать размер ${sz}`}
+                                  className={`h-6 min-w-[26px] px-2 rounded-lg text-[10.5px] font-medium border transition-colors duration-150 ${
+                                    isSelected
+                                      ? 'bg-white text-black border-white font-semibold shadow-sm cursor-default'
+                                      : outOfStock
+                                      ? 'bg-black text-[#44444c] border-[#18181e] line-through cursor-not-allowed'
+                                      : 'bg-[#111115] text-[#aaaaaa] border-[#24242b] hover:border-white/60 hover:text-white cursor-pointer'
+                                  }`}
+                                >
+                                  {sz}
+                                </button>
+                              );
+                            })
+                          ) : (
+                            <span className="px-2 py-0.5 rounded-lg bg-[#141419] border border-[#24242b] text-[10.5px] font-semibold text-white">
+                              {item.size}
+                            </span>
                           )}
                         </div>
                       </div>
+                    </div>
 
-                      {/* Size Pills (no duplicate text label above) */}
-                      <div className="mt-2.5 flex items-center flex-wrap gap-1">
-                        <span className="text-[10px] uppercase tracking-wider text-[#66666e] mr-0.5">
-                          Размер:
+                    {/* Bottom Stepper & Price Bar */}
+                    <div className="mt-3 pt-2.5 border-t border-[#15151a] flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-0.5 bg-black border border-[#222229] rounded-full h-8 px-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            haptic.light();
+                            onUpdateQuantity(item.product.id, item.size, item.quantity - 1);
+                          }}
+                          aria-label="Уменьшить количество"
+                          className="w-7 h-7 rounded-full flex items-center justify-center text-[#888888] hover:text-white active:scale-90 transition-all cursor-pointer"
+                        >
+                          <Minus className="w-3.5 h-3.5" />
+                        </button>
+                        <span className="w-6 text-center text-xs font-semibold text-white tabular-nums">
+                          {item.quantity}
                         </span>
-                        {typeof onChangeSize === 'function' && sizes.length > 1 ? (
-                          sizes.map((sz) => {
-                            const szLimit = getItemStockLimit(item.product, sz);
-                            const outOfStock = szLimit !== null && szLimit <= 0;
-                            const isSelected = sz === item.size;
-                            return (
-                              <button
-                                key={sz}
-                                type="button"
-                                disabled={outOfStock}
-                                onClick={() => {
-                                  if (isSelected || outOfStock) return;
-                                  haptic.select();
-                                  onChangeSize(item.product.id, item.size, sz);
-                                }}
-                                aria-label={`Выбрать размер ${sz}`}
-                                className={`h-6 min-w-[26px] px-2 rounded-lg text-[10.5px] font-medium border transition-all duration-150 active:scale-90 ${
-                                  isSelected
-                                    ? 'bg-white text-black border-white font-semibold shadow-sm cursor-default'
-                                    : outOfStock
-                                    ? 'bg-black text-[#44444c] border-[#18181e] line-through cursor-not-allowed'
-                                    : 'bg-[#111115] text-[#aaaaaa] border-[#24242b] hover:border-white/60 hover:text-white cursor-pointer'
-                                }`}
-                              >
-                                {sz}
-                              </button>
-                            );
-                          })
-                        ) : (
-                          <span className="px-2 py-0.5 rounded-lg bg-[#141419] border border-[#24242b] text-[10.5px] font-semibold text-white">
-                            {item.size}
+                        <button
+                          type="button"
+                          disabled={item.quantity >= maxQty}
+                          onClick={() => {
+                            haptic.light();
+                            onUpdateQuantity(item.product.id, item.size, item.quantity + 1);
+                          }}
+                          aria-label="Увеличить количество"
+                          className="w-7 h-7 rounded-full flex items-center justify-center text-[#888888] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed active:scale-90 transition-all cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+
+                      <div className="flex items-baseline gap-2 min-w-0">
+                        {item.quantity > 1 && (
+                          <span className="text-[10.5px] text-[#66666e] tabular-nums">
+                            {item.quantity} × {formatPrice(item.product.price)}
                           </span>
                         )}
+                        <span className="text-[14px] font-bold text-white tabular-nums tracking-tight">
+                          {formatPrice(item.product.price * item.quantity)}
+                        </span>
                       </div>
                     </div>
                   </div>
-
-                  {/* Bottom Stepper & Price Bar */}
-                  <div className="mt-3 pt-2.5 border-t border-[#15151a] flex items-center justify-between gap-2">
-                    <div className="inline-flex items-center gap-0.5 bg-black border border-[#222229] rounded-full h-8 px-1">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          haptic.light();
-                          onUpdateQuantity(item.product.id, item.size, item.quantity - 1);
-                        }}
-                        aria-label="Уменьшить количество"
-                        className="w-7 h-7 rounded-full flex items-center justify-center text-[#888888] hover:text-white active:scale-90 transition-all cursor-pointer"
-                      >
-                        <Minus className="w-3.5 h-3.5" />
-                      </button>
-                      <span className="w-6 text-center text-xs font-semibold text-white tabular-nums">
-                        {item.quantity}
-                      </span>
-                      <button
-                        type="button"
-                        disabled={item.quantity >= maxQty}
-                        onClick={() => {
-                          haptic.light();
-                          onUpdateQuantity(item.product.id, item.size, item.quantity + 1);
-                        }}
-                        aria-label="Увеличить количество"
-                        className="w-7 h-7 rounded-full flex items-center justify-center text-[#888888] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed active:scale-90 transition-all cursor-pointer"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-
-                    <div className="flex items-baseline gap-2 min-w-0">
-                      {item.quantity > 1 && (
-                        <span className="text-[10.5px] text-[#66666e] tabular-nums">
-                          {item.quantity} × {formatPrice(item.product.price)}
-                        </span>
-                      )}
-                      <span className="text-[14px] font-bold text-white tabular-nums tracking-tight">
-                        {formatPrice(item.product.price * item.quantity)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })
+                );
+              });
+            })()
           )}
         </div>
 

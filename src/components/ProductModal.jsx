@@ -188,7 +188,7 @@ export default function ProductModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
-      <div className="fixed inset-0 bg-black/85 animate-backdrop-in" onClick={onClose} />
+      <div className="fixed inset-0 touch-none bg-black/85 animate-backdrop-in" onClick={onClose} />
 
       <div className="relative w-full max-w-xl bg-[#080808] border border-[#222224] card-specular rounded-t-2xl sm:rounded-2xl z-10 max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-sheet-up">
         
@@ -250,7 +250,7 @@ export default function ProductModal({
         </div>
 
         {/* Modal Body */}
-        <div ref={bodyScrollRef} className="overflow-y-auto flex-1 p-4 sm:p-6 space-y-6">
+        <div ref={bodyScrollRef} className="overflow-y-auto overscroll-contain flex-1 p-4 sm:p-6 space-y-6">
           
           {/* Main Visual (auto-fits exact photo aspect ratio, swipe + click to zoom) */}
           <div className="space-y-2.5">

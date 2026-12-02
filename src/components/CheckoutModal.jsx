@@ -374,7 +374,7 @@ export default function CheckoutModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="fixed inset-0 bg-black/85 animate-backdrop-in" onClick={onClose} />
+      <div className="fixed inset-0 touch-none bg-black/85 animate-backdrop-in" onClick={onClose} />
 
       <div className="relative w-full max-w-lg bg-[#080808] border border-[#222224] card-specular rounded-t-2xl sm:rounded-2xl z-10 max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl animate-sheet-up">
         
@@ -396,7 +396,7 @@ export default function CheckoutModal({
         </div>
 
         {/* Content */}
-        <div className="overflow-y-auto flex-1 p-5 space-y-6">
+        <div className="overflow-y-auto overscroll-contain flex-1 p-5 space-y-6">
           {orderComplete ? (
             <div className="text-center py-6 space-y-4">
               <div className="w-12 h-12 rounded-full border border-white mx-auto flex items-center justify-center bg-white text-black shadow-lg">

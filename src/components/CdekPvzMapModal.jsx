@@ -277,7 +277,7 @@ export default function CdekPvzMapModal({
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-0 sm:p-4 bg-black/90">
-      <div className="fixed inset-0" onClick={onClose} />
+      <div className="fixed inset-0 touch-none" onClick={onClose} />
 
       <div className="relative w-full h-full sm:h-[88vh] sm:max-w-2xl bg-[#080808] sm:border sm:border-[#222222] sm:rounded-2xl z-10 flex flex-col overflow-hidden shadow-2xl">
         {/* Header */}

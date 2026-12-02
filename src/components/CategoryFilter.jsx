@@ -338,7 +338,7 @@ function CategoryFilter({
       {brandSheetOpen && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div
-            className="fixed inset-0 bg-black/85 animate-backdrop-in"
+            className="fixed inset-0 touch-none bg-black/85 animate-backdrop-in"
             onClick={() => {
               haptic.light();
               setBrandSheetOpen(false);
@@ -391,7 +391,7 @@ function CategoryFilter({
             </div>
 
             {/* Brand List */}
-            <div className="overflow-y-auto p-3.5 space-y-1.5 safe-pb">
+            <div className="overflow-y-auto overscroll-contain p-3.5 space-y-1.5 safe-pb">
               {!brandQuery.trim() && (
                 <button
                   type="button"
