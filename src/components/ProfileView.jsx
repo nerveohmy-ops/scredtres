@@ -292,17 +292,23 @@ export default function ProfileView({
                       className="w-full px-4 py-3.5 flex items-center justify-between text-left text-xs font-medium text-white cursor-pointer"
                     >
                       <span>{item.title}</span>
-                      {isOpen ? (
-                        <ChevronUp className="w-4 h-4 text-[#777777] shrink-0" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4 text-[#777777] shrink-0" />
-                      )}
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#777777] shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-white' : ''
+                        }`}
+                      />
                     </button>
-                    {isOpen && (
-                      <div className="px-4 pb-4 text-xs text-[#888888] leading-relaxed whitespace-pre-line">
-                        {item.content}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-4 pb-4 text-xs text-[#888888] leading-relaxed whitespace-pre-line">
+                          {item.content}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

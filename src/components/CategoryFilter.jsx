@@ -336,9 +336,9 @@ function CategoryFilter({
 
       {/* Custom Brand Picker Bottom Sheet */}
       {brandSheetOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div
-            className="fixed inset-0"
+            className="fixed inset-0 bg-black/85 animate-backdrop-in"
             onClick={() => {
               haptic.light();
               setBrandSheetOpen(false);

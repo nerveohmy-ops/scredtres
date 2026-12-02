@@ -1630,27 +1630,25 @@ export default function App() {
         />
       )}
 
-      {cartOpen && (
-        <CartDrawer
-          isOpen={cartOpen}
-          onClose={handleCloseCart}
-          items={cart}
-          promos={promos}
-          appliedPromo={appliedPromo}
-          onAppliedPromoChange={setAppliedPromo}
-          usedPromoCodes={usedPromoCodes}
-          hasPromos={hasPromosServer}
-          dbConfigured={dbConfigured}
-          isBrowserGuest={isBrowserGuest}
-          cartNotice={cartNotice}
-          onDismissCartNotice={() => setCartNotice('')}
-          settings={settings}
-          onUpdateQuantity={handleUpdateCartQuantity}
-          onChangeSize={handleChangeCartItemSize}
-          onRemoveItem={handleRemoveCartItem}
-          onProceedToCheckout={handleProceedToCheckout}
-        />
-      )}
+      <CartDrawer
+        isOpen={cartOpen}
+        onClose={handleCloseCart}
+        items={cart}
+        promos={promos}
+        appliedPromo={appliedPromo}
+        onAppliedPromoChange={setAppliedPromo}
+        usedPromoCodes={usedPromoCodes}
+        hasPromos={hasPromosServer}
+        dbConfigured={dbConfigured}
+        isBrowserGuest={isBrowserGuest}
+        cartNotice={cartNotice}
+        onDismissCartNotice={() => setCartNotice('')}
+        settings={settings}
+        onUpdateQuantity={handleUpdateCartQuantity}
+        onChangeSize={handleChangeCartItemSize}
+        onRemoveItem={handleRemoveCartItem}
+        onProceedToCheckout={handleProceedToCheckout}
+      />
 
       {checkoutMounted && (
         <Suspense fallback={null}>

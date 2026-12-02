@@ -40,7 +40,7 @@ function BottomNav({
           {activeIndex >= 0 && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-[20px] bg-white transition-transform duration-200 ease-[cubic-bezier(0.2,0.9,0.25,1)] will-change-transform"
+              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-[20px] bg-white transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
               style={{
                 width: `${100 / tabs.length}%`,
                 transform: `translate3d(${activeIndex * 100}%, 0, 0)`
@@ -83,7 +83,7 @@ function BottomNav({
                     />
                   )}
                   {tab.badgeText && (
-                    <span className="absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] bg-white text-black text-[9px] font-bold rounded-full flex items-center justify-center px-1 shadow-sm border border-black/20">
+                    <span className="animate-badge-pop absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] bg-white text-black text-[9px] font-bold rounded-full flex items-center justify-center px-1 shadow-sm border border-black/20">
                       {tab.badgeText}
                     </span>
                   )}

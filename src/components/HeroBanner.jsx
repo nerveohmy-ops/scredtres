@@ -24,7 +24,7 @@ function HeroBanner({ onExploreCatalog }) {
           width={512}
           height={324}
           decoding="async"
-          className="w-[300px] sm:w-[420px] max-w-[85vw] h-auto object-contain opacity-[0.28]"
+          className="w-[300px] sm:w-[420px] max-w-[85vw] h-auto object-contain opacity-[0.28] animate-hero-logo"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/15 to-black/85" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
@@ -38,10 +38,10 @@ function HeroBanner({ onExploreCatalog }) {
             haptic.medium();
             onExploreCatalog();
           }}
-          className="btn-sheen px-8 py-3.5 rounded-full bg-white text-black text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#ececec] active:scale-[0.96] transition-[transform,background-color] duration-150 flex items-center gap-2 cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.85)]"
+          className="group btn-sheen px-8 py-3.5 rounded-full bg-white text-black text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#ececec] active:scale-[0.96] transition-[transform,background-color] duration-150 flex items-center gap-2 cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.85)]"
         >
           <span>В каталог</span>
-          <ArrowDown className="w-3.5 h-3.5" />
+          <ArrowDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
         </button>
       </div>
     </section>

@@ -13,12 +13,15 @@ function ProductCard({
   priority = false
 }) {
   const [justAdded, setJustAdded] = useState(false);
+  const [justLiked, setJustLiked] = useState(false);
   const [imgError, setImgError] = useState(false);
   const addedTimerRef = useRef(null);
+  const likedTimerRef = useRef(null);
 
   useEffect(() => {
     return () => {
       if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+      if (likedTimerRef.current) clearTimeout(likedTimerRef.current);
     };
   }, []);
 
@@ -55,6 +58,11 @@ function ProductCard({
   const handleFavoriteClick = (e) => {
     e.stopPropagation();
     haptic.light();
+    if (!isFavorite) {
+      setJustLiked(true);
+      if (likedTimerRef.current) clearTimeout(likedTimerRef.current);
+      likedTimerRef.current = setTimeout(() => setJustLiked(false), 380);
+    }
     onToggleFavorite(product.id);
   };
 
@@ -64,7 +72,7 @@ function ProductCard({
         haptic.light();
         onSelectProduct(product);
       }}
-      className="product-card-opt card-specular group flex flex-col rounded-2xl bg-[#0a0a0c] border border-[#1c1c1f] hover:border-white/30 active:scale-[0.985] overflow-hidden transition-[transform,border-color] duration-150 cursor-pointer"
+      className="product-card-opt animate-card-in card-specular group flex flex-col rounded-2xl bg-[#0a0a0c] border border-[#1c1c1f] hover:border-white/30 active:scale-[0.985] overflow-hidden transition-[transform,border-color] duration-200 cursor-pointer"
     >
       {/* Full-bleed 1:1 Compact Editorial Photo Stage */}
       <div className="relative aspect-square bg-[#111114] overflow-hidden">
@@ -122,7 +130,7 @@ function ProductCard({
           <Heart
             className={`w-3.5 h-3.5 shrink-0 transition-colors ${
               isFavorite ? 'fill-white text-white' : ''
-            }`}
+            } ${justLiked ? 'animate-heart-pop' : ''}`}
           />
           {likesCount > 0 && (
             <span className="text-[10.5px] font-semibold text-white leading-none tabular-nums">
@@ -189,7 +197,7 @@ function ProductCard({
             }`}
           >
             {justAdded ? (
-              <Check className="w-3.5 h-3.5" />
+              <Check className="w-3.5 h-3.5 animate-badge-pop" />
             ) : (
               <ShoppingBag className="w-3.5 h-3.5" />
             )}
