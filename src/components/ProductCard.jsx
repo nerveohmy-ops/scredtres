@@ -7,6 +7,7 @@ function ProductCard({
   product,
   onSelectProduct,
   isFavorite,
+  likesCount = 0,
   onToggleFavorite,
   onQuickAddToCart,
   priority = false
@@ -109,18 +110,25 @@ function ProductCard({
           {isSoldOutAll ? 'Распродано' : isInStock ? 'В наличии' : 'Под заказ'}
         </span>
 
-        {/* Top Right: Wishlist button */}
+        {/* Top Right: Wishlist button with live like counter */}
         <button
           type="button"
           onClick={handleFavoriteClick}
           aria-label="В избранное"
-          className="absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-black/65 border border-white/15 flex items-center justify-center text-[#c5c5c5] hover:text-white hover:border-white/70 active:scale-90 transition-[transform,border-color,color] duration-150 cursor-pointer"
+          className={`absolute top-1.5 right-1.5 h-8 rounded-full bg-black/65 border border-white/15 flex items-center justify-center text-[#c5c5c5] hover:text-white hover:border-white/70 active:scale-90 transition-[transform,border-color,color] duration-150 cursor-pointer ${
+            likesCount > 0 ? 'px-2.5 gap-1' : 'w-8'
+          }`}
         >
           <Heart
-            className={`w-3.5 h-3.5 transition-colors ${
+            className={`w-3.5 h-3.5 shrink-0 transition-colors ${
               isFavorite ? 'fill-white text-white' : ''
             }`}
           />
+          {likesCount > 0 && (
+            <span className="text-[10.5px] font-semibold text-white leading-none tabular-nums">
+              {likesCount}
+            </span>
+          )}
         </button>
 
         {/* Bottom Left on photo: Discount & Multi-photo indicators */}

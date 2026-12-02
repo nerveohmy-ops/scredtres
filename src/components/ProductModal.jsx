@@ -24,6 +24,7 @@ export default function ProductModal({
   onClose,
   onAddToCart,
   isFavorite,
+  likesCount = 0,
   onToggleFavorite,
   supportUsername = 'dybriansik',
   botUsername = '',
@@ -224,9 +225,16 @@ export default function ProductModal({
                 onToggleFavorite(product.id);
               }}
               aria-label="В избранное"
-              className="w-8 h-8 rounded-full border border-[#222222] flex items-center justify-center text-[#888888] hover:text-white hover:border-white transition-colors cursor-pointer"
+              className={`h-8 rounded-full border border-[#222222] flex items-center justify-center text-[#888888] hover:text-white hover:border-white transition-colors cursor-pointer ${
+                likesCount > 0 ? 'px-2.5 gap-1.5' : 'w-8'
+              }`}
             >
-              <Heart className={`w-3.5 h-3.5 ${isFavorite ? 'fill-white text-white' : ''}`} />
+              <Heart className={`w-3.5 h-3.5 shrink-0 ${isFavorite ? 'fill-white text-white' : ''}`} />
+              {likesCount > 0 && (
+                <span className="text-[11px] font-semibold text-white leading-none tabular-nums">
+                  {likesCount}
+                </span>
+              )}
             </button>
             <button
               onClick={() => {

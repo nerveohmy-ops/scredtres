@@ -5,6 +5,7 @@ import ProductCard from './ProductCard';
 
 export default function FavoritesView({
   favoriteIds,
+  likesCounts = {},
   products,
   onSelectProduct,
   onToggleFavorite,
@@ -55,6 +56,7 @@ export default function FavoritesView({
               key={product.id}
               product={product}
               isFavorite={true}
+              likesCount={likesCounts[product.id] || 0}
               onSelectProduct={onSelectProduct}
               onToggleFavorite={onToggleFavorite}
               onQuickAddToCart={(prod, size) => onAddToCart(prod, size, 1)}

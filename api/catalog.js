@@ -92,7 +92,8 @@ export default async function handler(req, res) {
     // Fast path for repeat buyer visits when catalog content has not changed
     if (knownVersion && !isStaff) {
       const fastStmts = [
-        { sql: `SELECT value FROM settings WHERE key = 'catalog_version' LIMIT 1`, args: [] }
+        { sql: `SELECT value FROM settings WHERE key = 'catalog_version' LIMIT 1`, args: [] },
+        { sql: `SELECT product_id, likes_count FROM product_stats WHERE likes_count > 0`, args: [] }
       ];
       if (hasMyOrders) {
         fastStmts.push({
@@ -103,7 +104,12 @@ export default async function handler(req, res) {
       const fastResults = await db.batch(fastStmts, 'read');
       const serverVersion = String(fastResults[0]?.rows?.[0]?.value || '').trim();
       if (serverVersion && serverVersion === knownVersion) {
-        const myOrdersRes = hasMyOrders ? fastResults[1] : null;
+        const likesCounts = {};
+        for (const row of fastResults[1]?.rows || []) {
+          const cnt = Number(row.likes_count) || 0;
+          if (row.product_id && cnt > 0) likesCounts[row.product_id] = cnt;
+        }
+        const myOrdersRes = hasMyOrders ? fastResults[2] : null;
         return res.status(200).json({
           ok: true,
           configured: true,
@@ -112,6 +118,7 @@ export default async function handler(req, res) {
           botUsername: await resolveBotUsername(),
           catalogVersion: serverVersion,
           catalogUnchanged: true,
+          likesCounts,
           myOrders: myOrdersRes ? myOrdersRes.rows.map(mapOrderRow) : [],
           adminOrders: null,
           promos: null,
@@ -125,7 +132,8 @@ export default async function handler(req, res) {
       { sql: `SELECT * FROM info_items ORDER BY updated_at DESC LIMIT 100`, args: [] },
       { sql: `SELECT COUNT(*) AS cnt FROM promos`, args: [] },
       { sql: `SELECT value FROM settings WHERE key = 'main' LIMIT 1`, args: [] },
-      { sql: `SELECT value FROM settings WHERE key = 'catalog_version' LIMIT 1`, args: [] }
+      { sql: `SELECT value FROM settings WHERE key = 'catalog_version' LIMIT 1`, args: [] },
+      { sql: `SELECT product_id, likes_count FROM product_stats WHERE likes_count > 0`, args: [] }
     ];
 
     if (hasMyOrders) {
@@ -162,6 +170,13 @@ export default async function handler(req, res) {
     const promoCountRes = results[idx++];
     const settingsRes = results[idx++];
     const versionRes = results[idx++];
+    const likesRes = results[idx++];
+
+    const likesCounts = {};
+    for (const row of likesRes?.rows || []) {
+      const cnt = Number(row.likes_count) || 0;
+      if (row.product_id && cnt > 0) likesCounts[row.product_id] = cnt;
+    }
 
     let catalogVersion = String(versionRes?.rows?.[0]?.value || '').trim();
     if (!catalogVersion) {
@@ -226,6 +241,7 @@ export default async function handler(req, res) {
       staffVersion,
       catalogUnchanged: false,
       staffUnchanged: false,
+      likesCounts,
       products: productsRes.rows.map(mapProductRow),
       infoItems: infoRes.rows.map(mapInfoRow),
       settings,

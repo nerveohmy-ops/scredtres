@@ -5,6 +5,7 @@ import { SEED_PRODUCTS } from './data/seedProducts';
 import { fetchCatalogBootstrap, sendAdminAction } from './utils/api';
 import {
   tg,
+  getTg,
   initTelegramApp,
   getTelegramUser,
   setClosingConfirmation,
@@ -142,6 +143,7 @@ export default function App() {
   const [botUsername, setBotUsername] = useState('');
   const [productStats, setProductStats] = useState([]);
   const [accountingEntries, setAccountingEntries] = useState([]);
+  const [likesCounts, setLikesCounts] = useState({});
   const tgUser = getTelegramUser(devRoleOverride);
   const role = resolveUserRole(tgUser, devRoleOverride, serverRole);
   const isStaff = canManageProducts(role);
@@ -243,6 +245,9 @@ export default function App() {
     }
     if (typeof data.staffVersion === 'string' && data.staffVersion) {
       staffVersionRef.current = data.staffVersion;
+    }
+    if (data.likesCounts && typeof data.likesCounts === 'object') {
+      setLikesCounts(data.likesCounts);
     }
 
     if (!data.catalogUnchanged) {
@@ -645,15 +650,42 @@ export default function App() {
     );
   };
 
-  // Favorites Actions
+  const favoritesRef = useRef(favorites);
+  favoritesRef.current = favorites;
+
+  // Favorites Actions (optimistic + persistent DB heart counter)
   const handleToggleFavorite = useCallback((productId) => {
-    setFavorites((prev) => {
-      if (prev.includes(productId)) {
-        return prev.filter((id) => id !== productId);
-      }
-      trackProductEvent(productId, 'fav');
-      return [...prev, productId];
+    if (!productId) return;
+    const wasFavorite = favoritesRef.current.includes(productId);
+    setFavorites((prev) =>
+      wasFavorite ? prev.filter((id) => id !== productId) : prev.includes(productId) ? prev : [...prev, productId]
+    );
+    setLikesCounts((prev) => {
+      const curr = Math.max(0, Number(prev[productId]) || 0);
+      const next = wasFavorite ? Math.max(0, curr - 1) : curr + 1;
+      return { ...prev, [productId]: next };
     });
+
+    if (typeof fetch === 'function') {
+      fetch('/api/analytics', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-telegram-init-data': getTg()?.initData || ''
+        },
+        body: JSON.stringify({
+          productId,
+          event: wasFavorite ? 'unlike' : 'like'
+        })
+      })
+        .then((r) => (r.ok ? r.json().catch(() => null) : null))
+        .then((data) => {
+          if (data?.ok && typeof data.likesCount === 'number') {
+            setLikesCounts((prev) => ({ ...prev, [productId]: data.likesCount }));
+          }
+        })
+        .catch(() => {});
+    }
   }, []);
 
   const handleOpenProduct = useCallback((product) => {
@@ -1364,6 +1396,7 @@ export default function App() {
                         product={product}
                         onSelectProduct={handleOpenProduct}
                         isFavorite={favoriteSet.has(product.id)}
+                        likesCount={likesCounts[product.id] || 0}
                         onToggleFavorite={handleToggleFavorite}
                         onQuickAddToCart={handleQuickAddCard}
                         priority={idx < 4}
@@ -1396,6 +1429,7 @@ export default function App() {
           {activeTab === 'favorites' && (
             <FavoritesView
               favoriteIds={favorites}
+              likesCounts={likesCounts}
               products={products}
               onSelectProduct={handleOpenProduct}
               onToggleFavorite={handleToggleFavorite}
@@ -1508,6 +1542,7 @@ export default function App() {
           onClose={handleCloseProduct}
           onAddToCart={handleAddToCart}
           isFavorite={favoriteSet.has(selectedProduct.id)}
+          likesCount={likesCounts[selectedProduct.id] || 0}
           onToggleFavorite={handleToggleFavorite}
           supportUsername={supportUsername}
           botUsername={botUsername}
