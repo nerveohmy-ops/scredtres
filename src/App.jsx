@@ -497,12 +497,12 @@ export default function App() {
 
   // Lock background scroll when modal/drawer is open
   useEffect(() => {
-    const isLocked = Boolean(selectedProduct || cartOpen || checkoutOpen || searchOpen);
+    const isLocked = Boolean(selectedProduct || cartOpen || checkoutOpen);
     document.body.style.overflow = isLocked ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProduct, cartOpen, checkoutOpen, searchOpen]);
+  }, [selectedProduct, cartOpen, checkoutOpen]);
 
   const availableBrands = useMemo(() => {
     const query = deferredSearchQuery.trim();
@@ -579,9 +579,14 @@ export default function App() {
     return sorted;
   }, [products, activeCategory, availabilityFilter, brandFilter, deferredSearchQuery, sortBy, minPrice, maxPrice]);
 
-  const instantSearchResults = useMemo(
-    () => (deferredSearchQuery.trim() ? filteredProducts.slice(0, 6) : []),
-    [filteredProducts, deferredSearchQuery]
+  const hasActiveFilters = Boolean(
+    searchQuery.trim() ||
+      activeCategory !== 'all' ||
+      availabilityFilter !== 'all' ||
+      brandFilter !== 'all' ||
+      sortBy !== 'newest' ||
+      minPrice !== '' ||
+      maxPrice !== ''
   );
 
   const handleResetFilters = useCallback(() => {
@@ -801,7 +806,15 @@ export default function App() {
 
   const handleToggleSearch = useCallback(() => {
     navigateTab('catalog');
-    setSearchOpen((prev) => !prev);
+    setSearchOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setTimeout(() => {
+          catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+      }
+      return next;
+    });
   }, [navigateTab]);
 
   const handleSelectBottomTab = useCallback(
@@ -1244,7 +1257,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col font-montserrat selection:bg-white selection:text-black">
-      {/* Header + Slide-down Search Drawer */}
+      {/* Header */}
       <Header
         cartCount={cartCount}
         favoritesCount={favorites.length}
@@ -1253,31 +1266,6 @@ export default function App() {
         onToggleSearch={handleToggleSearch}
         searchOpen={searchOpen}
         onGoHome={handleGoHome}
-      />
-
-      <SearchBar
-        isOpen={searchOpen}
-        onClose={handleCloseSearch}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        availabilityFilter={availabilityFilter}
-        onAvailabilityChange={handleSelectAvailability}
-        activeCategory={activeCategory}
-        onSelectCategory={handleSelectCategory}
-        brandFilter={brandFilter}
-        onBrandChange={setBrandFilter}
-        availableBrands={availableBrands}
-        sortBy={sortBy}
-        onSortChange={setSortBy}
-        minPrice={minPrice}
-        onMinPriceChange={setMinPrice}
-        maxPrice={maxPrice}
-        onMaxPriceChange={setMaxPrice}
-        onResetFilters={handleResetFilters}
-        totalResults={filteredProducts.length}
-        instantResults={instantSearchResults}
-        onSelectProduct={handleOpenProduct}
-        onApplyAndScroll={scrollToCatalog}
       />
 
       {/* Main Content */}
@@ -1303,23 +1291,44 @@ export default function App() {
           <>
             <HeroBanner onExploreCatalog={scrollToCatalog} />
 
-            <div ref={catalogRef} className="scroll-mt-[66px]">
-              <CategoryFilter
-                activeCategory={activeCategory}
-                onSelectCategory={handleSelectCategory}
-                availabilityFilter={availabilityFilter}
-                onAvailabilityChange={handleSelectAvailability}
-                brandFilter={brandFilter}
-                onBrandChange={setBrandFilter}
-                availableBrands={availableBrands}
-                sortBy={sortBy}
-                onSortChange={setSortBy}
-                searchQuery={searchQuery}
-                onOpenSearch={handleToggleSearch}
-                onClearSearch={() => setSearchQuery('')}
-                totalResults={filteredProducts.length}
-              />
-            </div>
+            <div ref={catalogRef} className="scroll-mt-[65px]" />
+
+            <SearchBar
+              isOpen={searchOpen}
+              onClose={handleCloseSearch}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              minPrice={minPrice}
+              onMinPriceChange={setMinPrice}
+              maxPrice={maxPrice}
+              onMaxPriceChange={setMaxPrice}
+              onResetFilters={handleResetFilters}
+              hasActiveFilters={hasActiveFilters}
+              totalResults={filteredProducts.length}
+            />
+
+            <CategoryFilter
+              activeCategory={activeCategory}
+              onSelectCategory={handleSelectCategory}
+              availabilityFilter={availabilityFilter}
+              onAvailabilityChange={handleSelectAvailability}
+              brandFilter={brandFilter}
+              onBrandChange={setBrandFilter}
+              availableBrands={availableBrands}
+              sortBy={sortBy}
+              onSortChange={setSortBy}
+              searchQuery={searchQuery}
+              searchOpen={searchOpen}
+              minPrice={minPrice}
+              maxPrice={maxPrice}
+              onOpenSearch={handleToggleSearch}
+              onClearSearch={() => setSearchQuery('')}
+              onClearPrice={() => {
+                setMinPrice('');
+                setMaxPrice('');
+              }}
+              totalResults={filteredProducts.length}
+            />
 
             <section className="max-w-6xl mx-auto px-3 sm:px-4 py-5">
               {products.length === 0 && !bootstrapDone ? (

@@ -27,8 +27,12 @@ function CategoryFilter({
   sortBy = 'newest',
   onSortChange,
   searchQuery = '',
+  searchOpen = false,
+  minPrice = '',
+  maxPrice = '',
   onOpenSearch,
   onClearSearch,
+  onClearPrice,
   totalResults
 }) {
   const [brandSheetOpen, setBrandSheetOpen] = useState(false);
@@ -177,9 +181,9 @@ function CategoryFilter({
               setSortMenuOpen(false);
               onOpenSearch();
             }}
-            aria-label="Открыть поиск"
+            aria-label={searchOpen ? 'Скрыть поиск' : 'Открыть поиск'}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] border transition-[background-color,border-color,color,transform] duration-150 active:scale-95 shrink-0 cursor-pointer ${
-              searchQuery.trim()
+              searchOpen || searchQuery.trim()
                 ? 'bg-white text-black font-semibold border-white'
                 : 'bg-[#0a0a0b] text-[#cccccc] border-[#202022] hover:border-[#444444] hover:text-white card-specular'
             }`}
@@ -251,38 +255,74 @@ function CategoryFilter({
         )}
       </div>
 
-      {/* Active Search Query Strip */}
-      {searchQuery.trim() && (
-        <div className="max-w-6xl mx-auto px-4 pb-2.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <button
-              type="button"
-              onClick={() => {
-                haptic.light();
-                onOpenSearch?.();
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141418] border border-white/25 text-white text-[11px] min-w-0 cursor-pointer hover:border-white/50 transition-colors"
-            >
-              <Search className="w-3 h-3 shrink-0 text-[#999999]" />
-              <span className="truncate">«{searchQuery.trim()}»</span>
-              {typeof totalResults === 'number' && (
-                <span className="text-[#888888] shrink-0">({totalResults})</span>
-              )}
-            </button>
-            {typeof onClearSearch === 'function' && (
+      {/* Active Search / Price Pills (when inline search bar is collapsed) */}
+      {!searchOpen && (searchQuery.trim() || minPrice || maxPrice) && (
+        <div className="max-w-6xl mx-auto px-4 pb-2.5 flex items-center flex-wrap gap-2">
+          {searchQuery.trim() && (
+            <div className="flex items-center gap-1 min-w-0">
               <button
                 type="button"
                 onClick={() => {
                   haptic.light();
-                  onClearSearch();
+                  onOpenSearch?.();
                 }}
-                aria-label="Сбросить поиск"
-                className="w-6 h-6 rounded-full border border-[#242428] bg-[#0d0d10] text-[#888888] hover:text-white hover:border-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141418] border border-white/25 text-white text-[11px] min-w-0 cursor-pointer hover:border-white/50 transition-colors"
               >
-                <X className="w-3 h-3" />
+                <Search className="w-3 h-3 shrink-0 text-[#999999]" />
+                <span className="truncate">«{searchQuery.trim()}»</span>
+                {typeof totalResults === 'number' && (
+                  <span className="text-[#888888] shrink-0">({totalResults})</span>
+                )}
               </button>
-            )}
-          </div>
+              {typeof onClearSearch === 'function' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptic.light();
+                    onClearSearch();
+                  }}
+                  aria-label="Сбросить поиск"
+                  className="w-6 h-6 rounded-full border border-[#242428] bg-[#0d0d10] text-[#888888] hover:text-white hover:border-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+          )}
+
+          {(minPrice || maxPrice) && (
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  haptic.light();
+                  onOpenSearch?.();
+                }}
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#141418] border border-white/25 text-white text-[11px] cursor-pointer hover:border-white/50 transition-colors"
+              >
+                <span>
+                  {minPrice && maxPrice
+                    ? `Цена: ${minPrice}–${maxPrice} ₽`
+                    : minPrice
+                    ? `Цена: от ${minPrice} ₽`
+                    : `Цена: до ${maxPrice} ₽`}
+                </span>
+              </button>
+              {typeof onClearPrice === 'function' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptic.light();
+                    onClearPrice();
+                  }}
+                  aria-label="Сбросить цену"
+                  className="w-6 h-6 rounded-full border border-[#242428] bg-[#0d0d10] text-[#888888] hover:text-white hover:border-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+          )}
         </div>
       )}
 
