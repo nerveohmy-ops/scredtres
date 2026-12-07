@@ -1,6 +1,7 @@
 // Role-based access control for SCREDTRES
 
 export const OWNER_USERNAME = 'dybriansik';
+export const ADMIN_USERNAMES = ['dybriansik', 'neua67'];
 
 export const ROLES = {
   ADMIN: 'admin',
@@ -30,7 +31,7 @@ export const resolveUserRole = (tgUser, devRoleOverride = null, serverRole = nul
   }
 
   const normalized = normalizeUsername(tgUser?.username);
-  return normalized === OWNER_USERNAME ? ROLES.ADMIN : ROLES.USER;
+  return ADMIN_USERNAMES.includes(normalized) ? ROLES.ADMIN : ROLES.USER;
 };
 
 export const getRoleLabel = (role) => {
