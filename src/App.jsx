@@ -69,7 +69,7 @@ const ScrollTopButton = memo(function ScrollTopButton({ hidden }) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }}
       aria-label="Подняться вверх"
-      className="animate-toast-in fixed bottom-[86px] right-4 z-30 w-10 h-10 rounded-full bg-[#111113]/96 border border-[#2c2c2e] hover:border-white text-white shadow-[0_8px_20px_rgba(0,0,0,0.85)] flex items-center justify-center active:scale-90 transition-[transform,border-color] duration-150 cursor-pointer"
+      className="animate-toast-in fixed bottom-[86px] right-4 z-30 w-10 h-10 rounded-full bg-[#1a1a20]/95 hover:bg-[#26262f] text-white shadow-[0_8px_24px_rgba(0,0,0,0.85)] flex items-center justify-center active:scale-90 transition-[transform,background-color] duration-150 cursor-pointer"
     >
       <ArrowUp className="w-4 h-4" />
     </button>
@@ -1255,8 +1255,8 @@ export default function App() {
   };
 
   const handleSaveSettings = (nextSettings) =>
-    runAdminMutation('save_settings', nextSettings, () => {
-      setSettings(nextSettings);
+    runAdminMutation('save_settings', nextSettings, (res) => {
+      setSettings(res?.settings || nextSettings);
     });
 
   const handleSaveAccounting = (entry) =>
@@ -1330,7 +1330,7 @@ export default function App() {
       <main className="flex-1 pb-20">
         {syncError && (
           <div className="max-w-4xl mx-auto px-4 pt-4">
-            <div className="p-3 rounded-xl border border-white bg-[#121212] text-white text-xs flex items-center justify-between gap-2">
+            <div className="p-3.5 rounded-2xl bg-[#18181e] text-white text-xs flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{syncError}</span>
@@ -1338,7 +1338,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSyncError('')}
-                className="text-[#888888] hover:text-white cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#24242c] text-[#9999a4] hover:text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1347,7 +1347,7 @@ export default function App() {
         )}
         {activeTab === 'catalog' && (
           <>
-            <HeroBanner onExploreCatalog={scrollToCatalog} />
+            <HeroBanner bannerImages={settings?.bannerImages} onExploreCatalog={scrollToCatalog} />
 
             <div ref={catalogRef} className="scroll-mt-[65px]" />
 
@@ -1379,41 +1379,44 @@ export default function App() {
               searchOpen={searchOpen}
               minPrice={minPrice}
               maxPrice={maxPrice}
+              onMinPriceChange={setMinPrice}
+              onMaxPriceChange={setMaxPrice}
               onOpenSearch={handleToggleSearch}
               onClearSearch={() => setSearchQuery('')}
               onClearPrice={() => {
                 setMinPrice('');
                 setMaxPrice('');
               }}
+              onResetFilters={handleResetFilters}
               totalResults={filteredProducts.length}
             />
 
-            <section className="max-w-6xl mx-auto px-3 sm:px-4 py-5">
+            <section className="max-w-6xl mx-auto px-3.5 sm:px-4 py-4">
               {products.length === 0 && !bootstrapDone ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
                   {[0, 1, 2, 3].map((i) => (
                     <div
                       key={i}
-                      className="rounded-2xl bg-[#09090b] border border-[#1a1a1d] overflow-hidden animate-pulse"
+                      className="rounded-[18px] bg-[#121215] overflow-hidden animate-pulse"
                     >
-                      <div className="aspect-square bg-[#121215]" />
+                      <div className="aspect-[4/4.3] bg-[#1a1a1f]" />
                       <div className="p-3 space-y-2">
-                        <div className="h-3 w-3/4 bg-[#18181c] rounded" />
-                        <div className="h-4 w-1/2 bg-[#1e1e24] rounded" />
+                        <div className="h-3 w-3/4 bg-[#1d1d24] rounded" />
+                        <div className="h-4 w-1/2 bg-[#23232b] rounded" />
                       </div>
                     </div>
                   ))}
                 </div>
               ) : products.length === 0 ? (
-                <div className="max-w-md mx-auto my-8 p-6 sm:p-8 bg-[#080808] border border-[#181818] rounded-2xl text-center space-y-4">
-                  <div className="w-12 h-12 mx-auto rounded-full bg-black border border-[#222222] flex items-center justify-center">
+                <div className="max-w-md mx-auto my-8 p-6 sm:p-8 bg-[#121215] rounded-3xl text-center space-y-4">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-[#1c1c22] flex items-center justify-center">
                     <Package className="w-5 h-5 text-white" />
                   </div>
                   <div className="space-y-1.5">
                     <h2 className="text-sm font-cinzel font-bold uppercase tracking-wider text-white">
                       Каталог SCREDTRES
                     </h2>
-                    <p className="text-xs text-[#888888] leading-relaxed">
+                    <p className="text-xs text-[#888892] leading-relaxed">
                       Каталог обновляется. По вопросам наличия и индивидуального заказа напишите в поддержку.
                     </p>
                   </div>
@@ -1426,7 +1429,7 @@ export default function App() {
                           setActiveTab('admin');
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white text-black hover:bg-[#e5e5eb] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Добавить товар</span>
@@ -1440,8 +1443,8 @@ export default function App() {
                       }}
                       className={`w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                         isStaff
-                          ? 'border border-[#262626] text-white hover:border-white'
-                          : 'bg-white text-black hover:bg-[#dddddd]'
+                          ? 'bg-[#1c1c23] text-white hover:bg-[#262630]'
+                          : 'bg-white text-black hover:bg-[#e5e5eb]'
                       }`}
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
@@ -1451,12 +1454,12 @@ export default function App() {
                 </div>
               ) : filteredProducts.length === 0 ? (
                 <div className="py-16 text-center space-y-4 max-w-xs mx-auto">
-                  <SearchX className="w-8 h-8 text-[#444444] mx-auto" />
+                  <SearchX className="w-8 h-8 text-[#4e4e58] mx-auto" />
                   <div className="space-y-1">
                     <h3 className="text-xs font-semibold text-white uppercase tracking-wider">
                       Ничего не найдено
                     </h3>
-                    <p className="text-xs text-[#777777]">
+                    <p className="text-xs text-[#7c7c86]">
                       Попробуйте изменить запрос или сбросить фильтры поиска.
                     </p>
                   </div>
@@ -1466,14 +1469,14 @@ export default function App() {
                       haptic.light();
                       handleResetFilters();
                     }}
-                    className="px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-[#dddddd] transition-colors cursor-pointer"
+                    className="px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-[#e5e5eb] transition-colors cursor-pointer"
                   >
                     Сбросить фильтры
                   </button>
                 </div>
               ) : (
                 <>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
                     {visibleProducts.map((product, idx) => (
                       <ProductCard
                         key={product.id}
@@ -1497,7 +1500,7 @@ export default function App() {
                             Math.min(filteredProducts.length, prev + CATALOG_PAGE_SIZE)
                           )
                         }
-                        className="px-6 py-2.5 rounded-full bg-[#111111] border border-[#262626] hover:border-white text-xs text-[#cccccc] hover:text-white transition-colors cursor-pointer"
+                        className="px-6 py-2.5 rounded-full bg-[#18181d] hover:bg-[#23232b] text-xs font-medium text-[#d4d4dc] hover:text-white transition-colors cursor-pointer"
                       >
                         Показать ещё ({filteredProducts.length - visibleCount})
                       </button>
@@ -1597,20 +1600,20 @@ export default function App() {
       {/* Quick Cart Toast */}
       {cartToast && !cartOpen && !checkoutOpen && (
         <div className="animate-toast-in fixed bottom-[86px] left-4 right-4 z-40 max-w-md mx-auto pointer-events-auto">
-          <div className="px-3.5 py-2.5 rounded-2xl bg-[#111113]/96 border border-[#2e2e32] card-specular shadow-2xl flex items-center justify-between gap-3 text-xs">
+          <div className="px-3.5 py-2.5 rounded-2xl bg-[#16161b]/96 backdrop-blur-xl shadow-2xl flex items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center shrink-0">
                 <Check className="w-3.5 h-3.5" />
               </div>
               <span className="text-white truncate">
                 Добавлено: <span className="font-medium">{cartToast.name}</span>{' '}
-                <span className="text-[#888888]">({cartToast.size})</span>
+                <span className="text-[#888894]">({cartToast.size})</span>
               </span>
             </div>
             <button
               type="button"
               onClick={handleOpenCart}
-              className="px-3 py-1.5 rounded-full bg-white text-black hover:bg-[#dddddd] text-[11px] font-semibold uppercase tracking-wider shrink-0 inline-flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 rounded-full bg-white text-black hover:bg-[#e5e5eb] text-[11px] font-semibold uppercase tracking-wider shrink-0 inline-flex items-center gap-1 cursor-pointer"
             >
               <ShoppingBag className="w-3 h-3" />
               <span>Корзина</span>

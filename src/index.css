@@ -3,10 +3,11 @@
 @layer base {
   :root {
     --bg-main: #000000;
-    --bg-card: #080808;
-    --border-hairline: #181818;
+    --bg-card: #121215;
+    --bg-surface: #18181d;
+    --border-hairline: #18181e;
     --text-primary: #ffffff;
-    --text-muted: #7c7c7c;
+    --text-muted: #7c7c85;
   }
 
   * {
@@ -271,17 +272,18 @@
   filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) grayscale(25%);
 }
 .scred-dark-map .leaflet-control-zoom {
-  border: 1px solid #2a2a2a !important;
+  border: none !important;
   border-radius: 12px !important;
   overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55) !important;
 }
 .scred-dark-map .leaflet-control-zoom a {
-  background: #0d0d0d !important;
+  background: #18181d !important;
   color: #ffffff !important;
-  border-color: #222222 !important;
+  border: none !important;
 }
 .scred-dark-map .leaflet-control-zoom a:hover {
-  background: #1c1c1c !important;
+  background: #24242b !important;
 }
 
 /* Prevent iOS WebView auto-zoom when focusing inputs < 16px */

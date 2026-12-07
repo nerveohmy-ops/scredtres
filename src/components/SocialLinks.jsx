@@ -79,17 +79,17 @@ export default function SocialLinks({ variant = 'pills' }) {
               e.preventDefault();
               handleOpen(url);
             }}
-            className="p-3 bg-[#09090b] border border-[#1c1c1f] hover:border-white/50 rounded-2xl flex items-center gap-2.5 text-xs text-[#aaaaaa] hover:text-white transition-all duration-200 active:scale-[0.97] card-specular cursor-pointer min-w-0"
+            className="p-3.5 bg-[#121215] hover:bg-[#18181d] rounded-2xl flex items-center gap-2.5 text-xs text-[#b4b4be] hover:text-white transition-all duration-200 active:scale-[0.97] cursor-pointer min-w-0"
           >
-            <div className="w-8 h-8 rounded-full bg-[#121215] border border-white/10 flex items-center justify-center shrink-0 text-white">
+            <div className="w-8 h-8 rounded-full bg-[#1c1c22] flex items-center justify-center shrink-0 text-white">
               <Icon className="w-3.5 h-3.5" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-1">
                 <p className="font-semibold text-[12px] text-white truncate">{label}</p>
-                <ExternalLink className="w-3 h-3 text-[#555555] shrink-0" />
+                <ExternalLink className="w-3 h-3 text-[#666670] shrink-0" />
               </div>
-              <p className="text-[10px] text-[#777777] truncate mt-0.5">{handle}</p>
+              <p className="text-[10px] text-[#7c7c86] truncate mt-0.5">{handle}</p>
             </div>
           </a>
         ))}
@@ -109,7 +109,7 @@ export default function SocialLinks({ variant = 'pills' }) {
             e.preventDefault();
             handleOpen(url);
           }}
-          className="px-3.5 py-1.5 rounded-full bg-[#080808] border border-[#1e1e20] hover:border-white/60 text-[11px] font-medium text-[#b5b5b5] hover:text-white inline-flex items-center gap-1.5 transition-all duration-200 active:scale-95 card-specular cursor-pointer"
+          className="px-3.5 py-2 rounded-full bg-[#16161b] hover:bg-[#222229] text-[11px] font-medium text-[#c4c4ce] hover:text-white inline-flex items-center gap-1.5 transition-all duration-200 active:scale-95 cursor-pointer"
         >
           <Icon className="w-3.5 h-3.5 text-white shrink-0" />
           <span>{label}</span>

@@ -44,13 +44,13 @@ export default function FavoritesView({
               haptic.medium();
               onGoToCatalog();
             }}
-            className="btn-sheen px-6 py-3 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#e5e5e5] transition-colors cursor-pointer shadow-md"
+            className="px-6 py-3 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#e5e5eb] transition-colors cursor-pointer"
           >
             В каталог
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           {favoriteProducts.map((product) => (
             <ProductCard
               key={product.id}

@@ -257,13 +257,21 @@ function validateSettingsPayload(raw) {
       : { value: DEFAULT_SETTINGS.chinaDeliveryNote };
   if (noteCheck.error) return noteCheck;
 
+  let bannerImages;
+  if (raw.bannerImages !== undefined) {
+    if (!Array.isArray(raw.bannerImages)) return { error: 'Invalid bannerImages' };
+    if (raw.bannerImages.length > 8) return { error: 'Too many banner images (max 8)' };
+    bannerImages = sanitizeImagesArray(raw.bannerImages, 8);
+  }
+
   return {
     value: {
       freeShippingThreshold: Math.round(freeShippingThreshold),
       standardShippingCost: Math.round(standardShippingCost),
       supportUsername,
       ownerUsername,
-      chinaDeliveryNote: noteCheck.value
+      chinaDeliveryNote: noteCheck.value,
+      ...(bannerImages !== undefined ? { bannerImages } : {})
     }
   };
 }
@@ -860,7 +868,14 @@ export default async function handler(req, res) {
         if (check.error) {
           return res.status(400).json({ ok: false, error: check.error });
         }
-        const nextSettings = check.value;
+        const existingSettings = check.value.bannerImages === undefined ? await readSettings(db) : null;
+        const nextSettings = {
+          ...check.value,
+          bannerImages:
+            check.value.bannerImages !== undefined
+              ? check.value.bannerImages
+              : existingSettings?.bannerImages || []
+        };
         await db.execute({
           sql: `INSERT INTO settings (key, value) VALUES ('main', ?)
                 ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
@@ -871,7 +886,10 @@ export default async function handler(req, res) {
           actor,
           action: 'save_settings',
           targetId: 'main',
-          details: nextSettings
+          details: {
+            ...nextSettings,
+            bannerImages: `${nextSettings.bannerImages.length} banner(s)`
+          }
         });
         return res.status(200).json({ ok: true, settings: nextSettings });
       }
@@ -990,10 +1008,14 @@ export default async function handler(req, res) {
           if (check.error) {
             return res.status(400).json({ ok: false, error: `Backup settings error: ${check.error}` });
           }
+          const importedSettings = {
+            ...check.value,
+            bannerImages: check.value.bannerImages !== undefined ? check.value.bannerImages : []
+          };
           statements.push({
             sql: `INSERT INTO settings (key, value) VALUES ('main', ?)
                   ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
-            args: [JSON.stringify(check.value)]
+            args: [JSON.stringify(importedSettings)]
           });
           counts.settingsUpdated = true;
         }

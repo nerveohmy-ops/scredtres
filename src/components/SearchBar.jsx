@@ -71,7 +71,7 @@ export default function SearchBar({
     >
       <div className="overflow-hidden">
         <div
-          className={`bg-[#070707]/95 backdrop-blur-md border-b border-[#1d1d22] shadow-[0_12px_30px_rgba(0,0,0,0.65)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`bg-[#0b0b0e]/96 backdrop-blur-xl shadow-[0_14px_34px_rgba(0,0,0,0.75)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isOpen ? 'translate-y-0' : '-translate-y-2'
           }`}
         >
@@ -79,7 +79,7 @@ export default function SearchBar({
             {/* Inline Search Input + Controls */}
             <div className="flex items-center gap-2">
               <form onSubmit={handleFormSubmit} className="relative flex-1 min-w-0">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#777777] pointer-events-none" />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7c7c86] pointer-events-none" />
                 <input
                   ref={inputRef}
                   type="search"
@@ -88,7 +88,7 @@ export default function SearchBar({
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
                   placeholder="Поиск: бренд, худи, обувь, рик овенс..."
-                  className="w-full bg-black border border-[#26262b] focus:border-white text-white text-xs pl-9 pr-9 py-2.5 rounded-full outline-none placeholder-[#5a5a62] transition-colors duration-200 [&::-webkit-search-cancel-button]:hidden"
+                  className="w-full bg-[#16161b] focus:bg-[#1d1d24] text-white text-xs pl-9 pr-9 py-2.5 rounded-full outline-none placeholder-[#63636e] transition-colors duration-200 [&::-webkit-search-cancel-button]:hidden"
                 />
                 <button
                   type="button"
@@ -99,7 +99,7 @@ export default function SearchBar({
                     inputRef.current?.focus({ preventScroll: true });
                   }}
                   aria-label="Очистить поиск"
-                  className={`absolute right-3 top-1/2 -translate-y-1/2 text-[#777777] hover:text-white transition-all duration-150 cursor-pointer ${
+                  className={`absolute right-3 top-1/2 -translate-y-1/2 text-[#7c7c86] hover:text-white transition-all duration-150 cursor-pointer ${
                     searchQuery ? 'opacity-100 scale-100' : 'opacity-0 scale-75 pointer-events-none'
                   }`}
                 >
@@ -117,10 +117,10 @@ export default function SearchBar({
                 }}
                 aria-label="Фильтр по цене"
                 aria-expanded={priceOpen}
-                className={`h-9 px-3 rounded-full border text-[11px] font-medium inline-flex items-center gap-1.5 shrink-0 transition-all duration-200 active:scale-95 cursor-pointer ${
+                className={`h-9 px-3.5 rounded-full text-[11px] font-medium inline-flex items-center gap-1.5 shrink-0 transition-all duration-200 active:scale-95 cursor-pointer ${
                   priceOpen || hasPriceFilter
-                    ? 'bg-white text-black border-white font-semibold'
-                    : 'bg-[#0b0b0d] border-[#242429] text-[#bbbbbb] hover:text-white hover:border-white/50'
+                    ? 'bg-white text-black font-semibold'
+                    : 'bg-[#18181d] hover:bg-[#222229] text-[#d0d0d8] hover:text-white'
                 }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -137,7 +137,7 @@ export default function SearchBar({
                   onClose?.();
                 }}
                 aria-label="Свернуть поиск"
-                className="h-9 w-9 rounded-full border border-[#242429] bg-[#0b0b0d] text-[#888888] hover:text-white hover:border-white flex items-center justify-center shrink-0 transition-all duration-200 active:scale-90 cursor-pointer"
+                className="h-9 w-9 rounded-full bg-[#18181d] hover:bg-[#222229] text-[#9999a4] hover:text-white flex items-center justify-center shrink-0 transition-all duration-200 active:scale-90 cursor-pointer"
               >
                 <ChevronUp className="w-4 h-4" />
               </button>
@@ -153,7 +153,7 @@ export default function SearchBar({
             >
               <div className="overflow-hidden">
                 <div className="flex items-center gap-2 pt-0.5 pb-0.5">
-                  <span className="text-[11px] text-[#777777] shrink-0">Цена ₽:</span>
+                  <span className="text-[11px] text-[#7c7c86] shrink-0">Цена ₽:</span>
                   <input
                     type="number"
                     min="0"
@@ -161,9 +161,9 @@ export default function SearchBar({
                     value={minPrice}
                     onChange={(e) => onMinPriceChange(e.target.value)}
                     placeholder="От"
-                    className="w-full max-w-[130px] bg-black border border-[#242429] focus:border-white text-white text-xs px-3 py-1.5 rounded-full outline-none placeholder-[#555555] transition-colors"
+                    className="w-full max-w-[130px] bg-[#16161b] focus:bg-[#1d1d24] text-white text-xs px-3 py-1.5 rounded-full outline-none placeholder-[#5e5e68] transition-colors"
                   />
-                  <span className="text-[#555555] text-xs">—</span>
+                  <span className="text-[#55555e] text-xs">—</span>
                   <input
                     type="number"
                     min="0"
@@ -171,7 +171,7 @@ export default function SearchBar({
                     value={maxPrice}
                     onChange={(e) => onMaxPriceChange(e.target.value)}
                     placeholder="До"
-                    className="w-full max-w-[130px] bg-black border border-[#242429] focus:border-white text-white text-xs px-3 py-1.5 rounded-full outline-none placeholder-[#555555] transition-colors"
+                    className="w-full max-w-[130px] bg-[#16161b] focus:bg-[#1d1d24] text-white text-xs px-3 py-1.5 rounded-full outline-none placeholder-[#5e5e68] transition-colors"
                   />
                   {hasPriceFilter && (
                     <button
@@ -183,7 +183,7 @@ export default function SearchBar({
                         onMaxPriceChange('');
                       }}
                       aria-label="Сбросить цену"
-                      className="text-[11px] text-[#888888] hover:text-white px-2 transition-colors cursor-pointer shrink-0"
+                      className="text-[11px] text-[#9999a4] hover:text-white px-2.5 py-1 rounded-full bg-[#18181d] transition-colors cursor-pointer shrink-0"
                     >
                       Сбросить
                     </button>
@@ -192,7 +192,7 @@ export default function SearchBar({
               </div>
             </div>
 
-            {/* Quick Suggestions OR Live Result Count Strip (stable min-height prevents vertical bounce) */}
+            {/* Quick Suggestions OR Live Result Count Strip */}
             <div className="min-h-[28px] flex items-center">
               {!trimmedQuery && !hasActiveFilters ? (
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full">
@@ -205,7 +205,7 @@ export default function SearchBar({
                         haptic.select();
                         onSearchChange(chip);
                       }}
-                      className="px-2.5 py-1 rounded-full bg-[#0e0e12] border border-[#222228] hover:border-white/60 text-[11px] text-[#bbbbbb] hover:text-white shrink-0 transition-all duration-150 active:scale-95 cursor-pointer"
+                      className="px-3 py-1 rounded-full bg-[#18181d] hover:bg-[#23232a] text-[11px] text-[#c8c8d2] hover:text-white shrink-0 transition-all duration-150 active:scale-95 cursor-pointer"
                     >
                       {chip}
                     </button>

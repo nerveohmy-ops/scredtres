@@ -376,10 +376,10 @@ export default function CheckoutModal({
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div className="fixed inset-0 touch-none bg-black/85 animate-backdrop-in" onClick={onClose} />
 
-      <div className="relative w-full max-w-lg bg-[#080808] border border-[#222224] card-specular rounded-t-2xl sm:rounded-2xl z-10 max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl animate-sheet-up">
+      <div className="relative w-full max-w-lg bg-[#0e0e12] rounded-t-3xl sm:rounded-3xl z-10 max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl animate-sheet-up">
         
         {/* Header */}
-        <div className="px-5 py-4 border-b border-[#141414] flex items-center justify-between bg-black">
+        <div className="px-5 py-4 border-b border-white/[0.06] flex items-center justify-between bg-[#0e0e12]">
           <span className="text-sm font-semibold tracking-wider text-white uppercase">
             Оформление заказа
           </span>
@@ -389,7 +389,7 @@ export default function CheckoutModal({
               onClose();
             }}
             aria-label="Закрыть оформление"
-            className="w-8 h-8 rounded-full border border-[#222222] flex items-center justify-center text-[#888888] hover:text-white transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#1b1b22] hover:bg-[#25252e] flex items-center justify-center text-[#9999a4] hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -399,7 +399,7 @@ export default function CheckoutModal({
         <div className="overflow-y-auto overscroll-contain flex-1 p-5 space-y-6">
           {orderComplete ? (
             <div className="text-center py-6 space-y-4">
-              <div className="w-12 h-12 rounded-full border border-white mx-auto flex items-center justify-center bg-white text-black shadow-lg">
+              <div className="w-12 h-12 rounded-full mx-auto flex items-center justify-center bg-white text-black shadow-lg">
                 <Check className="w-6 h-6" />
               </div>
 
@@ -407,12 +407,12 @@ export default function CheckoutModal({
                 <h3 className="text-xl font-semibold text-white">
                   Заказ принят
                 </h3>
-                <div className="text-xs text-[#888888]">
+                <div className="text-xs text-[#888894]">
                   Номер заказа: <span className="text-white font-medium">{orderComplete.orderId}</span>
                 </div>
               </div>
 
-              <p className="text-xs text-[#888888] max-w-sm mx-auto leading-relaxed">
+              <p className="text-xs text-[#888894] max-w-sm mx-auto leading-relaxed">
                 {orderComplete.delivery?.method === 'pickup_blg'
                   ? `Самовывоз в Благовещенске. Напишите владельцу (@${OWNER_HANDLE}) в Telegram, чтобы договориться о встрече и оплате.`
                   : hasPreOrderItems
@@ -421,7 +421,7 @@ export default function CheckoutModal({
               </p>
 
               {/* Formed Order Receipt Summary (including comment) */}
-              <div className="text-left p-4 bg-black border border-[#1f1f1f] rounded-2xl space-y-2.5 text-xs max-w-sm mx-auto">
+              <div className="text-left p-4 bg-[#15151a] rounded-2xl space-y-2.5 text-xs max-w-sm mx-auto">
                 <div className="space-y-1">
                   {(orderComplete.items || []).map((it, idx) => (
                     <div key={idx} className="flex justify-between gap-2 text-[11px]">
@@ -435,7 +435,7 @@ export default function CheckoutModal({
                   ))}
                 </div>
 
-                <div className="pt-2 border-t border-[#141414] space-y-1 text-[11px] text-[#999999]">
+                <div className="pt-2 border-t border-white/[0.06] space-y-1 text-[11px] text-[#9999a4]">
                   <div>
                     Доставка:{' '}
                     <span className="text-white">
@@ -453,7 +453,7 @@ export default function CheckoutModal({
                     </span>
                   </div>
                   <div className="flex justify-between text-xs pt-1">
-                    <span className="text-[#888888]">Итого:</span>
+                    <span className="text-[#888894]">Итого:</span>
                     <span className="font-bold text-white">
                       {formatPrice(orderComplete.pricing?.total)}
                     </span>
@@ -461,8 +461,8 @@ export default function CheckoutModal({
                 </div>
 
                 {orderComplete.comment && (
-                  <div className="p-2.5 bg-[#080808] border border-[#242424] rounded-xl space-y-1">
-                    <div className="text-[10px] uppercase tracking-wider text-[#777777]">
+                  <div className="p-2.5 bg-[#1c1c23] rounded-xl space-y-1">
+                    <div className="text-[10px] uppercase tracking-wider text-[#7c7c86]">
                       Комментарий к заказу
                     </div>
                     <p className="text-xs text-white whitespace-pre-line break-words">
@@ -486,7 +486,7 @@ export default function CheckoutModal({
                       `https://t.me/${contactHandle}?text=${encodeURIComponent(msg)}`
                     );
                   }}
-                  className="w-full py-3 rounded-full border border-[#333333] hover:border-white text-white text-xs font-medium tracking-wider uppercase transition-colors cursor-pointer"
+                  className="w-full py-3 rounded-full bg-[#1b1b22] hover:bg-[#25252e] text-white text-xs font-medium tracking-wider uppercase transition-colors cursor-pointer"
                 >
                   {orderComplete.delivery?.method === 'pickup_blg'
                     ? `Написать владельцу @${OWNER_HANDLE}`
@@ -499,7 +499,7 @@ export default function CheckoutModal({
                     haptic.medium();
                     onClose();
                   }}
-                  className="w-full py-3 rounded-full bg-white text-black text-xs font-semibold tracking-wider uppercase hover:bg-[#dddddd] transition-colors cursor-pointer shadow-md"
+                  className="w-full py-3 rounded-full bg-white text-black text-xs font-semibold tracking-wider uppercase hover:bg-[#e5e5eb] transition-colors cursor-pointer"
                 >
                   Вернуться в магазин
                 </button>
@@ -509,7 +509,7 @@ export default function CheckoutModal({
             <form onSubmit={handleSubmitOrder} className="space-y-5 text-xs">
               
               {isBrowserGuest && (
-                <div className="p-3 rounded-xl border border-[#333333] bg-[#111111] text-[#dddddd] flex items-start gap-2 text-xs">
+                <div className="p-3.5 rounded-2xl bg-[#16161c] text-[#dddddf] flex items-start gap-2 text-xs">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-white" />
                   <div className="space-y-1">
                     <p>
@@ -527,15 +527,15 @@ export default function CheckoutModal({
               )}
 
               {formError && (
-                <div className="p-3 rounded-xl border border-white bg-[#141414] text-white flex items-center gap-2 text-xs">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+                <div className="p-3.5 rounded-2xl bg-red-500/15 text-red-200 flex items-center gap-2 text-xs">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-red-300" />
                   <span>{formError}</span>
                 </div>
               )}
 
               {/* Delivery / Pickup method */}
               <div className="space-y-3">
-                <span className="text-[#888888] uppercase tracking-wider block font-medium">
+                <span className="text-[#888894] uppercase tracking-wider block font-medium">
                   Способ получения
                 </span>
 
@@ -551,14 +551,18 @@ export default function CheckoutModal({
                           setDeliveryMethod(dm.id);
                           setFormError('');
                         }}
-                        className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
+                        className={`p-3 rounded-2xl text-left transition-colors cursor-pointer ${
                           active
-                            ? 'border-white bg-[#141414] text-white'
-                            : 'border-[#222222] text-[#777777] hover:border-[#444444]'
+                            ? 'bg-white text-black'
+                            : 'bg-[#16161b] hover:bg-[#1e1e25] text-[#888894]'
                         }`}
                       >
-                        <div className="font-medium text-xs text-white">{dm.label}</div>
-                        <div className="text-[10px] text-[#777777] mt-0.5">{dm.description}</div>
+                        <div className={`font-semibold text-xs ${active ? 'text-black' : 'text-white'}`}>
+                          {dm.label}
+                        </div>
+                        <div className={`text-[10px] mt-0.5 ${active ? 'text-black/70' : 'text-[#7c7c86]'}`}>
+                          {dm.description}
+                        </div>
                       </button>
                     );
                   })}
@@ -566,14 +570,14 @@ export default function CheckoutModal({
               </div>
 
               {isPickupBlg ? (
-                <div className="p-4 rounded-2xl bg-black border border-[#242424] space-y-2">
+                <div className="p-4 rounded-2xl bg-[#15151a] space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold text-white">Самовывоз · Благовещенск</span>
                     <span className="px-2.5 py-0.5 rounded-full bg-white text-black text-[10px] font-semibold">
                       Доставка 0 ₽
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#999999] leading-relaxed">
+                  <p className="text-[11px] text-[#9999a4] leading-relaxed">
                     Никаких данных вводить не нужно. Вы можете сразу подтвердить заказ — время, место встречи и оплата обсуждаются лично с владельцем{' '}
                     <span className="text-white">@{OWNER_HANDLE}</span>.
                   </p>
@@ -581,14 +585,14 @@ export default function CheckoutModal({
               ) : (
                 <>
                   {/* Recipient */}
-                  <div className="space-y-3 pt-2 border-t border-[#141414]">
-                    <span className="text-[#888888] uppercase tracking-wider block font-medium">
+                  <div className="space-y-3 pt-2 border-t border-white/[0.06]">
+                    <span className="text-[#888894] uppercase tracking-wider block font-medium">
                       Получатель (ФИО для СДЭК)
                     </span>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       <div>
-                        <label className="block text-[11px] text-[#666666] mb-1">Фамилия *</label>
+                        <label className="block text-[11px] text-[#7c7c86] mb-1">Фамилия *</label>
                         <input
                           type="text"
                           required
@@ -596,12 +600,12 @@ export default function CheckoutModal({
                           value={lastName}
                           onChange={(e) => setLastName(e.target.value)}
                           placeholder="Иванов"
-                          className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
+                          className="w-full bg-[#17171d] focus:bg-[#1e1e25] text-white px-3.5 py-2.5 rounded-xl outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] text-[#666666] mb-1">Имя *</label>
+                        <label className="block text-[11px] text-[#7c7c86] mb-1">Имя *</label>
                         <input
                           type="text"
                           required
@@ -609,12 +613,12 @@ export default function CheckoutModal({
                           value={firstName}
                           onChange={(e) => setFirstName(e.target.value)}
                           placeholder="Иван"
-                          className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
+                          className="w-full bg-[#17171d] focus:bg-[#1e1e25] text-white px-3.5 py-2.5 rounded-xl outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] text-[#666666] mb-1">Отчество *</label>
+                        <label className="block text-[11px] text-[#7c7c86] mb-1">Отчество *</label>
                         <input
                           type="text"
                           required
@@ -622,14 +626,14 @@ export default function CheckoutModal({
                           value={middleName}
                           onChange={(e) => setMiddleName(e.target.value)}
                           placeholder="Иванович"
-                          className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
+                          className="w-full bg-[#17171d] focus:bg-[#1e1e25] text-white px-3.5 py-2.5 rounded-xl outline-none"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] text-[#666666] mb-1">Телефон *</label>
+                        <label className="block text-[11px] text-[#7c7c86] mb-1">Телефон *</label>
                         <input
                           type="tel"
                           inputMode="tel"
@@ -640,31 +644,31 @@ export default function CheckoutModal({
                           onChange={handlePhoneChange}
                           onPaste={handlePhonePaste}
                           placeholder="+7 (999) 000-00-00"
-                          className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
+                          className="w-full bg-[#17171d] focus:bg-[#1e1e25] text-white px-3.5 py-2.5 rounded-xl outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] text-[#666666] mb-1">Telegram логин</label>
+                        <label className="block text-[11px] text-[#7c7c86] mb-1">Telegram логин</label>
                         <input
                           type="text"
                           value={telegramUsername}
                           onChange={(e) => setTelegramUsername(e.target.value)}
                           placeholder="@username"
-                          className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
+                          className="w-full bg-[#17171d] focus:bg-[#1e1e25] text-white px-3.5 py-2.5 rounded-xl outline-none"
                         />
                       </div>
                     </div>
                   </div>
 
-                  {/* СДЭК address with interactive PVZ map + live autocomplete & verification */}
-                  <div className="space-y-3 pt-2 border-t border-[#141414]">
+                  {/* СДЭК address */}
+                  <div className="space-y-3 pt-2 border-t border-white/[0.06]">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[#888888] uppercase tracking-wider block font-medium">
+                      <span className="text-[#888894] uppercase tracking-wider block font-medium">
                         Адрес СДЭК
                       </span>
                       {cityVerified && addressVerified && /\d/.test(address) && (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-white bg-[#141414] border border-[#2a2a2a] px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-[10px] text-white bg-[#1b1b22] px-2.5 py-0.5 rounded-full">
                           <Check className="w-3 h-3 text-[#22c55e]" />
                           <span>{selectedPvzMeta ? 'ПВЗ выбран на карте' : 'Адрес подтверждён'}</span>
                         </span>
@@ -678,30 +682,30 @@ export default function CheckoutModal({
                         haptic.medium();
                         setPvzMapOpen(true);
                       }}
-                      className="w-full p-3 rounded-xl bg-[#111111] border border-[#2a2a2a] hover:border-white text-left flex items-center justify-between gap-3 transition-colors cursor-pointer group"
+                      className="w-full p-3.5 rounded-2xl bg-[#18181f] hover:bg-[#21212a] text-left flex items-center justify-between gap-3 transition-colors cursor-pointer group"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-full bg-black border border-[#262626] group-hover:border-[#22c55e] flex items-center justify-center shrink-0 transition-colors">
+                        <div className="w-8 h-8 rounded-full bg-[#22222b] flex items-center justify-center shrink-0 transition-colors">
                           <LocateFixed className="w-4 h-4 text-[#22c55e]" />
                         </div>
                         <div className="min-w-0">
                           <div className="text-xs font-semibold text-white">
                             {selectedPvzMeta ? 'Изменить ПВЗ СДЭК на карте' : 'Выбрать ПВЗ СДЭК на карте'}
                           </div>
-                          <div className="text-[10px] text-[#777777] truncate">
+                          <div className="text-[10px] text-[#7c7c86] truncate">
                             {selectedPvzMeta?.workTime
                               ? `График: ${selectedPvzMeta.workTime}`
                               : 'Все пункты выдачи рядом по геолокации или городу'}
                           </div>
                         </div>
                       </div>
-                      <MapPin className="w-4 h-4 text-[#888888] group-hover:text-white shrink-0" />
+                      <MapPin className="w-4 h-4 text-[#888894] group-hover:text-white shrink-0" />
                     </button>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {/* City with live suggestions */}
                       <div className="relative">
-                        <label className="flex items-center justify-between text-[11px] text-[#666666] mb-1">
+                        <label className="flex items-center justify-between text-[11px] text-[#7c7c86] mb-1">
                           <span>Город *</span>
                           {cityVerified && <Check className="w-3 h-3 text-white" />}
                         </label>
@@ -721,14 +725,14 @@ export default function CheckoutModal({
                               setSelectedPvzMeta(null);
                             }}
                             placeholder="Москва"
-                            className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none pr-8"
+                            className="w-full bg-[#17171d] focus:bg-[#1e1e25] text-white px-3.5 py-2.5 rounded-xl outline-none pr-8"
                           />
                           {cityLoading && (
-                            <Loader2 className="w-3.5 h-3.5 text-[#777777] animate-spin absolute right-2.5 top-1/2 -translate-y-1/2" />
+                            <Loader2 className="w-3.5 h-3.5 text-[#7c7c86] animate-spin absolute right-2.5 top-1/2 -translate-y-1/2" />
                           )}
                         </div>
                         {cityOpen && citySuggestions.length > 0 && (
-                          <div className="absolute left-0 right-0 mt-1 z-30 bg-[#0d0d0d] border border-[#2a2a2a] rounded-xl overflow-hidden shadow-2xl max-h-44 overflow-y-auto">
+                          <div className="absolute left-0 right-0 mt-1 z-30 bg-[#18181f] rounded-2xl overflow-hidden shadow-2xl max-h-44 overflow-y-auto p-1">
                             {citySuggestions.map((s) => (
                               <button
                                 key={s.label}
@@ -742,9 +746,9 @@ export default function CheckoutModal({
                                   setCityOpen(false);
                                   setFormError('');
                                 }}
-                                className="w-full px-3 py-2 text-left text-[11px] text-[#dddddd] hover:bg-[#1a1a1a] hover:text-white flex items-center gap-2 border-b border-[#181818] last:border-b-0 cursor-pointer"
+                                className="w-full px-3 py-2 text-left text-[11px] text-[#dddddf] hover:bg-[#23232c] hover:text-white rounded-xl flex items-center gap-2 cursor-pointer"
                               >
-                                <MapPin className="w-3 h-3 text-[#777777] shrink-0" />
+                                <MapPin className="w-3 h-3 text-[#7c7c86] shrink-0" />
                                 <span className="truncate">{s.label}</span>
                               </button>
                             ))}
@@ -754,7 +758,7 @@ export default function CheckoutModal({
 
                       {/* Street + house with live suggestions */}
                       <div className="sm:col-span-2 relative">
-                        <label className="flex items-center justify-between text-[11px] text-[#666666] mb-1">
+                        <label className="flex items-center justify-between text-[11px] text-[#7c7c86] mb-1">
                           <span>Адрес ПВЗ СДЭК *</span>
                           {addressVerified && <Check className="w-3 h-3 text-white" />}
                         </label>
@@ -773,14 +777,14 @@ export default function CheckoutModal({
                               setSelectedPvzMeta(null);
                             }}
                             placeholder="Начните вводить улицу и дом (ул. Тверская, 12)"
-                            className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none pr-8"
+                            className="w-full bg-[#17171d] focus:bg-[#1e1e25] text-white px-3.5 py-2.5 rounded-xl outline-none pr-8"
                           />
                           {addressLoading && (
-                            <Loader2 className="w-3.5 h-3.5 text-[#777777] animate-spin absolute right-2.5 top-1/2 -translate-y-1/2" />
+                            <Loader2 className="w-3.5 h-3.5 text-[#7c7c86] animate-spin absolute right-2.5 top-1/2 -translate-y-1/2" />
                           )}
                         </div>
                         {addressOpen && addressSuggestions.length > 0 && (
-                          <div className="absolute left-0 right-0 mt-1 z-30 bg-[#0d0d0d] border border-[#2a2a2a] rounded-xl overflow-hidden shadow-2xl max-h-48 overflow-y-auto">
+                          <div className="absolute left-0 right-0 mt-1 z-30 bg-[#18181f] rounded-2xl overflow-hidden shadow-2xl max-h-48 overflow-y-auto p-1">
                             {addressSuggestions.map((s) => (
                               <button
                                 key={s.label}
@@ -797,9 +801,9 @@ export default function CheckoutModal({
                                   setAddressOpen(false);
                                   setFormError('');
                                 }}
-                                className="w-full px-3 py-2 text-left text-[11px] text-[#dddddd] hover:bg-[#1a1a1a] hover:text-white flex items-center gap-2 border-b border-[#181818] last:border-b-0 cursor-pointer"
+                                className="w-full px-3 py-2 text-left text-[11px] text-[#dddddf] hover:bg-[#23232c] hover:text-white rounded-xl flex items-center gap-2 cursor-pointer"
                               >
-                                <MapPin className="w-3 h-3 text-[#777777] shrink-0" />
+                                <MapPin className="w-3 h-3 text-[#7c7c86] shrink-0" />
                                 <span className="truncate">{s.label}</span>
                               </button>
                             ))}
@@ -808,19 +812,19 @@ export default function CheckoutModal({
                       </div>
                     </div>
                     {address.trim().length > 0 && !/\d/.test(address) ? (
-                      <p className="text-[11px] text-[#e5e5e5] bg-[#141414] border border-[#2c2c2c] rounded-lg px-2.5 py-1.5">
+                      <p className="text-[11px] text-[#e5e5eb] bg-[#18181f] rounded-xl px-3 py-2">
                         Укажите номер дома для этого ПВЗ (например: {address.trim().replace(/,\s*$/, '')}, 12).
                       </p>
                     ) : (
-                      <p className="text-[10px] text-[#666666]">
+                      <p className="text-[10px] text-[#6e6e78]">
                         Выберите город и адрес на карте или из выпадающих подсказок — система проверяет наличие номера дома.
                       </p>
                     )}
                   </div>
 
-                  {/* Payment choice (without Telegram Stars) */}
-                  <div className="space-y-3 pt-2 border-t border-[#141414]">
-                    <span className="text-[#888888] uppercase tracking-wider block font-medium">
+                  {/* Payment choice */}
+                  <div className="space-y-3 pt-2 border-t border-white/[0.06]">
+                    <span className="text-[#888894] uppercase tracking-wider block font-medium">
                       Оплата
                     </span>
 
@@ -833,10 +837,10 @@ export default function CheckoutModal({
                             haptic.select();
                             setPaymentMethod(p.id);
                           }}
-                          className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
+                          className={`p-3 rounded-2xl text-left transition-colors cursor-pointer ${
                             paymentMethod === p.id
-                              ? 'border-white bg-[#141414] text-white font-medium'
-                              : 'border-[#222222] text-[#666666] hover:border-[#444444]'
+                              ? 'bg-white text-black font-semibold'
+                              : 'bg-[#16161b] hover:bg-[#1e1e25] text-[#9999a4] hover:text-white'
                           }`}
                         >
                           {p.label}
@@ -849,7 +853,7 @@ export default function CheckoutModal({
 
               {/* Comment */}
               <div>
-                <label className="block text-[11px] text-[#666666] mb-1">
+                <label className="block text-[11px] text-[#7c7c86] mb-1">
                   Комментарий к заказу (опционально)
                 </label>
                 <textarea
@@ -857,7 +861,7 @@ export default function CheckoutModal({
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Пожелания по заказу, размерам или встрече..."
-                  className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none resize-none"
+                  className="w-full bg-[#17171d] focus:bg-[#1e1e25] text-white px-3.5 py-2.5 rounded-xl outline-none resize-none"
                 />
               </div>
 
@@ -865,7 +869,7 @@ export default function CheckoutModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-sheen w-full py-3.5 rounded-full bg-white text-black hover:bg-[#e5e5e5] active:scale-[0.98] text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer disabled:opacity-50 shadow-[0_0_24px_rgba(255,255,255,0.12)]"
+                className="w-full py-3.5 rounded-full bg-white text-black hover:bg-[#e5e5eb] active:scale-[0.98] text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? 'Оформление...' : `Подтвердить заказ · ${formatPrice(effectiveTotal)}`}
               </button>

@@ -53,9 +53,9 @@ export default function ProfileView({
   return (
     <div className="max-w-3xl mx-auto px-3.5 sm:px-4 py-5 space-y-5 animate-fade-up">
       {/* User Identity Card */}
-      <div className="bg-[#09090b] border border-[#1e1e22] card-specular rounded-2xl overflow-hidden">
+      <div className="bg-[#121215] rounded-2xl overflow-hidden">
         <div className="p-4 flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-full bg-black border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-full bg-[#1c1c22] overflow-hidden flex items-center justify-center shrink-0">
             {tgUser.photo_url && !avatarFailed ? (
               <img
                 src={tgUser.photo_url}
@@ -73,14 +73,14 @@ export default function ProfileView({
               <h2 className="text-[15px] font-bold text-white tracking-tight truncate">
                 {tgUser.first_name} {tgUser.last_name || ''}
               </h2>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#151519] border border-white/12 text-[10px] font-medium text-[#e0e0e0] shrink-0">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#1c1c23] text-[10px] font-medium text-[#e4e4ec] shrink-0">
                 {compactRoleLabel}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#7c7c84] mt-1">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#7c7c86] mt-1">
               <span className="truncate">{tgUser.username ? `@${tgUser.username}` : 'Гость магазина'}</span>
               {Number(tgUser?.id) > 0 && (
-                <span className="text-[10px] font-mono text-[#62626a]">
+                <span className="text-[10px] font-mono text-[#62626c]">
                   · ID {tgUser.id}
                 </span>
               )}
@@ -89,14 +89,14 @@ export default function ProfileView({
         </div>
 
         {isStaff && (
-          <div className="px-3 pb-3 pt-2 border-t border-white/[0.06] bg-black/30">
+          <div className="px-3 pb-3 pt-1">
             <button
               type="button"
               onClick={() => {
                 haptic.light();
                 onOpenAdminPanel?.();
               }}
-              className="w-full py-2.5 px-4 rounded-xl bg-white text-black hover:bg-[#e5e5e5] active:scale-[0.98] text-xs font-semibold flex items-center justify-between transition-all cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-xl bg-white text-black hover:bg-[#e5e5eb] active:scale-[0.98] text-xs font-semibold flex items-center justify-between transition-all cursor-pointer"
             >
               <span className="flex items-center gap-2">
                 <Shield className="w-3.5 h-3.5" />
@@ -110,7 +110,7 @@ export default function ProfileView({
 
       {/* Support & Social Media */}
       <section className="space-y-2.5">
-        <h3 className="text-[11px] font-medium text-[#777777] uppercase tracking-wider px-0.5">
+        <h3 className="text-[11px] font-medium text-[#7c7c86] uppercase tracking-wider px-0.5">
           Связь и площадки
         </h3>
 
@@ -120,20 +120,20 @@ export default function ProfileView({
             haptic.medium();
             openTelegramLink(`https://t.me/${supportUsername}`);
           }}
-          className="w-full p-3.5 bg-[#09090b] border border-[#1c1c1f] hover:border-white/50 rounded-2xl card-specular flex items-center justify-between gap-3 text-xs text-[#aaaaaa] hover:text-white active:scale-[0.98] transition-all cursor-pointer"
+          className="w-full p-3.5 bg-[#121215] hover:bg-[#18181d] rounded-2xl flex items-center justify-between gap-3 text-xs text-[#b4b4be] hover:text-white active:scale-[0.98] transition-all cursor-pointer"
         >
           <div className="flex items-center gap-3 text-left min-w-0">
-            <div className="w-9 h-9 rounded-full bg-[#121215] border border-white/10 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-full bg-[#1c1c22] flex items-center justify-center shrink-0">
               <MessageCircle className="w-4 h-4 text-white" />
             </div>
             <div className="min-w-0">
               <p className="font-semibold text-white">Поддержка магазина</p>
-              <p className="text-[11px] text-[#777777] truncate mt-0.5">
+              <p className="text-[11px] text-[#7c7c86] truncate mt-0.5">
                 Заказы, размеры и доставка · @{supportUsername}
               </p>
             </div>
           </div>
-          <ExternalLink className="w-4 h-4 text-[#666666] shrink-0" />
+          <ExternalLink className="w-4 h-4 text-[#666670] shrink-0" />
         </button>
 
         <SocialLinks variant="grid" />
@@ -142,17 +142,17 @@ export default function ProfileView({
       {/* My Orders */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between px-0.5">
-          <h3 className="text-[11px] font-medium text-[#777777] uppercase tracking-wider flex items-center gap-1.5">
+          <h3 className="text-[11px] font-medium text-[#7c7c86] uppercase tracking-wider flex items-center gap-1.5">
             <Package className="w-3.5 h-3.5" />
             <span>История заказов</span>
           </h3>
-          <span className="px-2 py-0.5 rounded-full bg-[#111114] border border-white/10 text-[10px] font-mono text-[#aaaaaa]">
+          <span className="px-2 py-0.5 rounded-full bg-[#18181d] text-[10px] font-mono text-[#b0b0ba]">
             {orders.length}
           </span>
         </div>
 
         {orders.length === 0 ? (
-          <div className="py-5 px-4 text-center bg-[#09090b] border border-[#1a1a1d] rounded-2xl text-xs text-[#777777]">
+          <div className="py-5 px-4 text-center bg-[#121215] rounded-2xl text-xs text-[#7c7c86]">
             У вас пока нет оформленных заказов.
           </div>
         ) : (
@@ -160,11 +160,11 @@ export default function ProfileView({
             {orders.map((order) => (
               <div
                 key={order.orderId}
-                className="p-3.5 bg-[#09090b] border border-[#1c1c1f] card-specular rounded-2xl space-y-2.5"
+                className="p-3.5 bg-[#121215] rounded-2xl space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-white">{order.orderId}</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#121212] border border-[#242424] text-[#cccccc] text-[11px]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#1c1c23] text-[#d4d4dc] text-[11px]">
                     {getOrderStatusLabel(order.status)}
                   </span>
                 </div>
@@ -255,7 +255,7 @@ export default function ProfileView({
                   haptic.light();
                   onOpenAdminPanel?.();
                 }}
-                className="px-3 py-1 rounded-full border border-[#222222] hover:border-white text-[11px] text-[#aaaaaa] hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
+                className="px-3 py-1 rounded-full bg-[#18181d] hover:bg-[#24242b] text-[11px] text-[#c4c4ce] hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <Plus className="w-3 h-3" />
                 <span>Редактировать</span>
@@ -264,7 +264,7 @@ export default function ProfileView({
           </div>
 
           {infoItems.length === 0 ? (
-            <div className="p-5 bg-[#080808] border border-[#161616] rounded-2xl text-xs text-[#777777] text-center space-y-2">
+            <div className="p-5 bg-[#121215] rounded-2xl text-xs text-[#7c7c86] text-center space-y-2">
               <p>Информационные разделы пока не добавлены.</p>
               <button
                 type="button"
@@ -278,11 +278,11 @@ export default function ProfileView({
               </button>
             </div>
           ) : (
-            <div className="border border-[#1a1a1a] rounded-2xl overflow-hidden divide-y divide-[#1a1a1a]">
+            <div className="rounded-2xl bg-[#121215] overflow-hidden divide-y divide-white/[0.06]">
               {infoItems.map((item) => {
                 const isOpen = openInfoId === item.id;
                 return (
-                  <div key={item.id} className="bg-[#080808]">
+                  <div key={item.id}>
                     <button
                       type="button"
                       onClick={() => {
@@ -293,7 +293,7 @@ export default function ProfileView({
                     >
                       <span>{item.title}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#777777] shrink-0 transition-transform duration-200 ${
+                        className={`w-4 h-4 text-[#7c7c86] shrink-0 transition-transform duration-200 ${
                           isOpen ? 'rotate-180 text-white' : ''
                         }`}
                       />
@@ -304,7 +304,7 @@ export default function ProfileView({
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-4 pb-4 text-xs text-[#888888] leading-relaxed whitespace-pre-line">
+                        <div className="px-4 pb-4 text-xs text-[#90909a] leading-relaxed whitespace-pre-line">
                           {item.content}
                         </div>
                       </div>
@@ -319,8 +319,8 @@ export default function ProfileView({
 
       {/* Localhost-only Role Preview Switcher (hidden in Telegram / production) */}
       {isDevLocal && typeof onChangeDevRole === 'function' && (
-        <section className="p-4 bg-[#050505] border border-dashed border-[#222222] rounded-2xl space-y-2.5">
-          <div className="text-[11px] text-[#777777]">
+        <section className="p-4 bg-[#121215] rounded-2xl space-y-2.5">
+          <div className="text-[11px] text-[#7c7c86]">
             Локальный предпросмотр ролей (виден только на localhost)
           </div>
           <div className="flex flex-wrap gap-2">
@@ -338,10 +338,10 @@ export default function ProfileView({
                     haptic.select();
                     onChangeDevRole(opt.id);
                   }}
-                  className={`px-3 py-1.5 rounded-full text-xs border transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-xs transition-colors cursor-pointer ${
                     active
-                      ? 'bg-white text-black border-white font-semibold'
-                      : 'bg-black text-[#888888] border-[#222222] hover:border-white'
+                      ? 'bg-white text-black font-semibold'
+                      : 'bg-[#1c1c23] text-[#9c9ca6] hover:bg-[#262630] hover:text-white'
                   }`}
                 >
                   {opt.label}

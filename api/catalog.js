@@ -11,6 +11,7 @@ import {
   mapOrderRow,
   mapPromoRow,
   mapAccountingRow,
+  sanitizeImagesArray,
   safeJsonParse,
   bumpCatalogVersion,
   bumpStaffVersion
@@ -213,7 +214,8 @@ export default async function handler(req, res) {
       chinaDeliveryNote:
         typeof safeStored.chinaDeliveryNote === 'string'
           ? safeStored.chinaDeliveryNote
-          : DEFAULT_SETTINGS.chinaDeliveryNote
+          : DEFAULT_SETTINGS.chinaDeliveryNote,
+      bannerImages: sanitizeImagesArray(safeStored.bannerImages, 8)
     };
 
     const myOrdersRes = hasMyOrders ? results[idx++] : null;

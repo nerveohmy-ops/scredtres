@@ -279,9 +279,9 @@ export default function CdekPvzMapModal({
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-0 sm:p-4 bg-black/90">
       <div className="fixed inset-0 touch-none" onClick={onClose} />
 
-      <div className="relative w-full h-full sm:h-[88vh] sm:max-w-2xl bg-[#080808] sm:border sm:border-[#222222] sm:rounded-2xl z-10 flex flex-col overflow-hidden shadow-2xl">
+      <div className="relative w-full h-full sm:h-[88vh] sm:max-w-2xl bg-[#0e0e12] sm:rounded-3xl z-10 flex flex-col overflow-hidden shadow-2xl">
         {/* Header */}
-        <div className="px-4 py-3 border-b border-[#181818] bg-black flex items-center justify-between gap-2 shrink-0">
+        <div className="px-4 py-3 border-b border-white/[0.06] bg-[#0e0e12] flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <MapPin className="w-4 h-4 text-[#22c55e] shrink-0" />
             <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-white truncate">
@@ -295,29 +295,29 @@ export default function CdekPvzMapModal({
               onClose();
             }}
             aria-label="Закрыть карту"
-            className="w-8 h-8 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#888888] hover:text-white cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-[#1b1b22] hover:bg-[#25252e] flex items-center justify-center text-[#9999a4] hover:text-white cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Search & Geolocation Toolbar */}
-        <div className="p-3 border-b border-[#181818] bg-[#060606] space-y-2 shrink-0">
+        <div className="p-3 border-b border-white/[0.06] bg-[#121216] space-y-2 shrink-0">
           <form onSubmit={handleCitySearch} className="flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="w-3.5 h-3.5 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#6e6e78] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={cityInput}
                 onChange={(e) => setCityInput(e.target.value)}
                 placeholder="Введите город (напр. Москва)"
-                className="w-full bg-black border border-[#222222] focus:border-white text-white text-xs pl-8 pr-3 py-2 rounded-full outline-none"
+                className="w-full bg-[#1b1b22] focus:bg-[#22222b] text-white text-xs pl-8 pr-3 py-2 rounded-full outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
+              className="px-4 py-2 rounded-full bg-white text-black hover:bg-[#e5e5eb] text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
             >
               Найти
             </button>
@@ -328,7 +328,7 @@ export default function CdekPvzMapModal({
               type="button"
               onClick={handleLocateMe}
               disabled={locating}
-              className="px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#2a2a2a] hover:border-white text-[11px] font-medium text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+              className="px-3.5 py-1.5 rounded-full bg-[#1c1c23] hover:bg-[#25252e] text-[11px] font-medium text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
               {locating ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-[#22c55e]" />
@@ -338,7 +338,7 @@ export default function CdekPvzMapModal({
               <span>{locating ? 'Определяем...' : 'Моя геолокация'}</span>
             </button>
 
-            <div className="flex items-center gap-1 bg-black border border-[#222222] rounded-full p-0.5 text-[11px]">
+            <div className="flex items-center gap-1 bg-[#18181e] rounded-full p-0.5 text-[11px]">
               <button
                 type="button"
                 onClick={() => {
@@ -442,10 +442,10 @@ export default function CdekPvzMapModal({
                         haptic.select();
                         setSelectedPvz(pvz);
                       }}
-                      className={`w-full p-3.5 rounded-xl border text-left transition-colors cursor-pointer space-y-1 ${
+                      className={`w-full p-3.5 rounded-2xl text-left transition-colors cursor-pointer space-y-1 ${
                         active
-                          ? 'bg-[#141414] border-white'
-                          : 'bg-[#080808] border-[#1a1a1a] hover:border-[#333333]'
+                          ? 'bg-[#22222b] ring-1 ring-white/40'
+                          : 'bg-[#15151a] hover:bg-[#1c1c23]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -458,11 +458,11 @@ export default function CdekPvzMapModal({
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#888888]">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#888894]">
                         <span>{pvz.city}</span>
-                        {pvz.code && <span className="font-mono text-[#aaaaaa]">#{pvz.code}</span>}
+                        {pvz.code && <span className="font-mono text-[#b0b0ba]">#{pvz.code}</span>}
                         {!pvz.hasHouse && (
-                          <span className="text-[10px] text-[#aaaaaa] border border-[#2a2a2a] rounded-full px-1.5 py-0.5">
+                          <span className="text-[10px] text-[#b0b0ba] bg-[#1e1e26] rounded-full px-2 py-0.5">
                             Дом уточнится при выборе
                           </span>
                         )}

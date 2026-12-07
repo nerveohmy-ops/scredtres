@@ -387,7 +387,7 @@ export default function AccountingTab({
   return (
     <div className="space-y-4 text-xs animate-fade-up">
       {/* Financial Summary Dashboard */}
-      <div className="p-4 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-3.5">
+      <div className="p-4 rounded-2xl bg-[#121215] space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-xl bg-white text-black flex items-center justify-center shrink-0">
@@ -397,7 +397,7 @@ export default function AccountingTab({
               <div className="text-xs sm:text-sm font-semibold text-white truncate">
                 Учёт выкупа и прибыли
               </div>
-              <div className="text-[10.5px] text-[#77777e] truncate">
+              <div className="text-[10.5px] text-[#7c7c86] truncate">
                 Сделок: {summary.overall.activeCount}
                 {summary.overall.cancelledCount > 0
                   ? ` · отменённых: ${summary.overall.cancelledCount}`
@@ -410,7 +410,7 @@ export default function AccountingTab({
             <button
               type="button"
               onClick={openNewManualForm}
-              className="btn-sheen px-3.5 py-2 rounded-full bg-white text-black hover:bg-[#e5e5e5] active:scale-95 text-[11px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-all cursor-pointer"
+              className="px-3.5 py-2 rounded-full bg-white text-black hover:bg-[#e5e5eb] active:scale-95 text-[11px] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-all cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Ручной заказ</span>
@@ -420,12 +420,12 @@ export default function AccountingTab({
 
         {/* Main KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div className="p-3.5 rounded-xl bg-black border border-[#1a1a20] flex sm:flex-col items-center sm:items-start justify-between gap-1">
+          <div className="p-3.5 rounded-xl bg-[#19191f] flex sm:flex-col items-center sm:items-start justify-between gap-1">
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">
+              <div className="text-[10px] uppercase tracking-wider text-[#7c7c86]">
                 Чистая прибыль
               </div>
-              <div className="text-[10px] text-[#5c5c64] hidden sm:block mt-0.5">
+              <div className="text-[10px] text-[#646470] hidden sm:block mt-0.5">
                 После себест. и доставки КНР
               </div>
             </div>
@@ -444,9 +444,9 @@ export default function AccountingTab({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-black border border-[#1a1a20] flex sm:flex-col items-center sm:items-start justify-between gap-1">
+          <div className="p-3.5 rounded-xl bg-[#19191f] flex sm:flex-col items-center sm:items-start justify-between gap-1">
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">
+              <div className="text-[10px] uppercase tracking-wider text-[#7c7c86]">
                 Оплата клиентов
               </div>
               {summary.overall.pendingClientPaid > 0 && (
@@ -460,12 +460,12 @@ export default function AccountingTab({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-black border border-[#1a1a20] flex sm:flex-col items-center sm:items-start justify-between gap-1">
+          <div className="p-3.5 rounded-xl bg-[#19191f] flex sm:flex-col items-center sm:items-start justify-between gap-1">
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">
+              <div className="text-[10px] uppercase tracking-wider text-[#7c7c86]">
                 Себестоимость
               </div>
-              <div className="text-[10px] text-[#66666e] mt-0.5 tabular-nums">
+              <div className="text-[10px] text-[#6e6e78] mt-0.5 tabular-nums">
                 {summary.overall.yuan} ¥ в заполненных
               </div>
             </div>
@@ -477,7 +477,7 @@ export default function AccountingTab({
 
         {/* Separated Buyout Modes */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div className="p-3 rounded-xl bg-black border border-[#19191f] space-y-2">
+          <div className="p-3 rounded-xl bg-[#19191f] space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-semibold text-white">
                 С учётом доставки ({summary.withDelivery.count})
@@ -496,7 +496,7 @@ export default function AccountingTab({
                   : formatPrice(summary.withDelivery.profit)}
               </span>
             </div>
-            <div className="flex items-center justify-between text-[10.5px] text-[#808088] pt-1 border-t border-[#141418]">
+            <div className="flex items-center justify-between text-[10.5px] text-[#84848e] pt-1 border-t border-white/[0.06]">
               <span>
                 Доставка КНР:{' '}
                 <span className="text-white tabular-nums">
@@ -512,7 +512,7 @@ export default function AccountingTab({
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-black border border-[#19191f] space-y-2">
+          <div className="p-3 rounded-xl bg-[#19191f] space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-semibold text-white">
                 Без учёта доставки ({summary.withoutDelivery.count})
@@ -531,7 +531,7 @@ export default function AccountingTab({
                   : formatPrice(summary.withoutDelivery.profit)}
               </span>
             </div>
-            <div className="flex items-center justify-between text-[10.5px] text-[#808088] pt-1 border-t border-[#141418]">
+            <div className="flex items-center justify-between text-[10.5px] text-[#84848e] pt-1 border-t border-white/[0.06]">
               <span>Отдельная доставка:</span>
               <span className="tabular-nums">
                 <span className="text-white">Опл.: {summary.withoutDelivery.paidCount}</span>
@@ -561,14 +561,14 @@ export default function AccountingTab({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Поиск по товару, @username, клиенту, номеру SCRED-..."
-                className="w-full bg-[#0a0a0c] border border-[#1f1f25] focus:border-white text-white text-xs pl-9 pr-9 py-2.5 rounded-full outline-none placeholder-[#55555e] transition-colors [&::-webkit-search-cancel-button]:hidden"
+                className="w-full bg-[#15151a] focus:bg-[#1b1b22] text-white text-xs pl-9 pr-9 py-2.5 rounded-full outline-none placeholder-[#5e5e68] transition-colors [&::-webkit-search-cancel-button]:hidden"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Очистить поиск учёта"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#66666e] hover:text-white cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666670] hover:text-white cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -585,10 +585,10 @@ export default function AccountingTab({
                   haptic.select();
                   setStatusFilter((prev) => (prev === 'needs_setup' ? 'all' : 'needs_setup'));
                 }}
-                className={`px-3 py-1.5 rounded-full text-[11px] border shrink-0 cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-[11px] shrink-0 cursor-pointer transition-colors ${
                   statusFilter === 'needs_setup'
-                    ? 'bg-amber-400 text-black font-semibold border-amber-400'
-                    : 'bg-amber-500/10 text-amber-300 border-amber-500/35 hover:border-amber-400'
+                    ? 'bg-amber-400 text-black font-semibold'
+                    : 'bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
                 }`}
               >
                 Заполнить ¥ ({summary.overall.needsSetupCount})
@@ -604,10 +604,10 @@ export default function AccountingTab({
                     prev === 'delivery_unpaid' ? 'all' : 'delivery_unpaid'
                   );
                 }}
-                className={`px-3 py-1.5 rounded-full text-[11px] border shrink-0 cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-[11px] shrink-0 cursor-pointer transition-colors ${
                   statusFilter === 'delivery_unpaid'
-                    ? 'bg-white text-black font-semibold border-white'
-                    : 'bg-[#0a0a0c] text-[#cccccc] border-[#26262e] hover:border-white'
+                    ? 'bg-white text-black font-semibold'
+                    : 'bg-[#18181d] hover:bg-[#22222a] text-[#d4d4dc]'
                 }`}
               >
                 Доставка не опл. ({summary.withoutDelivery.unpaidCount})
@@ -626,10 +626,10 @@ export default function AccountingTab({
                   haptic.select();
                   setSourceFilter(f.id);
                 }}
-                className={`px-3 py-1.5 rounded-full text-[11px] border shrink-0 cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-[11px] shrink-0 cursor-pointer transition-colors ${
                   sourceFilter === f.id
-                    ? 'bg-white text-black font-semibold border-white'
-                    : 'bg-[#0a0a0c] text-[#88888f] border-[#202026] hover:text-white'
+                    ? 'bg-white text-black font-semibold'
+                    : 'bg-[#18181d] hover:bg-[#22222a] text-[#9898a2] hover:text-white'
                 }`}
               >
                 {f.label}
@@ -648,10 +648,10 @@ export default function AccountingTab({
                   haptic.select();
                   setBuyoutFilter(f.id);
                 }}
-                className={`px-3 py-1.5 rounded-full text-[11px] border shrink-0 cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-[11px] shrink-0 cursor-pointer transition-colors ${
                   buyoutFilter === f.id
-                    ? 'bg-[#1a1a22] text-white font-semibold border-white/45'
-                    : 'bg-[#0a0a0c] text-[#88888f] border-[#202026] hover:text-white'
+                    ? 'bg-[#2a2a34] text-white font-semibold'
+                    : 'bg-[#18181d] hover:bg-[#22222a] text-[#9898a2] hover:text-white'
                 }`}
               >
                 {f.label}
@@ -662,7 +662,7 @@ export default function AccountingTab({
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="animate-fade-up p-4 rounded-2xl bg-[#0a0a0c] border border-[#222229] card-specular space-y-3.5"
+          className="animate-fade-up p-4 rounded-2xl bg-[#121215] space-y-3.5"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
@@ -673,14 +673,14 @@ export default function AccountingTab({
                     : 'Редактировать ручной заказ'
                   : 'Новый ручной заказ'}
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-[#141419] border border-[#26262e] text-[10px] text-[#aaaaaa] shrink-0">
+              <span className="px-2 py-0.5 rounded-full bg-[#1d1d24] text-[10px] text-[#b4b4c0] shrink-0">
                 {formSource === 'from_bot' ? 'Из бота' : 'Вручную'}
               </span>
             </div>
             <button
               type="button"
               onClick={() => setEditingEntry(null)}
-              className="w-8 h-8 rounded-full border border-[#222228] flex items-center justify-center text-[#888888] hover:text-white cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-full bg-[#1c1c23] hover:bg-[#25252e] flex items-center justify-center text-[#9999a4] hover:text-white cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -736,7 +736,7 @@ export default function AccountingTab({
 
           {/* Buyout Type Switcher */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] text-[#77777e]">Вид выкупа *</label>
+            <label className="block text-[11px] text-[#7c7c86]">Вид выкупа *</label>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -744,16 +744,16 @@ export default function AccountingTab({
                   haptic.select();
                   setBuyoutType('with_delivery');
                 }}
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`p-2.5 rounded-xl text-left transition-all cursor-pointer ${
                   buyoutType === 'with_delivery'
-                    ? 'bg-white text-black border-white font-semibold'
-                    : 'bg-black text-[#aaaaaa] border-[#222228] hover:border-[#44444d]'
+                    ? 'bg-white text-black font-semibold'
+                    : 'bg-[#1a1a21] hover:bg-[#22222a] text-[#b4b4c0]'
                 }`}
               >
                 <div className="text-xs">С учётом доставки</div>
                 <div
                   className={`text-[10px] mt-0.5 ${
-                    buyoutType === 'with_delivery' ? 'text-black/70' : 'text-[#66666d]'
+                    buyoutType === 'with_delivery' ? 'text-black/70' : 'text-[#7c7c86]'
                   }`}
                 >
                   Доставка КНР входит в себестоимость
@@ -766,16 +766,16 @@ export default function AccountingTab({
                   haptic.select();
                   setBuyoutType('without_delivery');
                 }}
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`p-2.5 rounded-xl text-left transition-all cursor-pointer ${
                   buyoutType === 'without_delivery'
-                    ? 'bg-white text-black border-white font-semibold'
-                    : 'bg-black text-[#aaaaaa] border-[#222228] hover:border-[#44444d]'
+                    ? 'bg-white text-black font-semibold'
+                    : 'bg-[#1a1a21] hover:bg-[#22222a] text-[#b4b4c0]'
                 }`}
               >
                 <div className="text-xs">Без учёта доставки</div>
                 <div
                   className={`text-[10px] mt-0.5 ${
-                    buyoutType === 'without_delivery' ? 'text-black/70' : 'text-[#66666d]'
+                    buyoutType === 'without_delivery' ? 'text-black/70' : 'text-[#7c7c86]'
                   }`}
                 >
                   Доставка отдельно (только статус)
@@ -946,14 +946,14 @@ export default function AccountingTab({
             <button
               type="button"
               onClick={() => setEditingEntry(null)}
-              className="px-4 py-2.5 rounded-full border border-[#24242b] text-[#aaaaaa] hover:text-white cursor-pointer"
+              className="px-4 py-2.5 rounded-full bg-[#1c1c23] hover:bg-[#25252e] text-[#cccccc] hover:text-white cursor-pointer"
             >
               Отмена
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="btn-sheen flex-1 py-2.5 rounded-full bg-white text-black hover:bg-[#e5e5e5] font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+              className="flex-1 py-2.5 rounded-full bg-white text-black hover:bg-[#e5e5eb] font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
             >
               {isSaving ? 'Сохранение...' : 'Сохранить'}
             </button>
@@ -963,7 +963,7 @@ export default function AccountingTab({
 
       {/* Entries List */}
       {filteredEntries.length === 0 ? (
-        <div className="p-8 text-center border border-[#18181d] bg-[#070709] rounded-2xl text-[#66666e] space-y-2.5">
+        <div className="p-8 text-center bg-[#121215] rounded-2xl text-[#7c7c86] space-y-2.5">
           <p>
             {entries.length === 0
               ? 'Записей учёта пока нет. Новые заказы из бота появятся здесь автоматически, либо добавьте ручной заказ.'
@@ -978,7 +978,7 @@ export default function AccountingTab({
                 setBuyoutFilter('all');
                 setStatusFilter('all');
               }}
-              className="px-4 py-1.5 rounded-full border border-[#2c2c34] hover:border-white text-white text-[11px] cursor-pointer"
+              className="px-4 py-1.5 rounded-full bg-[#1c1c23] hover:bg-[#25252e] text-white text-[11px] cursor-pointer"
             >
               Сбросить фильтры
             </button>
@@ -997,12 +997,12 @@ export default function AccountingTab({
             return (
               <div
                 key={entry.id}
-                className={`p-3.5 rounded-2xl bg-[#0a0a0c] border card-specular space-y-3 transition-colors ${
+                className={`p-3.5 rounded-2xl bg-[#121215] space-y-3 transition-colors ${
                   isCancelled
-                    ? 'border-[#18181d] opacity-60'
+                    ? 'opacity-60'
                     : calc.needsSetup
-                    ? 'border-amber-500/40'
-                    : 'border-[#1b1b21] hover:border-[#2a2a33]'
+                    ? 'ring-1 ring-amber-400/35'
+                    : ''
                 }`}
               >
                 {/* Card Header */}
@@ -1010,10 +1010,10 @@ export default function AccountingTab({
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] border ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] ${
                           calc.source === 'from_bot'
-                            ? 'bg-white text-black border-white font-semibold'
-                            : 'bg-[#141419] text-[#cccccc] border-[#282830]'
+                            ? 'bg-white text-black font-semibold'
+                            : 'bg-[#1c1c23] text-[#d4d4dc]'
                         }`}
                       >
                         {calc.source === 'from_bot' ? (
@@ -1024,18 +1024,18 @@ export default function AccountingTab({
                         <span>{calc.source === 'from_bot' ? 'Через бота' : 'Вручную'}</span>
                       </span>
 
-                      <span className="px-2.5 py-0.5 rounded-full bg-black border border-[#24242b] text-[10px] text-[#aaaaaa]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#1a1a21] text-[10px] text-[#b4b4c0]">
                         {calc.buyoutType === 'with_delivery' ? 'С доставкой' : 'Без доставки'}
                       </span>
 
                       {calc.needsSetup && !isCancelled && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-medium">
+                        <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-medium">
                           Ждёт ¥ и курс
                         </span>
                       )}
 
                       {isCancelled && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-red-500/15 border border-red-500/40 text-red-300 text-[10px]">
+                        <span className="px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-300 text-[10px]">
                           Отменён
                         </span>
                       )}
@@ -1046,7 +1046,7 @@ export default function AccountingTab({
                     </div>
 
                     {entry.itemDetails && (
-                      <div className="text-[11px] text-[#808088] leading-snug">
+                      <div className="text-[11px] text-[#84848e] leading-snug">
                         {entry.itemDetails}
                       </div>
                     )}
@@ -1057,7 +1057,7 @@ export default function AccountingTab({
                       type="button"
                       onClick={() => openEditForm(entry)}
                       aria-label="Редактировать"
-                      className="w-7 h-7 rounded-full border border-[#222228] bg-[#0e0e12] hover:border-white flex items-center justify-center text-[#aaaaaa] hover:text-white active:scale-90 transition-all cursor-pointer"
+                      className="w-7 h-7 rounded-full bg-[#1c1c23] hover:bg-[#25252e] flex items-center justify-center text-[#b4b4c0] hover:text-white active:scale-90 transition-all cursor-pointer"
                     >
                       <Pencil className="w-3 h-3" />
                     </button>
@@ -1075,7 +1075,7 @@ export default function AccountingTab({
                           haptic.light();
                           openTelegramLink(`https://t.me/${customer.handle}`);
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/25 hover:bg-white hover:text-black hover:border-white text-white font-medium active:scale-95 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1e1e26] hover:bg-white hover:text-black text-white font-medium active:scale-95 transition-all cursor-pointer"
                       >
                         <User className="w-3 h-3 shrink-0" />
                         <span>@{customer.handle}</span>
@@ -1088,13 +1088,13 @@ export default function AccountingTab({
                     )}
 
                     {entry.orderId && (
-                      <span className="px-2 py-0.5 rounded-md bg-black border border-[#202026] text-[10px] font-mono text-[#888890]">
+                      <span className="px-2 py-0.5 rounded-md bg-[#191920] text-[10px] font-mono text-[#9494a0]">
                         {entry.orderId}
                       </span>
                     )}
 
                     {entry.createdAt && (
-                      <span className="text-[10.5px] text-[#66666e] ml-auto">
+                      <span className="text-[10.5px] text-[#6e6e78] ml-auto">
                         {new Date(entry.createdAt).toLocaleDateString('ru-RU')}
                       </span>
                     )}
@@ -1103,8 +1103,8 @@ export default function AccountingTab({
 
                 {/* Financial Footer */}
                 {calc.needsSetup ? (
-                  <div className="p-2.5 rounded-xl bg-black border border-[#1d1d24] flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <span className="text-[#888890]">
+                  <div className="p-2.5 rounded-xl bg-[#18181f] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span className="text-[#9494a0]">
                       Оплата клиента:{' '}
                       <span className="text-white font-semibold tabular-nums">
                         {formatPrice(calc.clientPaid)}
@@ -1113,44 +1113,44 @@ export default function AccountingTab({
                     <button
                       type="button"
                       onClick={() => openEditForm(entry)}
-                      className="px-3.5 py-1.5 rounded-full bg-white text-black font-semibold text-[11px] cursor-pointer hover:bg-[#e5e5e5] active:scale-95 transition-all"
+                      className="px-3.5 py-1.5 rounded-full bg-white text-black font-semibold text-[11px] cursor-pointer hover:bg-[#e5e5eb] active:scale-95 transition-all"
                     >
                       Заполнить ¥ и курс
                     </button>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-2.5 rounded-xl bg-black border border-[#17171d] text-[11px]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-2.5 rounded-xl bg-[#18181f] text-[11px]">
                     <div>
-                      <div className="text-[10px] text-[#66666e]">Себестоимость</div>
+                      <div className="text-[10px] text-[#7c7c86]">Себестоимость</div>
                       <div className="text-white font-semibold tabular-nums mt-0.5">
                         {formatPrice(calc.costRub)}
                       </div>
-                      <div className="text-[10px] text-[#5e5e66] tabular-nums">
+                      <div className="text-[10px] text-[#6a6a74] tabular-nums">
                         {calc.yuanPrice} ¥ × {calc.yuanRate}
                       </div>
                     </div>
 
                     {calc.buyoutType === 'with_delivery' ? (
                       <div>
-                        <div className="text-[10px] text-[#66666e]">Полная стоимость</div>
+                        <div className="text-[10px] text-[#7c7c86]">Полная стоимость</div>
                         <div className="text-white font-semibold tabular-nums mt-0.5">
                           {formatPrice(calc.fullCost)}
                         </div>
-                        <div className="text-[10px] text-[#5e5e66] tabular-nums">
+                        <div className="text-[10px] text-[#6a6a74] tabular-nums">
                           дост. {formatPrice(calc.deliveryCost)}
                         </div>
                       </div>
                     ) : (
                       <div>
-                        <div className="text-[10px] text-[#66666e]">Отд. доставка</div>
+                        <div className="text-[10px] text-[#7c7c86]">Отд. доставка</div>
                         <button
                           type="button"
                           disabled={togglingId === entry.id}
                           onClick={() => handleToggleDeliveryPaid(entry)}
-                          className={`mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] border cursor-pointer transition-all active:scale-95 disabled:opacity-50 ${
+                          className={`mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] cursor-pointer transition-all active:scale-95 disabled:opacity-50 ${
                             calc.deliveryPaid
-                              ? 'bg-white text-black border-white font-semibold'
-                              : 'bg-[#121216] text-amber-300 border-amber-500/40 hover:border-amber-400'
+                              ? 'bg-white text-black font-semibold'
+                              : 'bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
                           }`}
                         >
                           {calc.deliveryPaid ? (

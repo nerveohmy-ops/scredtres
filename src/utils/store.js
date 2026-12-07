@@ -17,7 +17,8 @@ export const DEFAULT_SETTINGS = {
   standardShippingCost: 490,
   supportUsername: 'dybriansik',
   ownerUsername: 'dybriansik',
-  chinaDeliveryNote: 'Одежда и обувь в наличии и под заказ из Китая'
+  chinaDeliveryNote: 'Одежда и обувь в наличии и под заказ из Китая',
+  bannerImages: []
 };
 
 export const loadJson = (key, fallback) => {

@@ -13,12 +13,12 @@ function BottomNav({
   const isStaff = role === ROLES.ADMIN || role === ROLES.SUPPORT;
 
   const tabs = [
-    { id: 'catalog', label: 'Каталог', shortLabel: 'Каталог', icon: LayoutGrid },
-    { id: 'favorites', label: 'Избранное', shortLabel: 'Избр.', icon: Heart, hasBadge: favoritesCount > 0 },
-    { id: 'cart', label: 'Корзина', shortLabel: 'Корзина', icon: ShoppingBag, badgeText: cartCount > 0 ? `${cartCount}` : null },
-    { id: 'reviews', label: 'Отзывы', shortLabel: 'Отзывы', icon: MessageSquareText },
-    { id: 'profile', label: 'Профиль', shortLabel: 'Профиль', icon: User },
-    ...(isStaff ? [{ id: 'admin', label: role === ROLES.ADMIN ? 'Админ' : 'Панель', shortLabel: role === ROLES.ADMIN ? 'Админ' : 'Панель', icon: Shield }] : [])
+    { id: 'catalog', label: 'Каталог', icon: LayoutGrid },
+    { id: 'favorites', label: 'Избранное', icon: Heart, hasBadge: favoritesCount > 0 },
+    { id: 'cart', label: 'Корзина', icon: ShoppingBag, badgeText: cartCount > 0 ? `${cartCount}` : null },
+    { id: 'reviews', label: 'Отзывы', icon: MessageSquareText },
+    { id: 'profile', label: 'Профиль', icon: User },
+    ...(isStaff ? [{ id: 'admin', label: role === ROLES.ADMIN ? 'Админ' : 'Панель', icon: Shield }] : [])
   ];
 
   const activeIndex = tabs.findIndex((t) => t.id === activeTab);
@@ -30,7 +30,7 @@ function BottomNav({
     >
       <nav
         aria-label="Основная навигация"
-        className="pointer-events-auto max-w-[340px] sm:max-w-[380px] mx-auto rounded-full bg-[#0a0a0d]/[0.97] border border-white/[0.12] p-1.5 shadow-[0_10px_26px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.1)]"
+        className="pointer-events-auto max-w-[340px] sm:max-w-[380px] mx-auto rounded-full bg-[#131317]/94 backdrop-blur-xl p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.88)]"
       >
         <div
           className="relative grid items-center"
@@ -65,7 +65,7 @@ function BottomNav({
                 className={`relative z-10 flex items-center justify-center h-11 min-w-0 rounded-full transition-[color,transform] duration-150 active:scale-90 cursor-pointer ${
                   isActive
                     ? 'text-black'
-                    : 'text-[#84848c] hover:text-white'
+                    : 'text-[#82828c] hover:text-white'
                 }`}
               >
                 <div className="relative flex items-center justify-center">
@@ -78,14 +78,12 @@ function BottomNav({
                   {tab.hasBadge && (
                     <span
                       className={`absolute -top-0.5 -right-1 w-2 h-2 rounded-full ${
-                        isActive
-                          ? 'bg-black'
-                          : 'bg-white'
+                        isActive ? 'bg-black' : 'bg-white'
                       }`}
                     />
                   )}
                   {tab.badgeText && (
-                    <span className="animate-badge-pop absolute -top-1.5 -right-2.5 min-w-[16px] h-[16px] bg-white text-black text-[9.5px] font-bold rounded-full flex items-center justify-center px-1 shadow-sm border border-black/20 tabular-nums">
+                    <span className="animate-badge-pop absolute -top-1.5 -right-2.5 min-w-[16px] h-[16px] bg-white text-black text-[9.5px] font-bold rounded-full flex items-center justify-center px-1 shadow-md tabular-nums">
                       {tab.badgeText}
                     </span>
                   )}

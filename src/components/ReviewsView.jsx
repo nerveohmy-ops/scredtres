@@ -44,7 +44,7 @@ function ReviewThumbnail({ src, alt, isVideoNote, videoDuration, onClick, classN
   if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#060606] border border-[#1a1a1a] text-[#444444] rounded-xl ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#18181e] text-[#4e4e58] rounded-xl ${className}`}
       >
         <ImageOff className="w-5 h-5" />
         <span className="text-[10px] mt-1">Нет фото</span>
@@ -56,7 +56,7 @@ function ReviewThumbnail({ src, alt, isVideoNote, videoDuration, onClick, classN
     <button
       type="button"
       onClick={onClick}
-      className={`group relative overflow-hidden bg-black border border-[#1a1a1a] hover:border-[#3a3a3a] rounded-xl cursor-zoom-in transition-colors block w-full ${className}`}
+      className={`group relative overflow-hidden bg-[#121215] rounded-xl cursor-zoom-in transition-opacity block w-full ${className}`}
       aria-label={isVideoNote ? 'Открыть превью видеокружка' : `Открыть фото: ${alt}`}
     >
       <img
@@ -72,7 +72,7 @@ function ReviewThumbnail({ src, alt, isVideoNote, videoDuration, onClick, classN
           <div className="w-11 h-11 rounded-full bg-white/95 text-black flex items-center justify-center shadow-lg">
             <Play className="w-4 h-4 fill-black ml-0.5" />
           </div>
-          <span className="px-2.5 py-0.5 rounded-full bg-black/80 border border-[#333333] text-[10px] font-medium text-white">
+          <span className="px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-medium text-white">
             Видеокружок{videoDuration ? ` · ${videoDuration}` : ''}
           </span>
         </div>
@@ -205,7 +205,7 @@ export default function ReviewsView({ onGoToCatalog }) {
         <button
           type="button"
           onClick={() => handleOpenTelegram(REVIEWS_CHANNEL_URL)}
-          className="btn-sheen self-start sm:self-auto shrink-0 px-5 py-2.5 rounded-full bg-white text-black hover:bg-[#e5e5e5] active:scale-95 text-xs font-semibold tracking-wider uppercase flex items-center gap-2 transition-all cursor-pointer shadow-sm"
+          className="self-start sm:self-auto shrink-0 px-5 py-2.5 rounded-full bg-white text-black hover:bg-[#e5e5eb] active:scale-95 text-xs font-semibold tracking-wider uppercase flex items-center gap-2 transition-all cursor-pointer"
         >
           <span>Канал @reviewscred</span>
           <ExternalLink className="w-3.5 h-3.5" />
@@ -220,10 +220,10 @@ export default function ReviewsView({ onGoToCatalog }) {
             haptic.select();
             setFilter('all');
           }}
-          className={`px-4 py-1.5 rounded-full text-xs border transition-all cursor-pointer shrink-0 ${
+          className={`px-4 py-1.5 rounded-full text-xs transition-all cursor-pointer shrink-0 ${
             filter === 'all'
-              ? 'bg-white text-black font-semibold border-white'
-              : 'bg-[#0a0a0a] text-[#888888] border-[#222222] hover:border-[#444444] hover:text-white'
+              ? 'bg-white text-black font-semibold'
+              : 'bg-[#18181d] hover:bg-[#222229] text-[#a0a0aa] hover:text-white'
           }`}
         >
           Все ({stats.totalReviews})
@@ -234,10 +234,10 @@ export default function ReviewsView({ onGoToCatalog }) {
             haptic.select();
             setFilter('with_photo');
           }}
-          className={`px-4 py-1.5 rounded-full text-xs border transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+          className={`px-4 py-1.5 rounded-full text-xs transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
             filter === 'with_photo'
-              ? 'bg-white text-black font-semibold border-white'
-              : 'bg-[#0a0a0a] text-[#888888] border-[#222222] hover:border-[#444444] hover:text-white'
+              ? 'bg-white text-black font-semibold'
+              : 'bg-[#18181d] hover:bg-[#222229] text-[#a0a0aa] hover:text-white'
           }`}
         >
           <Camera className="w-3.5 h-3.5" />
@@ -251,23 +251,23 @@ export default function ReviewsView({ onGoToCatalog }) {
           {[0, 1, 2, 3].map((i) => (
             <div
               key={i}
-              className="bg-[#080808] border border-[#181818] rounded-2xl p-5 space-y-3 animate-pulse"
+              className="bg-[#121215] rounded-2xl p-5 space-y-3 animate-pulse"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#151515]" />
+                <div className="w-9 h-9 rounded-full bg-[#1b1b21]" />
                 <div className="space-y-1.5 flex-1">
-                  <div className="h-3 w-28 bg-[#181818] rounded" />
-                  <div className="h-2.5 w-20 bg-[#121212] rounded" />
+                  <div className="h-3 w-28 bg-[#1f1f26] rounded" />
+                  <div className="h-2.5 w-20 bg-[#191920] rounded" />
                 </div>
               </div>
-              <div className="h-3 w-full bg-[#141414] rounded" />
-              <div className="h-3 w-3/4 bg-[#141414] rounded" />
+              <div className="h-3 w-full bg-[#191920] rounded" />
+              <div className="h-3 w-3/4 bg-[#191920] rounded" />
             </div>
           ))}
         </div>
       ) : loadError && allReviews.length === 0 ? (
-        <div className="py-12 px-4 text-center bg-[#080808] border border-[#161616] rounded-2xl space-y-3">
-          <p className="text-xs text-[#999999]">
+        <div className="py-12 px-4 text-center bg-[#121215] rounded-2xl space-y-3">
+          <p className="text-xs text-[#9999a4]">
             Не удалось загрузить отзывы из канала @reviewscred.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -284,14 +284,14 @@ export default function ReviewsView({ onGoToCatalog }) {
             <button
               type="button"
               onClick={() => handleOpenTelegram(REVIEWS_CHANNEL_URL)}
-              className="px-4 py-2 rounded-full border border-[#2a2a2a] hover:border-white text-xs text-white cursor-pointer"
+              className="px-4 py-2 rounded-full bg-[#1b1b22] hover:bg-[#25252e] text-xs text-white cursor-pointer"
             >
               Открыть @reviewscred
             </button>
           </div>
         </div>
       ) : filteredReviews.length === 0 ? (
-        <div className="py-16 text-center bg-[#080808] border border-[#161616] rounded-2xl text-xs text-[#777777]">
+        <div className="py-16 text-center bg-[#121215] rounded-2xl text-xs text-[#7c7c86]">
           {allReviews.length === 0
             ? 'Отзывы пока не загружены.'
             : 'Отзывы по выбранному фильтру отсутствуют.'}
@@ -306,12 +306,12 @@ export default function ReviewsView({ onGoToCatalog }) {
             return (
               <article
                 key={review.id}
-                className="bg-[#080808] border border-[#181818] hover:border-[#2a2a2a] rounded-2xl p-4 sm:p-5 space-y-3.5 transition-colors"
+                className="bg-[#121215] rounded-2xl p-4 sm:p-5 space-y-3.5 transition-colors"
               >
                 {/* Card Header */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-full bg-black border border-[#222222] flex items-center justify-center text-xs font-semibold text-white shrink-0 select-none">
+                    <div className="w-9 h-9 rounded-full bg-[#1c1c23] flex items-center justify-center text-xs font-semibold text-white shrink-0 select-none">
                       {getAuthorInitial(review.author)}
                     </div>
                     <div className="min-w-0">
@@ -321,7 +321,7 @@ export default function ReviewsView({ onGoToCatalog }) {
                       {formattedDate && (
                         <time
                           dateTime={review.date}
-                          className="text-[11px] text-[#666666] block"
+                          className="text-[11px] text-[#7c7c86] block"
                         >
                           {formattedDate}
                         </time>
@@ -334,7 +334,7 @@ export default function ReviewsView({ onGoToCatalog }) {
                       type="button"
                       onClick={() => handleOpenTelegram(review.postUrl)}
                       aria-label={`Открыть отзыв #${review.postId} в Telegram`}
-                      className="px-2.5 py-1 rounded-full bg-black border border-[#1f1f1f] hover:border-[#444444] text-[10px] text-[#777777] hover:text-white flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                      className="px-2.5 py-1 rounded-full bg-[#1b1b22] hover:bg-[#25252e] text-[10px] text-[#9999a4] hover:text-white flex items-center gap-1 transition-colors cursor-pointer shrink-0"
                     >
                       <span>#{review.postId}</span>
                       <ExternalLink className="w-3 h-3" />
@@ -422,7 +422,7 @@ export default function ReviewsView({ onGoToCatalog }) {
       )}
 
       {/* Bottom Action */}
-      <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3 border-t border-[#141414]">
+      <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3 border-t border-white/[0.06]">
         {typeof onGoToCatalog === 'function' && (
           <button
             type="button"
@@ -431,7 +431,7 @@ export default function ReviewsView({ onGoToCatalog }) {
               onGoToCatalog();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="w-full sm:w-auto px-7 py-3 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#dddddd] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md"
+            className="w-full sm:w-auto px-7 py-3 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#e5e5eb] transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Вернуться в каталог</span>
@@ -441,7 +441,7 @@ export default function ReviewsView({ onGoToCatalog }) {
         <button
           type="button"
           onClick={() => handleOpenTelegram(REVIEWS_CHANNEL_URL)}
-          className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#0a0a0a] border border-[#222222] hover:border-white text-xs font-medium text-[#cccccc] hover:text-white uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#18181d] hover:bg-[#23232b] text-xs font-medium text-[#d4d4dc] hover:text-white uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>Все отзывы в Telegram</span>
           <ExternalLink className="w-3.5 h-3.5" />
@@ -466,7 +466,7 @@ export default function ReviewsView({ onGoToCatalog }) {
               <p className="text-sm font-semibold text-white truncate">
                 {lightbox.review.author}
               </p>
-              <p className="text-[11px] text-[#777777]">
+              <p className="text-[11px] text-[#7c7c86]">
                 {formatReviewDate(lightbox.review.date)}
                 {lightbox.review.images.length > 1 &&
                   ` · ${lightbox.index + 1} / ${lightbox.review.images.length}`}
@@ -478,7 +478,7 @@ export default function ReviewsView({ onGoToCatalog }) {
                 <button
                   type="button"
                   onClick={() => handleOpenTelegram(lightbox.review.postUrl)}
-                  className="px-3 py-1.5 rounded-full bg-[#111111] border border-[#262626] hover:border-white text-[11px] text-white flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-full bg-[#1b1b22] hover:bg-[#262630] text-[11px] text-white flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <span>Пост #{lightbox.review.postId}</span>
                   <ExternalLink className="w-3 h-3" />
@@ -488,7 +488,7 @@ export default function ReviewsView({ onGoToCatalog }) {
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Закрыть просмотр"
-                className="w-9 h-9 rounded-full bg-[#111111] border border-[#262626] hover:border-white text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="w-9 h-9 rounded-full bg-[#1b1b22] hover:bg-[#262630] text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -505,7 +505,7 @@ export default function ReviewsView({ onGoToCatalog }) {
                 type="button"
                 onClick={() => stepLightbox(-1)}
                 aria-label="Предыдущее фото"
-                className="absolute left-1 sm:left-3 z-10 w-10 h-10 rounded-full bg-black/80 border border-[#2a2a2a] hover:border-white text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="absolute left-1 sm:left-3 z-10 w-10 h-10 rounded-full bg-black/70 backdrop-blur-md hover:bg-black/90 text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -514,7 +514,7 @@ export default function ReviewsView({ onGoToCatalog }) {
             <img
               src={lightbox.review.images[lightbox.index]}
               alt={`Отзыв от ${lightbox.review.author}`}
-              className="max-w-full max-h-[72vh] object-contain rounded-xl border border-[#1a1a1a] bg-black"
+              className="max-w-full max-h-[72vh] object-contain rounded-2xl bg-black"
             />
 
             {lightbox.review.images.length > 1 && (
@@ -522,7 +522,7 @@ export default function ReviewsView({ onGoToCatalog }) {
                 type="button"
                 onClick={() => stepLightbox(1)}
                 aria-label="Следующее фото"
-                className="absolute right-1 sm:right-3 z-10 w-10 h-10 rounded-full bg-black/80 border border-[#2a2a2a] hover:border-white text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="absolute right-1 sm:right-3 z-10 w-10 h-10 rounded-full bg-black/70 backdrop-blur-md hover:bg-black/90 text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

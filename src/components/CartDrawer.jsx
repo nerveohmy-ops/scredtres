@@ -143,12 +143,12 @@ export default function CartDrawer({
 
       {/* Slide-in Drawer Panel */}
       <div
-        className={`relative w-full max-w-md bg-[#050506] border-l border-[#1a1a1f] h-full flex flex-col z-10 shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+        className={`relative w-full max-w-md bg-[#0b0b0e] h-full flex flex-col z-10 shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         {/* Header */}
-        <div className="px-4 py-3.5 border-b border-[#141418] bg-black flex items-center justify-between">
+        <div className="px-4 py-3.5 border-b border-white/[0.06] bg-[#0b0b0e] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="w-4 h-4 text-white" />
             <span className="text-xs font-semibold tracking-wider text-white uppercase">
@@ -162,7 +162,7 @@ export default function CartDrawer({
               onClose();
             }}
             aria-label="Закрыть корзину"
-            className="w-8 h-8 rounded-full border border-[#222226] bg-[#0b0b0d] flex items-center justify-center text-[#888888] hover:text-white hover:border-white/60 active:scale-90 transition-all cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#1b1b22] hover:bg-[#25252e] flex items-center justify-center text-[#9999a4] hover:text-white active:scale-90 transition-all cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -171,7 +171,7 @@ export default function CartDrawer({
         {/* Items List */}
         <div className="flex-1 overflow-y-auto overscroll-contain px-3.5 py-3.5 space-y-3">
           {cartNotice && (
-            <div className="p-3 rounded-2xl bg-[#111114] border border-[#28282f] text-xs text-[#e5e5e5] flex items-start justify-between gap-2 animate-fade-up">
+            <div className="p-3 rounded-2xl bg-[#16161c] text-xs text-[#e5e5eb] flex items-start justify-between gap-2 animate-fade-up">
               <div className="flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-white shrink-0 mt-0.5" />
                 <span>{cartNotice}</span>
@@ -180,7 +180,7 @@ export default function CartDrawer({
                 <button
                   type="button"
                   onClick={onDismissCartNotice}
-                  className="text-[#777777] hover:text-white cursor-pointer"
+                  className="text-[#888894] hover:text-white cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -189,7 +189,7 @@ export default function CartDrawer({
           )}
 
           {isBrowserGuest && items.length > 0 && (
-            <div className="p-3 rounded-2xl bg-[#101013] border border-[#26262c] text-xs text-[#cccccc] flex items-start gap-2">
+            <div className="p-3 rounded-2xl bg-[#15151b] text-xs text-[#d0d0da] flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-white shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <p>
@@ -208,14 +208,14 @@ export default function CartDrawer({
 
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4 animate-fade-up">
-              <div className="w-14 h-14 rounded-full bg-[#0e0e11] border border-[#1f1f24] flex items-center justify-center">
-                <ShoppingBag className="w-6 h-6 text-[#55555d]" />
+              <div className="w-14 h-14 rounded-full bg-[#16161c] flex items-center justify-center">
+                <ShoppingBag className="w-6 h-6 text-[#666672]" />
               </div>
               <div className="space-y-1">
                 <div className="text-xs font-semibold text-white uppercase tracking-wider">
                   Корзина пуста
                 </div>
-                <p className="text-xs text-[#777777] font-light max-w-xs">
+                <p className="text-xs text-[#7c7c86] font-light max-w-xs">
                   Добавьте позиции из каталога в наличии или под заказ из Китая
                 </p>
               </div>
@@ -225,7 +225,7 @@ export default function CartDrawer({
                   haptic.medium();
                   onClose();
                 }}
-                className="btn-sheen px-6 py-3 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#dddddd] active:scale-95 transition-all cursor-pointer"
+                className="px-6 py-3 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-[#e5e5eb] active:scale-95 transition-all cursor-pointer"
               >
                 В каталог
               </button>
@@ -249,12 +249,12 @@ export default function CartDrawer({
                 return (
                   <div
                     key={stableKey}
-                    className="p-3.5 bg-[#0a0a0c] border border-[#1b1b21] hover:border-[#2a2a33] card-specular rounded-2xl transition-colors duration-200"
+                    className="p-3.5 bg-[#121216] rounded-2xl transition-colors duration-200"
                   >
                     {/* Top Product Row */}
                     <div className="flex gap-3.5 items-stretch">
                       {/* Photo */}
-                      <div className="w-[84px] h-[98px] bg-[#111115] border border-[#1f1f25] rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
+                      <div className="w-[84px] h-[98px] bg-[#1a1a20] rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
                         {thumb ? (
                           <img
                             src={thumb}
@@ -263,7 +263,7 @@ export default function CartDrawer({
                             className="w-full h-full object-cover object-center"
                           />
                         ) : (
-                          <ImageOff className="w-4 h-4 text-[#444444]" />
+                          <ImageOff className="w-4 h-4 text-[#4e4e58]" />
                         )}
                       </div>
 
@@ -273,7 +273,7 @@ export default function CartDrawer({
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
                               {item.product.brand && (
-                                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#77777e] truncate leading-tight">
+                                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7c7c86] truncate leading-tight">
                                   {item.product.brand}
                                 </div>
                               )}
@@ -289,31 +289,31 @@ export default function CartDrawer({
                                 onRemoveItem(item.product.id, item.size);
                               }}
                               aria-label="Удалить"
-                              className="w-7 h-7 rounded-full border border-[#1e1e24] bg-[#0f0f13] text-[#77777e] hover:text-white hover:border-white/40 active:scale-90 flex items-center justify-center shrink-0 transition-all cursor-pointer"
+                              className="w-7 h-7 rounded-full bg-[#1b1b22] hover:bg-[#262630] text-[#888894] hover:text-white active:scale-90 flex items-center justify-center shrink-0 transition-all cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
 
-                          <div className="flex items-center flex-wrap gap-1.5 mt-1.5 text-[10.5px] text-[#808088]">
+                          <div className="flex items-center flex-wrap gap-1.5 mt-1.5 text-[10.5px] text-[#84848e]">
                             <span
                               className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                                isPreOrder ? 'bg-[#777780]' : 'bg-emerald-400'
+                                isPreOrder ? 'bg-[#7c7c86]' : 'bg-emerald-400'
                               }`}
                             />
                             <span>{isPreOrder ? 'Под заказ' : 'В наличии'}</span>
                             {stockLimit !== null && (
                               <>
-                                <span className="text-[#44444c]">·</span>
-                                <span className="text-[#a8a8b0]">ост. {stockLimit} шт.</span>
+                                <span className="text-[#4e4e58]">·</span>
+                                <span className="text-[#b0b0ba]">ост. {stockLimit} шт.</span>
                               </>
                             )}
                           </div>
                         </div>
 
-                        {/* Size Pills (no duplicate text label above) */}
+                        {/* Size Pills */}
                         <div className="mt-2.5 flex items-center flex-wrap gap-1">
-                          <span className="text-[10px] uppercase tracking-wider text-[#66666e] mr-0.5">
+                          <span className="text-[10px] uppercase tracking-wider text-[#6e6e78] mr-0.5">
                             Размер:
                           </span>
                           {typeof onChangeSize === 'function' && sizes.length > 1 ? (
@@ -332,12 +332,12 @@ export default function CartDrawer({
                                     onChangeSize(item.product.id, item.size, sz);
                                   }}
                                   aria-label={`Выбрать размер ${sz}`}
-                                  className={`h-6 min-w-[26px] px-2 rounded-lg text-[10.5px] font-medium border transition-colors duration-150 ${
+                                  className={`h-6 min-w-[26px] px-2 rounded-lg text-[10.5px] font-medium transition-colors duration-150 ${
                                     isSelected
-                                      ? 'bg-white text-black border-white font-semibold shadow-sm cursor-default'
+                                      ? 'bg-white text-black font-semibold cursor-default'
                                       : outOfStock
-                                      ? 'bg-black text-[#44444c] border-[#18181e] line-through cursor-not-allowed'
-                                      : 'bg-[#111115] text-[#aaaaaa] border-[#24242b] hover:border-white/60 hover:text-white cursor-pointer'
+                                      ? 'bg-[#17171c] text-[#4a4a54] line-through cursor-not-allowed'
+                                      : 'bg-[#1c1c23] text-[#b4b4c0] hover:bg-[#25252e] hover:text-white cursor-pointer'
                                   }`}
                                 >
                                   {sz}
@@ -345,7 +345,7 @@ export default function CartDrawer({
                               );
                             })
                           ) : (
-                            <span className="px-2 py-0.5 rounded-lg bg-[#141419] border border-[#24242b] text-[10.5px] font-semibold text-white">
+                            <span className="px-2 py-0.5 rounded-lg bg-[#1c1c23] text-[10.5px] font-semibold text-white">
                               {item.size}
                             </span>
                           )}
@@ -354,8 +354,8 @@ export default function CartDrawer({
                     </div>
 
                     {/* Bottom Stepper & Price Bar */}
-                    <div className="mt-3 pt-2.5 border-t border-[#15151a] flex items-center justify-between gap-2">
-                      <div className="inline-flex items-center gap-0.5 bg-black border border-[#222229] rounded-full h-8 px-1">
+                    <div className="mt-3 pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-0.5 bg-[#1b1b22] rounded-full h-8 px-1">
                         <button
                           type="button"
                           onClick={() => {
@@ -404,7 +404,7 @@ export default function CartDrawer({
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="p-4 border-t border-[#141418] bg-black space-y-3 safe-pb">
+          <div className="p-4 border-t border-white/[0.06] bg-[#0b0b0e] space-y-3 safe-pb">
             {(hasPromos || promos.length > 0) && (
               <div className="space-y-2">
                 <form onSubmit={handleApplyPromo} className="flex items-center gap-2 w-full">
@@ -416,19 +416,19 @@ export default function CartDrawer({
                       if (promoError) setPromoError('');
                     }}
                     placeholder="Промокод"
-                    className="flex-1 min-w-0 w-0 bg-[#0b0b0e] border border-[#222228] focus:border-white text-xs text-white px-3.5 py-2.5 rounded-full outline-none uppercase placeholder-[#55555d] transition-colors"
+                    className="flex-1 min-w-0 w-0 bg-[#16161c] focus:bg-[#1c1c24] text-xs text-white px-3.5 py-2.5 rounded-full outline-none uppercase placeholder-[#5e5e68] transition-colors"
                   />
                   <button
                     type="submit"
                     disabled={checkingPromo}
-                    className="shrink-0 px-3.5 sm:px-4 py-2.5 rounded-full border border-[#282830] hover:border-white bg-[#0d0d11] text-[11px] sm:text-xs font-medium text-white uppercase tracking-wider active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+                    className="shrink-0 px-3.5 sm:px-4 py-2.5 rounded-full bg-[#1c1c23] hover:bg-[#262630] text-[11px] sm:text-xs font-medium text-white uppercase tracking-wider active:scale-95 transition-all cursor-pointer disabled:opacity-50"
                   >
                     {checkingPromo ? '...' : 'Применить'}
                   </button>
                 </form>
 
                 {appliedPromo && (
-                  <div className="animate-fade-up rounded-xl bg-[#0e0e13] border border-[#26262f] px-3 py-2 space-y-1">
+                  <div className="animate-fade-up rounded-xl bg-[#16161c] px-3 py-2 space-y-1">
                     <div className="text-xs text-white flex justify-between items-center gap-2">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <Tag className="w-3.5 h-3.5 text-white shrink-0" />
@@ -495,7 +495,7 @@ export default function CartDrawer({
                   Самовывоз в Благовещенске — 0 ₽ (выбирается при оформлении)
                 </div>
               )}
-              <div className="flex justify-between pt-2 border-t border-[#141418] text-sm text-white font-semibold">
+              <div className="flex justify-between pt-2 border-t border-white/[0.06] text-sm text-white font-semibold">
                 <span>Итого к оплате:</span>
                 <span className="tabular-nums">{formatPrice(total)}</span>
               </div>
@@ -514,7 +514,7 @@ export default function CartDrawer({
                   appliedPromo
                 });
               }}
-              className="btn-sheen w-full py-3.5 rounded-full bg-white text-black hover:bg-[#e5e5e5] active:scale-[0.98] text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer shadow-[0_0_24px_rgba(255,255,255,0.12)]"
+              className="w-full py-3.5 rounded-full bg-white text-black hover:bg-[#e5e5eb] active:scale-[0.98] text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer"
             >
               Перейти к оформлению
             </button>

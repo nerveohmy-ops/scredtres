@@ -190,11 +190,11 @@ export default function ProductModal({
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
       <div className="fixed inset-0 touch-none bg-black/85 animate-backdrop-in" onClick={onClose} />
 
-      <div className="relative w-full max-w-xl bg-[#080808] border border-[#222224] card-specular rounded-t-2xl sm:rounded-2xl z-10 max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-sheet-up">
+      <div className="relative w-full max-w-xl bg-[#0e0e12] rounded-t-3xl sm:rounded-3xl z-10 max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-sheet-up">
         
         {/* Top Bar */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#141414] bg-black">
-          <span className="text-[11px] tracking-[0.15em] uppercase text-[#888888]">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.06] bg-[#0e0e12]">
+          <span className="text-[11px] tracking-[0.15em] uppercase text-[#888894]">
             {categoryName}
           </span>
           
@@ -204,10 +204,10 @@ export default function ProductModal({
               onClick={handleShareProduct}
               aria-label="Поделиться товаром"
               title="Поделиться товаром"
-              className={`h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              className={`h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                 shareCopied
-                  ? 'px-2.5 gap-1 border-white bg-white text-black text-[10px] font-semibold'
-                  : 'w-8 border-[#222222] text-[#888888] hover:text-white hover:border-white'
+                  ? 'px-2.5 gap-1 bg-white text-black text-[10px] font-semibold'
+                  : 'w-8 bg-[#1b1b22] text-[#b0b0ba] hover:bg-[#25252e] hover:text-white'
               }`}
             >
               {shareCopied ? (
@@ -225,7 +225,7 @@ export default function ProductModal({
                 onToggleFavorite(product.id);
               }}
               aria-label="В избранное"
-              className={`h-8 rounded-full border border-[#222222] flex items-center justify-center text-[#888888] hover:text-white hover:border-white transition-colors cursor-pointer ${
+              className={`h-8 rounded-full bg-[#1b1b22] hover:bg-[#25252e] flex items-center justify-center text-[#b0b0ba] hover:text-white transition-colors cursor-pointer ${
                 likesCount > 0 ? 'px-2.5 gap-1.5' : 'w-8'
               }`}
             >
@@ -242,7 +242,7 @@ export default function ProductModal({
                 onClose();
               }}
               aria-label="Закрыть"
-              className="w-8 h-8 rounded-full border border-[#222222] flex items-center justify-center text-[#888888] hover:text-white hover:border-white transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full bg-[#1b1b22] hover:bg-[#25252e] flex items-center justify-center text-[#b0b0ba] hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -252,12 +252,12 @@ export default function ProductModal({
         {/* Modal Body */}
         <div ref={bodyScrollRef} className="overflow-y-auto overscroll-contain flex-1 p-4 sm:p-6 space-y-6">
           
-          {/* Main Visual (auto-fits exact photo aspect ratio, swipe + click to zoom) */}
+          {/* Main Visual */}
           <div className="space-y-2.5">
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className={`relative w-full bg-[#0b0b0d] border border-[#1c1c1f] rounded-2xl overflow-hidden flex items-center justify-center group ${
+              className={`relative w-full bg-[#151519] rounded-2xl overflow-hidden flex items-center justify-center group ${
                 currentImg && !brokenImages[activeImageIndex] ? '' : 'aspect-square'
               }`}
             >
@@ -281,13 +281,13 @@ export default function ProductModal({
                       setZoomOpen(true);
                     }}
                     aria-label="Увеличить фото"
-                    className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-black/80 border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white active:scale-90 transition-[transform,border-color] duration-150"
+                    className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-black/65 backdrop-blur-md hover:bg-black/85 text-white flex items-center justify-center cursor-pointer active:scale-90 transition-[transform,background-color] duration-150"
                   >
                     <ZoomIn className="w-3.5 h-3.5" />
                   </button>
                 </>
               ) : (
-                <div className="flex flex-col items-center justify-center text-[#444444] gap-2">
+                <div className="flex flex-col items-center justify-center text-[#4e4e58] gap-2">
                   <ImageOff className="w-8 h-8" />
                   <span className="text-xs">Изображение отсутствует</span>
                 </div>
@@ -302,7 +302,7 @@ export default function ProductModal({
                       stepImage(-1);
                     }}
                     aria-label="Предыдущее фото"
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/80 border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white transition-colors"
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/65 backdrop-blur-md hover:bg-black/85 text-white flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -313,11 +313,11 @@ export default function ProductModal({
                       stepImage(1);
                     }}
                     aria-label="Следующее фото"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/80 border border-white/15 text-white flex items-center justify-center cursor-pointer hover:border-white transition-colors"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/65 backdrop-blur-md hover:bg-black/85 text-white flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
-                  <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/80 border border-white/15 text-[10px] text-white font-medium">
+                  <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-[10px] text-white font-medium">
                     {activeImageIndex + 1} / {images.length}
                   </span>
                 </>
@@ -333,10 +333,10 @@ export default function ProductModal({
                       haptic.select();
                       setActiveImageIndex(idx);
                     }}
-                    className={`w-14 h-14 rounded-xl overflow-hidden border shrink-0 bg-[#111114] transition-[border-color,opacity] duration-150 cursor-pointer ${
+                    className={`w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-[#15151a] transition-[transform,opacity] duration-150 cursor-pointer ${
                       activeImageIndex === idx 
-                        ? 'border-white opacity-100' 
-                        : 'border-[#222222] opacity-40 hover:opacity-80'
+                        ? 'opacity-100 ring-2 ring-white' 
+                        : 'opacity-45 hover:opacity-85'
                     }`}
                   >
                     <img src={img} alt="" decoding="async" className="w-full h-full object-cover object-center" />
@@ -349,10 +349,10 @@ export default function ProductModal({
           {/* Availability & Delivery Pill */}
           <div className="flex items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs ${
                 isPreOrder
-                  ? 'border-[#333333] bg-[#111111] text-[#cccccc]'
-                  : 'border-white bg-white text-black font-medium'
+                  ? 'bg-[#1b1b22] text-[#d4d4dc]'
+                  : 'bg-white text-black font-semibold'
               }`}
             >
               {isPreOrder ? <Plane className="w-3.5 h-3.5" /> : <PackageCheck className="w-3.5 h-3.5" />}
@@ -424,12 +424,12 @@ export default function ProductModal({
                         setQuantity(stockVal);
                       }
                     }}
-                    className={`py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all border ${
+                    className={`py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all ${
                       isSoldOut
-                        ? 'bg-black/40 text-[#444444] border-[#181818] line-through cursor-not-allowed'
+                        ? 'bg-[#141418] text-[#45454e] line-through cursor-not-allowed'
                         : isSelected
-                        ? 'bg-white text-black border-white shadow-sm cursor-pointer'
-                        : 'bg-black text-[#888888] border-[#222222] hover:border-[#444444] hover:text-white cursor-pointer'
+                        ? 'bg-white text-black cursor-pointer'
+                        : 'bg-[#18181d] hover:bg-[#22222a] text-[#b0b0bc] hover:text-white cursor-pointer'
                     }`}
                   >
                     {size}
@@ -439,7 +439,7 @@ export default function ProductModal({
             </div>
 
             {selectedSizeStock !== null && (
-              <div className="text-[11px] text-[#888888]">
+              <div className="text-[11px] text-[#888894]">
                 {selectedSizeStock > 0
                   ? `В наличии (${selectedSize}): ${selectedSizeStock} шт.`
                   : `Размер ${selectedSize} закончился`}
@@ -447,8 +447,8 @@ export default function ProductModal({
             )}
 
             {showSizeGuide && (
-              <div className="p-3.5 bg-black border border-[#1a1a1a] rounded-xl text-xs space-y-2 text-[#888888]">
-                <div className="text-white font-medium pb-1 border-b border-[#1a1a1a]">
+              <div className="p-3.5 bg-[#15151a] rounded-2xl text-xs space-y-2 text-[#90909c]">
+                <div className="text-white font-medium pb-1 border-b border-white/[0.06]">
                   Справка по размерам (Китай / EU)
                 </div>
                 <p className="text-[11px] leading-relaxed">
@@ -459,9 +459,9 @@ export default function ProductModal({
           </div>
 
           {/* Quantity */}
-          <div className="flex items-center justify-between border-y border-[#141414] py-3 text-xs">
+          <div className="flex items-center justify-between border-y border-white/[0.06] py-3 text-xs">
             <span className="text-[#aaaaaa] uppercase tracking-wider">Количество</span>
-            <div className="flex items-center gap-3 bg-black border border-[#222222] px-3 py-1.5 rounded-full">
+            <div className="flex items-center gap-3 bg-[#18181d] px-3 py-1.5 rounded-full">
               <button
                 type="button"
                 onClick={() => {
@@ -529,9 +529,9 @@ export default function ProductModal({
                         haptic.light();
                         onSelectProduct(sim);
                       }}
-                      className="text-left rounded-xl bg-[#0d0d10] border border-[#1c1c1f] hover:border-white/40 overflow-hidden transition-colors cursor-pointer flex flex-col"
+                      className="text-left rounded-2xl bg-[#16161b] hover:bg-[#1e1e26] overflow-hidden transition-colors cursor-pointer flex flex-col"
                     >
-                      <div className="aspect-square w-full bg-[#121215] overflow-hidden">
+                      <div className="aspect-square w-full bg-[#1a1a20] overflow-hidden">
                         {simImg ? (
                           <img
                             src={simImg}
@@ -564,18 +564,18 @@ export default function ProductModal({
         </div>
 
         {/* Bottom Rounded Action: Add to Cart Only */}
-        <div className="p-4 border-t border-[#141414] bg-black safe-pb">
+        <div className="p-4 border-t border-white/[0.06] bg-[#0e0e12] safe-pb">
           <button
             type="button"
             disabled={allSizesSoldOut || isSelectedSizeSoldOut}
             onClick={handleAddToCart}
             aria-label="Добавить в корзину"
-            className={`w-full py-3.5 px-5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all border flex items-center justify-center gap-2 shadow-md ${
+            className={`w-full py-3.5 px-5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all flex items-center justify-center gap-2 ${
               allSizesSoldOut || isSelectedSizeSoldOut
-                ? 'bg-[#141414] text-[#555555] border-[#222222] cursor-not-allowed'
+                ? 'bg-[#18181d] text-[#555560] cursor-not-allowed'
                 : addedAnimation
-                ? 'bg-[#e5e5e5] text-black border-white cursor-pointer'
-                : 'bg-white text-black border-white hover:bg-[#dddddd] cursor-pointer'
+                ? 'bg-[#e5e5ec] text-black cursor-pointer'
+                : 'bg-white text-black hover:bg-[#e5e5ec] cursor-pointer'
             }`}
           >
             {allSizesSoldOut || isSelectedSizeSoldOut ? (
@@ -624,7 +624,7 @@ export default function ProductModal({
                 setZoomOpen(false);
               }}
               aria-label="Закрыть увеличение"
-              className="w-9 h-9 rounded-full bg-[#111111] border border-[#262626] hover:border-white text-white flex items-center justify-center cursor-pointer transition-colors"
+              className="w-9 h-9 rounded-full bg-[#1b1b22] hover:bg-[#262630] text-white flex items-center justify-center cursor-pointer transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -641,7 +641,7 @@ export default function ProductModal({
                 type="button"
                 onClick={() => stepImage(-1)}
                 aria-label="Предыдущее фото"
-                className="absolute left-1 sm:left-3 z-10 w-10 h-10 rounded-full bg-black/80 border border-[#2a2a2a] hover:border-white text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="absolute left-1 sm:left-3 z-10 w-10 h-10 rounded-full bg-black/70 backdrop-blur-md hover:bg-black/90 text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -650,7 +650,7 @@ export default function ProductModal({
             <img
               src={currentImg}
               alt={product.name}
-              className="max-w-full max-h-[80vh] object-contain rounded-xl border border-[#1a1a1a] bg-black"
+              className="max-w-full max-h-[80vh] object-contain rounded-2xl bg-black"
             />
 
             {images.length > 1 && (
@@ -658,7 +658,7 @@ export default function ProductModal({
                 type="button"
                 onClick={() => stepImage(1)}
                 aria-label="Следующее фото"
-                className="absolute right-1 sm:right-3 z-10 w-10 h-10 rounded-full bg-black/80 border border-[#2a2a2a] hover:border-white text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="absolute right-1 sm:right-3 z-10 w-10 h-10 rounded-full bg-black/70 backdrop-blur-md hover:bg-black/90 text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

@@ -17,7 +17,10 @@ import {
   Copy,
   Search,
   BarChart3,
-  Calculator
+  Calculator,
+  Image as ImageIcon,
+  ArrowUp,
+  ArrowDown
 } from 'lucide-react';
 import AccountingTab from './AccountingTab';
 import {
@@ -125,10 +128,10 @@ export default function AdminPanel({
         type="button"
         onClick={() => handleRequestDelete(key, onConfirm)}
         aria-label={isConfirming ? 'Подтвердить удаление' : 'Удалить'}
-        className={`h-7 rounded-full border flex items-center justify-center cursor-pointer transition-all ${
+        className={`h-7 rounded-full flex items-center justify-center cursor-pointer transition-all ${
           isConfirming
-            ? 'px-2.5 gap-1 bg-red-500/20 border-red-500 text-red-400 text-[10px] font-semibold'
-            : 'w-7 border-[#222226] hover:border-white text-[#777777] hover:text-white'
+            ? 'px-2.5 gap-1 bg-red-500/20 text-red-400 text-[10px] font-semibold'
+            : 'w-7 bg-[#1b1b22] hover:bg-[#262630] text-[#888894] hover:text-white'
         }`}
       >
         {isConfirming ? (
@@ -170,10 +173,25 @@ export default function AdminPanel({
   const [isSavingSettings, setIsSavingSettings] = useState(false);
   const [backupNotice, setBackupNotice] = useState('');
 
+  // Custom Banner images manager
+  const bannerImages = Array.isArray(settings?.bannerImages) ? settings.bannerImages : [];
+  const [bannerUrlInput, setBannerUrlInput] = useState('');
+  const [isCompressingBanner, setIsCompressingBanner] = useState(false);
+  const [isSavingBanners, setIsSavingBanners] = useState(false);
+  const [bannerStatus, setBannerStatus] = useState('');
+  const [bannerError, setBannerError] = useState('');
+  const [bannerPreviewIndex, setBannerPreviewIndex] = useState(0);
+
   useEffect(() => {
     setShipCostInput(String(settings.standardShippingCost ?? 490));
     setSupportUserInput(settings.supportUsername || 'dybriansik');
   }, [settings.standardShippingCost, settings.supportUsername]);
+
+  useEffect(() => {
+    setBannerPreviewIndex((prev) =>
+      bannerImages.length > 0 ? Math.min(prev, bannerImages.length - 1) : 0
+    );
+  }, [bannerImages.length]);
 
   // Tracking input cache & order filters
   const [trackingDrafts, setTrackingDrafts] = useState({});
@@ -485,6 +503,109 @@ export default function AdminPanel({
     } catch {}
   };
 
+  // Banner management handlers
+  const persistBannerImages = async (nextList) => {
+    if (!isOwner || isSavingBanners) return false;
+    setBannerError('');
+    setBannerStatus('');
+    setIsSavingBanners(true);
+    const res = await onSaveSettings({
+      ...settings,
+      freeShippingThreshold: Number(settings?.freeShippingThreshold) || 0,
+      standardShippingCost: Math.max(0, Number(settings?.standardShippingCost ?? 490) || 0),
+      supportUsername:
+        (settings?.supportUsername || 'dybriansik').replace(/^@/, '').trim() || 'dybriansik',
+      ownerUsername:
+        (settings?.ownerUsername || 'dybriansik').replace(/^@/, '').trim() || 'dybriansik',
+      chinaDeliveryNote:
+        typeof settings?.chinaDeliveryNote === 'string' ? settings.chinaDeliveryNote : '',
+      bannerImages: nextList
+    });
+    setIsSavingBanners(false);
+    if (res && res.ok === false) {
+      setBannerError(res.error || 'Не удалось сохранить баннеры.');
+      haptic.error();
+      return false;
+    }
+    haptic.success();
+    setBannerStatus('Баннеры сохранены ✓');
+    setTimeout(() => setBannerStatus(''), 2000);
+    return true;
+  };
+
+  const handleBannerFileUpload = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+
+    const remaining = Math.max(0, 8 - bannerImages.length);
+    if (remaining <= 0) {
+      setBannerError('Максимум 8 картинок в баннере. Удалите лишнюю, чтобы добавить новую.');
+      haptic.error();
+      e.target.value = '';
+      return;
+    }
+
+    const picked = files.slice(0, remaining);
+    setBannerError('');
+    setIsCompressingBanner(true);
+    try {
+      const compressed = await Promise.all(
+        picked.map((f) => compressImageFile(f, 1200, 0.76, { removeBackground: false }))
+      );
+      const nextList = [...bannerImages, ...compressed].slice(0, 8);
+      setBannerPreviewIndex(nextList.length - 1);
+      await persistBannerImages(nextList);
+    } catch {
+      setBannerError('Не удалось обработать картинку. Попробуйте другой файл.');
+      haptic.error();
+    } finally {
+      setIsCompressingBanner(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleAddBannerUrl = async (e) => {
+    e.preventDefault();
+    const clean = bannerUrlInput.trim();
+    if (!clean) return;
+    if (bannerImages.length >= 8) {
+      setBannerError('Максимум 8 картинок в баннере.');
+      haptic.error();
+      return;
+    }
+    if (!/^https?:\/\/\S+/i.test(clean) && !clean.startsWith('/')) {
+      setBannerError('Введите корректную ссылку, начинающуюся с https://');
+      haptic.error();
+      return;
+    }
+    const nextList = [...bannerImages, clean];
+    setBannerPreviewIndex(nextList.length - 1);
+    const ok = await persistBannerImages(nextList);
+    if (ok) {
+      setBannerUrlInput('');
+    }
+  };
+
+  const handleMoveBanner = async (index, delta) => {
+    const target = index + delta;
+    if (target < 0 || target >= bannerImages.length || isSavingBanners) return;
+    haptic.light();
+    const nextList = [...bannerImages];
+    const [moved] = nextList.splice(index, 1);
+    nextList.splice(target, 0, moved);
+    setBannerPreviewIndex(target);
+    await persistBannerImages(nextList);
+  };
+
+  const handleDeleteBanner = async (index) => {
+    if (isSavingBanners) return;
+    const nextList = bannerImages.filter((_, idx) => idx !== index);
+    setBannerPreviewIndex((prev) =>
+      nextList.length > 0 ? Math.min(prev, nextList.length - 1) : 0
+    );
+    await persistBannerImages(nextList);
+  };
+
   // Settings handler
   const handleSettingsSubmit = async (e) => {
     e.preventDefault();
@@ -496,7 +617,8 @@ export default function AdminPanel({
       ...settings,
       freeShippingThreshold: 0,
       standardShippingCost: Math.max(0, Number(shipCostInput) || 0),
-      supportUsername: supportUserInput.replace(/^@/, '').trim() || 'dybriansik'
+      supportUsername: supportUserInput.replace(/^@/, '').trim() || 'dybriansik',
+      bannerImages
     });
     setIsSavingSettings(false);
     if (res && res.ok === false) {
@@ -548,6 +670,7 @@ export default function AdminPanel({
 
   const tabs = [
     { id: 'products', label: `Товары (${products.length})`, icon: Package },
+    ...(isOwner ? [{ id: 'banners', label: `Баннеры (${bannerImages.length})`, icon: ImageIcon }] : []),
     { id: 'info', label: `Инфо (${infoItems.length})`, icon: FileText },
     { id: 'orders', label: `Заказы (${orders.length})`, icon: ShoppingBag },
     { id: 'promos', label: `Промокоды (${promos.length})`, icon: Tag },
@@ -625,12 +748,12 @@ export default function AdminPanel({
     <div className="max-w-4xl mx-auto px-3.5 sm:px-4 py-5 space-y-5 animate-fade-up">
       
       {/* Top Role Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#141414] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
         <div>
           <h2 className="text-lg sm:text-xl font-black font-cinzel text-white uppercase tracking-wider">
             {isOwner ? 'Панель владельца' : 'Панель поддержки'}
           </h2>
-          <p className="text-xs text-[#777777] mt-0.5">
+          <p className="text-xs text-[#7c7c86] mt-0.5">
             {isOwner
               ? 'Полный доступ · @dybriansik'
               : 'Управление каталогом, заказами, инфо и просмотр промокодов'}
@@ -647,17 +770,17 @@ export default function AdminPanel({
               }}
               disabled={isRefreshing}
               title="Обновить данные с сервера"
-              className="px-2.5 py-1 rounded-full border border-[#222222] hover:border-white text-[10.5px] text-[#aaaaaa] hover:text-white inline-flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+              className="px-3 py-1.5 rounded-full bg-[#18181d] hover:bg-[#23232b] text-[10.5px] text-[#b8b8c2] hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>Обновить</span>
             </button>
           )}
           <span
-            className={`px-2.5 py-1 rounded-full border text-[10.5px] ${
+            className={`px-3 py-1.5 rounded-full text-[10.5px] ${
               dbError
-                ? 'border-white text-white bg-[#1a1a1a]'
-                : 'border-[#222222] text-[#aaaaaa]'
+                ? 'bg-red-500/20 text-red-300'
+                : 'bg-[#18181d] text-[#b4b4be]'
             }`}
           >
             {dbError
@@ -666,7 +789,7 @@ export default function AdminPanel({
               ? 'Turso: подключена'
               : 'Локально'}
           </span>
-          <span className="px-2.5 py-1 rounded-full bg-white text-black text-[10.5px] font-bold tracking-wide">
+          <span className="px-3 py-1.5 rounded-full bg-white text-black text-[10.5px] font-bold tracking-wide">
             {role === ROLES.ADMIN ? 'ADMIN' : 'SUPPORT'}
           </span>
         </div>
@@ -675,7 +798,7 @@ export default function AdminPanel({
       {dbConfigured &&
         (localUnsyncedCount > 0 || localSyncNotice) &&
         typeof onSyncLocalToTurso === 'function' && (
-          <div className="p-3.5 bg-[#080808] border border-[#2a2a2a] rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="p-3.5 bg-[#121215] rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="space-y-1 min-w-0 flex-1">
               {localUnsyncedCount > 0 && (
                 <p className="text-[#cccccc]">
@@ -743,10 +866,10 @@ export default function AdminPanel({
                   onRefreshCatalog();
                 }
               }}
-              className={`px-3 py-1.5 rounded-full text-[11px] border flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-[11px] flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
                 active
-                  ? 'bg-white text-black font-semibold border-white'
-                  : 'bg-[#080808] text-[#888888] border-[#222222] hover:text-white hover:border-[#444444]'
+                  ? 'bg-white text-black font-semibold'
+                  : 'bg-[#16161b] hover:bg-[#222229] text-[#9c9ca6] hover:text-white'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -755,6 +878,175 @@ export default function AdminPanel({
           );
         })}
       </div>
+
+      {/* ==================== SECTION: BANNERS (OWNER ONLY) ==================== */}
+      {section === 'banners' && isOwner && (
+        <div className="space-y-4 text-xs animate-fade-up">
+          <div className="p-4 bg-[#121215] rounded-2xl space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-semibold text-white">
+                  Баннер на главной ({bannerImages.length}/8)
+                </h3>
+                <p className="text-[11px] text-[#7c7c86] mt-0.5">
+                  Картинки растягиваются по ширине блока (рекомендуемый формат ~16:9). Если загрузить несколько — на главной появится слайдер.
+                </p>
+              </div>
+              {bannerStatus && (
+                <span className="px-3 py-1 rounded-full bg-white text-black text-[11px] font-semibold">
+                  {bannerStatus}
+                </span>
+              )}
+            </div>
+
+            {/* Live Banner Preview */}
+            <div className="space-y-2">
+              <div className="text-[10.5px] uppercase tracking-wider text-[#7c7c86]">
+                Предпросмотр как в каталоге
+              </div>
+              <div className="relative w-full h-[168px] sm:h-[220px] rounded-[22px] overflow-hidden bg-[#1a1a20]">
+                {bannerImages.length > 0 && bannerImages[bannerPreviewIndex] ? (
+                  <>
+                    <img
+                      src={bannerImages[bannerPreviewIndex]}
+                      alt={`Предпросмотр баннера ${bannerPreviewIndex + 1}`}
+                      className="w-full h-full object-cover object-center block"
+                    />
+                    {bannerImages.length > 1 && (
+                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
+                        {bannerImages.map((_, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setBannerPreviewIndex(idx)}
+                            aria-label={`Показать слайд ${idx + 1}`}
+                            className={`h-[3px] rounded-full transition-all cursor-pointer ${
+                              idx === bannerPreviewIndex ? 'w-6 bg-white' : 'w-3.5 bg-white/35'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center text-[#666670] gap-1.5">
+                    <ImageIcon className="w-6 h-6" />
+                    <span className="text-[11px]">Баннеры ещё не загружены</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {bannerError && (
+              <div className="p-3 rounded-xl bg-red-500/15 text-red-300 text-[11px]">
+                {bannerError}
+              </div>
+            )}
+
+            {/* Upload & URL Controls */}
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="px-4 py-2.5 rounded-full bg-white text-black hover:bg-[#e5e5eb] text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>
+                    {isCompressingBanner
+                      ? 'Сжатие...'
+                      : isSavingBanners
+                      ? 'Сохранение...'
+                      : 'Загрузить картинку'}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    disabled={isCompressingBanner || isSavingBanners || bannerImages.length >= 8}
+                    onChange={handleBannerFileUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <form onSubmit={handleAddBannerUrl} className="flex items-center gap-2">
+                <input
+                  type="url"
+                  value={bannerUrlInput}
+                  onChange={(e) => {
+                    setBannerUrlInput(e.target.value);
+                    if (bannerError) setBannerError('');
+                  }}
+                  placeholder="Или вставьте ссылку https://..."
+                  className="flex-1 min-w-0 bg-[#18181e] focus:bg-[#202028] text-white text-xs px-3.5 py-2.5 rounded-full outline-none placeholder-[#5e5e68]"
+                />
+                <button
+                  type="submit"
+                  disabled={isSavingBanners || bannerImages.length >= 8 || !bannerUrlInput.trim()}
+                  className="px-4 py-2.5 rounded-full bg-[#1e1e26] hover:bg-[#2a2a35] text-white text-xs font-medium cursor-pointer disabled:opacity-45 shrink-0 transition-colors"
+                >
+                  Добавить
+                </button>
+              </form>
+            </div>
+
+            {/* Uploaded Banner Slides List */}
+            {bannerImages.length > 0 && (
+              <div className="space-y-2 pt-1">
+                {bannerImages.map((src, idx) => (
+                  <div
+                    key={`${idx}-${src.slice(0, 24)}`}
+                    onClick={() => setBannerPreviewIndex(idx)}
+                    className={`p-2.5 rounded-2xl bg-[#18181e] flex items-center justify-between gap-3 cursor-pointer transition-colors ${
+                      bannerPreviewIndex === idx ? 'ring-1 ring-white/40' : 'hover:bg-[#1e1e26]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-24 h-12 rounded-xl overflow-hidden bg-[#121215] shrink-0">
+                        <img
+                          src={src}
+                          alt={`Баннер ${idx + 1}`}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-white">
+                          Слайд #{idx + 1}
+                        </div>
+                        <div className="text-[10.5px] text-[#7c7c86] truncate">
+                          {src.startsWith('data:') ? 'Загруженное изображение' : src}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      className="flex items-center gap-1 shrink-0"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        disabled={idx === 0 || isSavingBanners}
+                        onClick={() => handleMoveBanner(idx, -1)}
+                        aria-label="Переместить выше"
+                        className="w-7 h-7 rounded-full bg-[#22222b] hover:bg-[#2d2d38] text-[#b4b4c0] hover:text-white disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                      >
+                        <ArrowUp className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === bannerImages.length - 1 || isSavingBanners}
+                        onClick={() => handleMoveBanner(idx, 1)}
+                        aria-label="Переместить ниже"
+                        className="w-7 h-7 rounded-full bg-[#22222b] hover:bg-[#2d2d38] text-[#b4b4c0] hover:text-white disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                      >
+                        <ArrowDown className="w-3.5 h-3.5" />
+                      </button>
+                      {renderInlineDeleteButton(`banner:${idx}`, () => handleDeleteBanner(idx))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* ==================== SECTION: PRODUCTS ==================== */}
       {section === 'products' && (
@@ -785,14 +1077,14 @@ export default function AdminPanel({
                       value={productSearchQuery}
                       onChange={(e) => setProductSearchQuery(e.target.value)}
                       placeholder="Поиск по названию, бренду, категории..."
-                      className="w-full bg-[#080808] border border-[#1f1f1f] focus:border-white text-white text-xs pl-9 pr-9 py-2.5 rounded-full outline-none placeholder-[#555555]"
+                      className="w-full bg-[#15151a] focus:bg-[#1b1b22] text-white text-xs pl-9 pr-9 py-2.5 rounded-full outline-none placeholder-[#5e5e68]"
                     />
                     {productSearchQuery && (
                       <button
                         type="button"
                         onClick={() => setProductSearchQuery('')}
                         aria-label="Очистить поиск товаров"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666] hover:text-white cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666670] hover:text-white cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -818,10 +1110,10 @@ export default function AdminPanel({
                           haptic.select();
                           setProductAvailFilter(opt.id);
                         }}
-                        className={`px-3 py-1 rounded-full text-[11px] border shrink-0 transition-colors cursor-pointer ${
+                        className={`px-3.5 py-1.5 rounded-full text-[11px] shrink-0 transition-colors cursor-pointer ${
                           productAvailFilter === opt.id
-                            ? 'bg-white text-black font-semibold border-white'
-                            : 'bg-[#080808] text-[#888888] border-[#1f1f1f] hover:text-white'
+                            ? 'bg-white text-black font-semibold'
+                            : 'bg-[#18181d] hover:bg-[#22222a] text-[#9c9ca6] hover:text-white'
                         }`}
                       >
                         {opt.label}
@@ -832,15 +1124,15 @@ export default function AdminPanel({
               )}
 
               {products.length === 0 ? (
-                <div className="p-10 text-center border border-[#161616] rounded-2xl bg-[#060606] space-y-3">
-                  <Package className="w-8 h-8 text-[#444444] mx-auto" />
-                  <p className="text-xs text-[#777777]">
+                <div className="p-10 text-center rounded-2xl bg-[#121215] space-y-3">
+                  <Package className="w-8 h-8 text-[#4e4e58] mx-auto" />
+                  <p className="text-xs text-[#7c7c86]">
                     В каталоге пока нет ни одного товара. Нажмите «Добавить товар», чтобы выставить первую позицию.
                   </p>
                 </div>
               ) : filteredAdminProducts.length === 0 ? (
-                <div className="p-8 text-center border border-[#161616] rounded-2xl bg-[#060606] space-y-3">
-                  <p className="text-xs text-[#777777]">
+                <div className="p-8 text-center rounded-2xl bg-[#121215] space-y-3">
+                  <p className="text-xs text-[#7c7c86]">
                     По вашему запросу товары не найдены.
                   </p>
                   <button
@@ -849,7 +1141,7 @@ export default function AdminPanel({
                       setProductSearchQuery('');
                       setProductAvailFilter('all');
                     }}
-                    className="px-4 py-1.5 rounded-full border border-[#2a2a2a] hover:border-white text-[11px] text-white cursor-pointer"
+                    className="px-4 py-1.5 rounded-full bg-[#1c1c23] hover:bg-[#25252e] text-[11px] text-white cursor-pointer"
                   >
                     Сбросить фильтры
                   </button>
@@ -861,28 +1153,28 @@ export default function AdminPanel({
                     return (
                       <div
                         key={p.id}
-                        className="p-3 bg-[#09090b] border border-[#1c1c1f] card-specular rounded-2xl flex items-center justify-between gap-3"
+                        className="p-3 bg-[#121215] rounded-2xl flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-12 h-12 rounded-xl bg-[#111114] border border-[#222222] overflow-hidden shrink-0 flex items-center justify-center">
+                          <div className="w-12 h-12 rounded-xl bg-[#1a1a20] overflow-hidden shrink-0 flex items-center justify-center">
                             {p.images?.[0] ? (
                               <img src={p.images[0]} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
                             ) : (
-                              <Package className="w-4 h-4 text-[#444444]" />
+                              <Package className="w-4 h-4 text-[#4e4e58]" />
                             )}
                           </div>
                           <div className="min-w-0">
                             <div className="text-xs font-semibold text-white truncate">
                               {p.name}
                             </div>
-                            <div className="text-[11px] text-[#777777] flex flex-wrap items-center gap-1.5 mt-0.5">
+                            <div className="text-[11px] text-[#7c7c86] flex flex-wrap items-center gap-1.5 mt-0.5">
                               <span className="text-white font-semibold">{formatPrice(p.price)}</span>
                               <span>·</span>
                               <span>{isPre ? 'Под заказ' : 'В наличии'}</span>
                               {p.brand && (
                                 <>
                                   <span>·</span>
-                                  <span className="text-[#999999] truncate">{p.brand}</span>
+                                  <span className="text-[#9e9ea8] truncate">{p.brand}</span>
                                 </>
                               )}
                             </div>
@@ -893,7 +1185,7 @@ export default function AdminPanel({
                           <button
                             onClick={() => openEditProductForm(p)}
                             aria-label="Редактировать"
-                            className="w-8 h-8 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#aaaaaa] hover:text-white cursor-pointer transition-colors"
+                            className="w-8 h-8 rounded-full bg-[#1c1c23] hover:bg-[#25252e] flex items-center justify-center text-[#b0b0ba] hover:text-white cursor-pointer transition-colors"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
@@ -901,10 +1193,10 @@ export default function AdminPanel({
                             type="button"
                             onClick={() => handleRequestDelete(`product:${p.id}`, () => onDeleteProduct(p.id))}
                             aria-label={confirmDeleteKey === `product:${p.id}` ? 'Подтвердить удаление' : 'Удалить'}
-                            className={`h-8 rounded-full border flex items-center justify-center cursor-pointer transition-all ${
+                            className={`h-8 rounded-full flex items-center justify-center cursor-pointer transition-all ${
                               confirmDeleteKey === `product:${p.id}`
-                                ? 'px-2.5 gap-1 bg-red-500/20 border-red-500 text-red-400 text-[11px] font-semibold'
-                                : 'w-8 border-[#222222] hover:border-white text-[#aaaaaa] hover:text-white'
+                                ? 'px-2.5 gap-1 bg-red-500/20 text-red-400 text-[11px] font-semibold'
+                                : 'w-8 bg-[#1c1c23] hover:bg-[#25252e] text-[#b0b0ba] hover:text-white'
                             }`}
                           >
                             {confirmDeleteKey === `product:${p.id}` ? (
@@ -926,7 +1218,7 @@ export default function AdminPanel({
                       <button
                         type="button"
                         onClick={() => setProductVisibleCount((prev) => prev + 30)}
-                        className="px-5 py-2 rounded-full bg-[#0d0d0f] border border-[#262626] hover:border-white text-xs text-[#cccccc] hover:text-white transition-colors cursor-pointer"
+                        className="px-5 py-2 rounded-full bg-[#18181d] hover:bg-[#23232b] text-xs text-[#d4d4dc] hover:text-white transition-colors cursor-pointer"
                       >
                         Показать ещё ({filteredAdminProducts.length - productVisibleCount})
                       </button>
@@ -937,15 +1229,15 @@ export default function AdminPanel({
             </>
           ) : (
             /* Product Add/Edit Form */
-            <form onSubmit={handleSubmitProduct} className="p-4 sm:p-5 bg-[#080808] border border-[#1f1f1f] rounded-2xl space-y-4 text-xs">
-              <div className="flex items-center justify-between border-b border-[#141414] pb-3">
+            <form onSubmit={handleSubmitProduct} className="p-4 sm:p-5 bg-[#121215] rounded-2xl space-y-4 text-xs">
+              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
                 <h3 className="text-sm font-semibold text-white">
                   {editingProduct.id ? 'Редактировать товар' : 'Новый товар'}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setEditingProduct(null)}
-                  className="w-8 h-8 rounded-full border border-[#222222] flex items-center justify-center text-[#888888] hover:text-white cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#1c1c23] hover:bg-[#25252e] flex items-center justify-center text-[#9999a4] hover:text-white cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1017,10 +1309,10 @@ export default function AdminPanel({
                   <button
                     type="button"
                     onClick={() => handleAvailabilityChange('in_stock')}
-                    className={`py-2.5 rounded-full border text-xs font-medium cursor-pointer transition-colors ${
+                    className={`py-2.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
                       editingProduct.availability === 'in_stock'
-                        ? 'bg-white text-black border-white'
-                        : 'bg-black text-[#888888] border-[#222222]'
+                        ? 'bg-white text-black font-semibold'
+                        : 'bg-[#1a1a21] hover:bg-[#23232b] text-[#9898a2]'
                     }`}
                   >
                     В наличии
@@ -1028,10 +1320,10 @@ export default function AdminPanel({
                   <button
                     type="button"
                     onClick={() => handleAvailabilityChange('pre_order')}
-                    className={`py-2.5 rounded-full border text-xs font-medium cursor-pointer transition-colors ${
+                    className={`py-2.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
                       editingProduct.availability === 'pre_order'
-                        ? 'bg-white text-black border-white'
-                        : 'bg-black text-[#888888] border-[#222222]'
+                        ? 'bg-white text-black font-semibold'
+                        : 'bg-[#1a1a21] hover:bg-[#23232b] text-[#9898a2]'
                     }`}
                   >
                     Под заказ (из Китая)
@@ -1068,7 +1360,7 @@ export default function AdminPanel({
 
               {/* Sizes */}
               <div className="space-y-2">
-                <label className="block text-[11px] text-[#777777]">Размеры</label>
+                <label className="block text-[11px] text-[#7c7c86]">Размеры</label>
                 <div className="flex flex-wrap gap-1.5">
                   {DEFAULT_SIZES.map((sz) => {
                     const active = editingProduct.sizes.includes(sz);
@@ -1077,10 +1369,10 @@ export default function AdminPanel({
                         key={sz}
                         type="button"
                         onClick={() => handleToggleSize(sz)}
-                        className={`px-3.5 py-1.5 rounded-full border text-xs cursor-pointer transition-colors ${
+                        className={`px-3.5 py-1.5 rounded-full text-xs cursor-pointer transition-colors ${
                           active
-                            ? 'bg-white text-black font-semibold border-white'
-                            : 'bg-black text-[#888888] border-[#222222]'
+                            ? 'bg-white text-black font-semibold'
+                            : 'bg-[#1a1a21] hover:bg-[#23232b] text-[#9898a2]'
                         }`}
                       >
                         {sz}
@@ -1144,9 +1436,9 @@ export default function AdminPanel({
 
               {/* Images */}
               <div className="space-y-2">
-                <label className="block text-[11px] text-[#777777]">Фотографии</label>
+                <label className="block text-[11px] text-[#7c7c86]">Фотографии</label>
                 <div className="flex flex-wrap gap-2">
-                  <label className="px-4 py-2.5 rounded-full border border-[#333333] hover:border-white text-white text-xs flex items-center gap-2 cursor-pointer transition-colors">
+                  <label className="px-4 py-2.5 rounded-full bg-[#1c1c23] hover:bg-[#25252e] text-white text-xs flex items-center gap-2 cursor-pointer transition-colors">
                     <Upload className="w-3.5 h-3.5" />
                     <span>{isCompressing ? 'Сжатие...' : 'Загрузить с устройства'}</span>
                     <input
@@ -1212,14 +1504,14 @@ export default function AdminPanel({
                 <button
                   type="button"
                   onClick={() => setEditingProduct(null)}
-                  className="px-5 py-3 rounded-full border border-[#222222] text-[#aaaaaa] hover:text-white text-xs cursor-pointer"
+                  className="px-5 py-3 rounded-full bg-[#1c1c23] hover:bg-[#25252e] text-[#c4c4ce] hover:text-white text-xs cursor-pointer"
                 >
                   Отмена
                 </button>
                 <button
                   type="submit"
                   disabled={isSavingProduct}
-                  className="flex-1 py-3 rounded-full bg-white text-black hover:bg-[#dddddd] text-xs font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-3 rounded-full bg-white text-black hover:bg-[#e5e5eb] text-xs font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
                 >
                   {isSavingProduct ? 'Сохранение...' : 'Сохранить товар'}
                 </button>
@@ -1290,7 +1582,7 @@ export default function AdminPanel({
                 <button
                   type="button"
                   onClick={() => setEditingInfo(null)}
-                  className="px-4 py-2.5 rounded-full border border-[#222222] text-[#aaaaaa] cursor-pointer"
+                  className="px-4 py-2.5 rounded-full bg-[#1c1c23] hover:bg-[#25252e] text-[#b4b4c0] cursor-pointer"
                 >
                   Отмена
                 </button>
@@ -1306,19 +1598,19 @@ export default function AdminPanel({
           )}
 
           {infoItems.length === 0 ? (
-            <div className="p-8 text-center border border-[#161616] rounded-2xl text-xs text-[#777777]">
+            <div className="p-8 text-center bg-[#121215] rounded-2xl text-xs text-[#7c7c86]">
               Список пуст. Поддержка приложения и владелец (@dybriansik) могут добавлять сюда актуальную информацию о заказах, сроках и доставке.
             </div>
           ) : (
             <div className="space-y-2.5">
               {infoItems.map((item) => (
-                <div key={item.id} className="p-4 bg-[#080808] border border-[#1a1a1a] rounded-xl space-y-2">
+                <div key={item.id} className="p-4 bg-[#121215] rounded-2xl space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <h4 className="text-xs font-semibold text-white">{item.title}</h4>
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         onClick={() => handleStartEditInfo(item)}
-                        className="w-7 h-7 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#aaaaaa] hover:text-white cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-[#1c1c23] hover:bg-[#25252e] flex items-center justify-center text-[#b0b0ba] hover:text-white cursor-pointer"
                       >
                         <Pencil className="w-3 h-3" />
                       </button>
@@ -1326,10 +1618,10 @@ export default function AdminPanel({
                         type="button"
                         onClick={() => handleRequestDelete(`info:${item.id}`, () => onDeleteInfoItem(item.id))}
                         aria-label={confirmDeleteKey === `info:${item.id}` ? 'Подтвердить удаление' : 'Удалить'}
-                        className={`h-7 rounded-full border flex items-center justify-center cursor-pointer transition-all ${
+                        className={`h-7 rounded-full flex items-center justify-center cursor-pointer transition-all ${
                           confirmDeleteKey === `info:${item.id}`
-                            ? 'px-2.5 gap-1 bg-red-500/20 border-red-500 text-red-400 text-[10px] font-semibold'
-                            : 'w-7 border-[#222222] hover:border-white text-[#aaaaaa] hover:text-white'
+                            ? 'px-2.5 gap-1 bg-red-500/20 text-red-400 text-[10px] font-semibold'
+                            : 'w-7 bg-[#1c1c23] hover:bg-[#25252e] text-[#b0b0ba] hover:text-white'
                         }`}
                       >
                         {confirmDeleteKey === `info:${item.id}` ? (
@@ -1408,14 +1700,14 @@ export default function AdminPanel({
                     value={orderSearchQuery}
                     onChange={(e) => setOrderSearchQuery(e.target.value)}
                     placeholder="Поиск по номеру SCRED-..., клиенту, @username, треку..."
-                    className="w-full bg-[#080808] border border-[#1f1f1f] focus:border-white text-white text-xs pl-9 pr-9 py-2.5 rounded-full outline-none placeholder-[#555555]"
+                    className="w-full bg-[#15151a] focus:bg-[#1b1b22] text-white text-xs pl-9 pr-9 py-2.5 rounded-full outline-none placeholder-[#5e5e68]"
                   />
                   {orderSearchQuery && (
                     <button
                       type="button"
                       onClick={() => setOrderSearchQuery('')}
                       aria-label="Очистить поиск заказов"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666] hover:text-white cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666670] hover:text-white cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -1430,10 +1722,10 @@ export default function AdminPanel({
                       haptic.select();
                       setOrderStatusFilter('all');
                     }}
-                    className={`px-3 py-1.5 rounded-full text-[11px] border shrink-0 transition-colors cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full text-[11px] shrink-0 transition-colors cursor-pointer ${
                       orderStatusFilter === 'all'
-                        ? 'bg-white text-black font-semibold border-white'
-                        : 'bg-[#080808] text-[#888888] border-[#1f1f1f] hover:text-white'
+                        ? 'bg-white text-black font-semibold'
+                        : 'bg-[#18181d] hover:bg-[#22222a] text-[#9c9ca6] hover:text-white'
                     }`}
                   >
                     Все ({orders.length})
@@ -1449,10 +1741,10 @@ export default function AdminPanel({
                           haptic.select();
                           setOrderStatusFilter(st.id);
                         }}
-                        className={`px-3 py-1.5 rounded-full text-[11px] border shrink-0 transition-colors cursor-pointer ${
+                        className={`px-3.5 py-1.5 rounded-full text-[11px] shrink-0 transition-colors cursor-pointer ${
                           active
-                            ? 'bg-white text-black font-semibold border-white'
-                            : 'bg-[#080808] text-[#888888] border-[#1f1f1f] hover:text-white'
+                            ? 'bg-white text-black font-semibold'
+                            : 'bg-[#18181d] hover:bg-[#22222a] text-[#9c9ca6] hover:text-white'
                         }`}
                       >
                         {st.name} ({count})
@@ -1464,11 +1756,11 @@ export default function AdminPanel({
             )}
 
             {orders.length === 0 ? (
-              <div className="p-8 text-center border border-[#161616] rounded-2xl text-xs text-[#777777]">
+              <div className="p-8 text-center bg-[#121215] rounded-2xl text-xs text-[#7c7c86]">
                 Пока нет оформленных заказов.
               </div>
             ) : filteredOrders.length === 0 ? (
-              <div className="p-8 text-center border border-[#161616] rounded-2xl text-xs text-[#777777] space-y-2.5">
+              <div className="p-8 text-center bg-[#121215] rounded-2xl text-xs text-[#7c7c86] space-y-2.5">
                 <p>По выбранному фильтру заказов не найдено.</p>
                 <button
                   type="button"
@@ -1476,7 +1768,7 @@ export default function AdminPanel({
                     setOrderStatusFilter('all');
                     setOrderSearchQuery('');
                   }}
-                  className="px-4 py-2 rounded-full border border-[#333333] hover:border-white text-white text-xs cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#1c1c23] hover:bg-[#25252e] text-white text-xs cursor-pointer"
                 >
                   Сбросить фильтры
                 </button>
@@ -1492,11 +1784,11 @@ export default function AdminPanel({
                 const isTrackSaved = savedTrackingId === order.orderId;
 
                 return (
-                  <div key={order.orderId} className="p-4 bg-[#080808] border border-[#1a1a1a] rounded-xl space-y-3 text-xs">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#141414] pb-2">
+                  <div key={order.orderId} className="p-4 bg-[#121215] rounded-2xl space-y-3 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-2">
                       <div>
                         <span className="font-semibold text-white">{order.orderId}</span>
-                        <span className="text-[#666666] ml-2 text-[11px]">
+                        <span className="text-[#7c7c86] ml-2 text-[11px]">
                           {new Date(order.timestamp).toLocaleString('ru-RU')}
                         </span>
                       </div>
@@ -1510,10 +1802,10 @@ export default function AdminPanel({
                             type="button"
                             onClick={() => handleRequestDelete(`order:${order.orderId}`, () => onDeleteOrder(order.orderId))}
                             aria-label={confirmDeleteKey === `order:${order.orderId}` ? 'Подтвердить удаление' : 'Удалить заказ'}
-                            className={`h-7 rounded-full border flex items-center justify-center cursor-pointer transition-all ${
+                            className={`h-7 rounded-full flex items-center justify-center cursor-pointer transition-all ${
                               confirmDeleteKey === `order:${order.orderId}`
-                                ? 'px-2.5 gap-1 bg-red-500/20 border-red-500 text-red-400 text-[10px] font-semibold'
-                                : 'w-7 border-[#222222] hover:border-white text-[#777777] hover:text-white'
+                                ? 'px-2.5 gap-1 bg-red-500/20 text-red-400 text-[10px] font-semibold'
+                                : 'w-7 bg-[#1c1c23] hover:bg-[#25252e] text-[#888894] hover:text-white'
                             }`}
                           >
                             {confirmDeleteKey === `order:${order.orderId}` ? (
@@ -1566,7 +1858,7 @@ export default function AdminPanel({
                             <button
                               type="button"
                               onClick={() => handleCopyTgId(tgIdNum)}
-                              className="px-2 py-0.5 rounded-full bg-black border border-[#262626] hover:border-white text-[11px] font-mono text-white inline-flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-0.5 rounded-full bg-[#1c1c23] hover:bg-[#25252e] text-[11px] font-mono text-white inline-flex items-center gap-1 cursor-pointer"
                             >
                               <span>{isTgIdCopied ? 'Скопировано' : `ID ${tgIdNum}`}</span>
                               {isTgIdCopied ? <Check className="w-2.5 h-2.5" /> : <Copy className="w-2.5 h-2.5" />}
@@ -1882,7 +2174,7 @@ export default function AdminPanel({
             )}
 
             {promos.length === 0 ? (
-              <div className="p-6 text-center border border-[#161616] rounded-xl bg-black/50 text-[#777777]">
+              <div className="p-6 text-center rounded-2xl bg-[#18181d] text-[#7c7c86]">
                 {isOwner
                   ? 'Активных промокодов пока нет. Добавьте первый код выше.'
                   : 'Владелец ещё не добавил активных промокодов.'}
@@ -1900,8 +2192,8 @@ export default function AdminPanel({
                   return (
                     <div
                       key={p.code}
-                      className={`px-3.5 py-3 rounded-xl bg-black border flex flex-wrap items-center justify-between gap-2 text-white ${
-                        editingPromoCode === p.code ? 'border-white' : 'border-[#222222]'
+                      className={`px-3.5 py-3 rounded-2xl bg-[#18181e] flex flex-wrap items-center justify-between gap-2 text-white ${
+                        editingPromoCode === p.code ? 'ring-1 ring-white/45' : ''
                       }`}
                     >
                       <div className="space-y-1.5 min-w-0 flex-1">
@@ -1909,48 +2201,48 @@ export default function AdminPanel({
                           <span className="font-mono font-bold tracking-wider text-white">
                             {p.code}
                           </span>
-                          <span className="px-2 py-0.5 rounded-full bg-[#141414] border border-[#262626] text-[11px] text-[#dddddd]">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#22222b] text-[11px] text-[#e5e5eb]">
                             -{p.discountPercent}%
                           </span>
                           {isExpired && (
-                            <span className="px-2 py-0.5 rounded-full bg-[#1a1a1a] border border-[#3a3a3a] text-[10px] text-[#aaaaaa]">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#25252e] text-[10px] text-[#b4b4c0]">
                               Истёк
                             </span>
                           )}
                           {isExhausted && (
-                            <span className="px-2 py-0.5 rounded-full bg-[#1a1a1a] border border-[#3a3a3a] text-[10px] text-[#aaaaaa]">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#25252e] text-[10px] text-[#b4b4c0]">
                               Исчерпан
                             </span>
                           )}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[#888888]">
+                        <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[#90909c]">
                           {p.minItems ? (
-                            <span className="px-2 py-0.5 rounded-full bg-[#0d0d0d] border border-[#1f1f1f] text-[#cccccc]">
+                            <span className="px-2 py-0.5 rounded-full bg-[#1e1e26] text-[#d4d4dc]">
                               от {p.minItems} шт.
                             </span>
                           ) : null}
                           {p.minSubtotal ? (
-                            <span className="px-2 py-0.5 rounded-full bg-[#0d0d0d] border border-[#1f1f1f] text-[#cccccc]">
+                            <span className="px-2 py-0.5 rounded-full bg-[#1e1e26] text-[#d4d4dc]">
                               от {formatPrice(p.minSubtotal)}
                             </span>
                           ) : null}
                           {p.maxUses ? (
-                            <span className="px-2 py-0.5 rounded-full bg-[#0d0d0d] border border-[#1f1f1f]">
+                            <span className="px-2 py-0.5 rounded-full bg-[#1e1e26]">
                               исп.: {Number(p.usedCount || 0)} / {p.maxUses}
                             </span>
                           ) : Number(p.usedCount || 0) > 0 ? (
-                            <span className="px-2 py-0.5 rounded-full bg-[#0d0d0d] border border-[#1f1f1f]">
+                            <span className="px-2 py-0.5 rounded-full bg-[#1e1e26]">
                               исп.: {p.usedCount}
                             </span>
                           ) : null}
                           {p.expiresAt ? (
-                            <span className="px-2 py-0.5 rounded-full bg-[#0d0d0d] border border-[#1f1f1f]">
+                            <span className="px-2 py-0.5 rounded-full bg-[#1e1e26]">
                               до {new Date(p.expiresAt).toLocaleDateString('ru-RU')}
                             </span>
                           ) : null}
                           {!p.minItems && !p.minSubtotal && !p.maxUses && !p.expiresAt && (
-                            <span className="text-[#666666]">Без ограничений</span>
+                            <span className="text-[#7c7c86]">Без ограничений</span>
                           )}
                         </div>
                       </div>
@@ -1960,7 +2252,7 @@ export default function AdminPanel({
                           type="button"
                           onClick={() => handleCopyPromo(p.code)}
                           title="Скопировать промокод"
-                          className="px-2.5 py-1 rounded-full border border-[#222222] hover:border-white text-[11px] text-[#aaaaaa] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                          className="px-3 py-1 rounded-full bg-[#22222b] hover:bg-[#2c2c36] text-[11px] text-[#c4c4ce] hover:text-white inline-flex items-center gap-1 cursor-pointer"
                         >
                           {isCopied ? (
                             <>
@@ -1981,7 +2273,7 @@ export default function AdminPanel({
                               onClick={() => handleStartEditPromo(p)}
                               aria-label={`Редактировать промокод ${p.code}`}
                               title="Редактировать промокод"
-                              className="w-7 h-7 rounded-full border border-[#222222] hover:border-white flex items-center justify-center text-[#aaaaaa] hover:text-white cursor-pointer"
+                              className="w-7 h-7 rounded-full bg-[#22222b] hover:bg-[#2c2c36] flex items-center justify-center text-[#c4c4ce] hover:text-white cursor-pointer"
                             >
                               <Pencil className="w-3 h-3" />
                             </button>
@@ -1998,10 +2290,10 @@ export default function AdminPanel({
                                   ? `Подтвердить удаление промокода ${p.code}`
                                   : `Удалить промокод ${p.code}`
                               }
-                              className={`h-7 rounded-full border flex items-center justify-center cursor-pointer transition-all ${
+                              className={`h-7 rounded-full flex items-center justify-center cursor-pointer transition-all ${
                                 confirmDeleteKey === `promo:${p.code}`
-                                  ? 'px-2.5 gap-1 bg-red-500/20 border-red-500 text-red-400 text-[10px] font-semibold'
-                                  : 'w-7 border-[#222222] hover:border-white text-[#777777] hover:text-white'
+                                  ? 'px-2.5 gap-1 bg-red-500/20 text-red-400 text-[10px] font-semibold'
+                                  : 'w-7 bg-[#22222b] hover:bg-[#2c2c36] text-[#9c9ca6] hover:text-white'
                               }`}
                             >
                               {confirmDeleteKey === `promo:${p.code}` ? (
@@ -2029,29 +2321,29 @@ export default function AdminPanel({
       {section === 'analytics' && (
         <div className="space-y-4 text-xs animate-fade-up">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="p-3.5 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-1">
-              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">Оборот (бот)</div>
+            <div className="p-3.5 rounded-2xl bg-[#121215] space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#7c7c86]">Оборот (бот)</div>
               <div className="text-base font-bold text-white tabular-nums">{formatPrice(analyticsSummary.revenue)}</div>
-              <div className="text-[10px] text-[#66666e]">Активных заказов: {analyticsSummary.activeOrdersCount}</div>
+              <div className="text-[10px] text-[#6e6e78]">Активных заказов: {analyticsSummary.activeOrdersCount}</div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-1">
-              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">Средний чек</div>
+            <div className="p-3.5 rounded-2xl bg-[#121215] space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#7c7c86]">Средний чек</div>
               <div className="text-base font-bold text-white tabular-nums">{formatPrice(analyticsSummary.avgCheck)}</div>
-              <div className="text-[10px] text-[#66666e]">Всего заказов: {analyticsSummary.totalOrders}</div>
+              <div className="text-[10px] text-[#6e6e78]">Всего заказов: {analyticsSummary.totalOrders}</div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-1">
-              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">В наличии</div>
+            <div className="p-3.5 rounded-2xl bg-[#121215] space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#7c7c86]">В наличии</div>
               <div className="text-base font-bold text-white tabular-nums">{analyticsSummary.inStockCount} шт.</div>
-              <div className="text-[10px] text-[#66666e]">Быстрая отправка</div>
+              <div className="text-[10px] text-[#6e6e78]">Быстрая отправка</div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-1">
-              <div className="text-[10px] uppercase tracking-wider text-[#77777e]">Под заказ</div>
+            <div className="p-3.5 rounded-2xl bg-[#121215] space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[#7c7c86]">Под заказ</div>
               <div className="text-base font-bold text-white tabular-nums">{analyticsSummary.preOrderCount} шт.</div>
-              <div className="text-[10px] text-[#66666e]">Из Китая 7–15 дн.</div>
+              <div className="text-[10px] text-[#6e6e78]">Из Китая 7–15 дн.</div>
             </div>
           </div>
 
-          <div className="px-3.5 py-2.5 rounded-xl bg-[#08080a] border border-[#18181f] text-[11px] text-[#808088] flex flex-wrap items-center justify-between gap-2">
+          <div className="px-3.5 py-2.5 rounded-2xl bg-[#121215] text-[11px] text-[#888894] flex flex-wrap items-center justify-between gap-2">
             <span>
               Здесь показан валовый оборот заказов из бота. Чистая прибыль с учётом курса ¥, доставки и ручных сделок — во вкладке «Учёт».
             </span>
@@ -2061,20 +2353,20 @@ export default function AdminPanel({
                 haptic.light();
                 setSection('accounting');
               }}
-              className="text-white font-semibold underline underline-offset-4 cursor-pointer shrink-0"
+              className="px-3 py-1 rounded-full bg-[#1e1e26] hover:bg-white hover:text-black text-white font-semibold transition-colors cursor-pointer shrink-0"
             >
               Открыть Учёт
             </button>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#0a0a0c] border border-[#1b1b21] card-specular space-y-3">
+          <div className="p-4 rounded-2xl bg-[#121215] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-white">Топ популярных товаров</h3>
-              <span className="text-[11px] text-[#66666e]">Просмотры · Корзина · Избр. · Заказы</span>
+              <span className="text-[11px] text-[#6e6e78]">Просмотры · Корзина · Избр. · Заказы</span>
             </div>
 
             {analyticsSummary.topProducts.length === 0 ? (
-              <p className="text-xs text-[#66666e] py-6 text-center">
+              <p className="text-xs text-[#6e6e78] py-6 text-center">
                 Статистика пока накапливается — она появится, как только покупатели начнут открывать карточки товаров.
               </p>
             ) : (
@@ -2085,7 +2377,7 @@ export default function AdminPanel({
                     <div
                       key={row.productId}
                       onClick={() => onOpenProduct?.(row.product)}
-                      className="p-2.5 rounded-xl bg-black border border-[#18181d] hover:border-[#33333c] flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer transition-colors"
+                      className="p-2.5 rounded-xl bg-[#18181e] hover:bg-[#202028] flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer transition-colors"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span className="w-5 text-[11px] font-bold text-[#66666e] shrink-0">
@@ -2146,11 +2438,11 @@ export default function AdminPanel({
         <div className="space-y-6 text-xs">
 
           {/* Delivery & Support Contact Settings */}
-          <form onSubmit={handleSettingsSubmit} className="p-4 bg-[#080808] border border-[#1a1a1a] rounded-2xl space-y-3">
+          <form onSubmit={handleSettingsSubmit} className="p-4 bg-[#121215] rounded-2xl space-y-3">
             <h3 className="text-sm font-semibold text-white">Доставка и контакты</h3>
 
             <div>
-              <label className="block text-[11px] text-[#777777] mb-1">
+              <label className="block text-[11px] text-[#7c7c86] mb-1">
                 Стоимость доставки СДЭК по РФ (₽)
               </label>
               <input
@@ -2158,24 +2450,24 @@ export default function AdminPanel({
                 min="0"
                 value={shipCostInput}
                 onChange={(e) => setShipCostInput(e.target.value)}
-                className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
+                className="w-full bg-[#18181e] focus:bg-[#202028] text-white px-3.5 py-2.5 rounded-xl outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] text-[#777777] mb-1">
+              <label className="block text-[11px] text-[#7c7c86] mb-1">
                 Юзернейм поддержки (без @)
               </label>
               <input
                 type="text"
                 value={supportUserInput}
                 onChange={(e) => setSupportUserInput(e.target.value)}
-                className="w-full bg-black border border-[#222222] focus:border-white text-white px-3.5 py-2.5 rounded-xl outline-none"
+                className="w-full bg-[#18181e] focus:bg-[#202028] text-white px-3.5 py-2.5 rounded-xl outline-none"
               />
             </div>
 
             {settingsError && (
-              <div className="p-2.5 rounded-xl border border-red-500/40 bg-red-500/10 text-red-300 text-[11px]">
+              <div className="p-2.5 rounded-xl bg-red-500/15 text-red-300 text-[11px]">
                 {settingsError}
               </div>
             )}
@@ -2183,14 +2475,14 @@ export default function AdminPanel({
             <button
               type="submit"
               disabled={isSavingSettings}
-              className="w-full py-3 rounded-full bg-white text-black font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+              className="w-full py-3 rounded-full bg-white text-black hover:bg-[#e5e5eb] font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
             >
               {isSavingSettings ? 'Сохранение...' : settingsSaved ? 'Настройки сохранены ✓' : 'Сохранить настройки'}
             </button>
           </form>
 
           {/* Backup & Restore */}
-          <div className="p-4 bg-[#080808] border border-[#1a1a1a] rounded-2xl space-y-3">
+          <div className="p-4 bg-[#121215] rounded-2xl space-y-3">
             <h3 className="text-sm font-semibold text-white">Резервная копия данных</h3>
             {backupNotice && (
               <p className={`text-[11px] ${backupNotice.startsWith('Ошибка') ? 'text-red-300' : 'text-[#aaaaaa]'}`}>
@@ -2201,13 +2493,13 @@ export default function AdminPanel({
               <button
                 type="button"
                 onClick={handleExportBackup}
-                className="px-4 py-2.5 rounded-full border border-[#333333] hover:border-white text-white flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 rounded-full bg-[#1c1c23] hover:bg-[#262630] text-white flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Скачать JSON</span>
               </button>
 
-              <label className="px-4 py-2.5 rounded-full border border-[#333333] hover:border-white text-white flex items-center gap-1.5 cursor-pointer">
+              <label className="px-4 py-2.5 rounded-full bg-[#1c1c23] hover:bg-[#262630] text-white flex items-center gap-1.5 cursor-pointer transition-colors">
                 <Upload className="w-3.5 h-3.5" />
                 <span>Загрузить JSON</span>
                 <input type="file" accept="application/json" onChange={handleImportFile} className="hidden" />

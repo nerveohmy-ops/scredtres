@@ -72,16 +72,16 @@ function ProductCard({
         haptic.light();
         onSelectProduct(product);
       }}
-      className="product-card-opt animate-card-in card-specular group flex flex-col rounded-2xl bg-[#0a0a0c] border border-[#1c1c1f] hover:border-white/30 active:scale-[0.985] overflow-hidden transition-[transform,border-color] duration-200 cursor-pointer"
+      className="product-card-opt animate-card-in group flex flex-col rounded-[18px] bg-[#121215] hover:bg-[#16161b] active:scale-[0.985] overflow-hidden transition-[transform,background-color] duration-200 cursor-pointer"
     >
-      {/* Full-bleed 1:1 Compact Editorial Photo Stage */}
-      <div className="relative aspect-square bg-[#111114] overflow-hidden">
+      {/* Editorial Photo Stage */}
+      <div className="relative aspect-[4/4.3] bg-[#1a1a1f] overflow-hidden">
         {primaryImage && !imgError ? (
           <img
             src={primaryImage}
             alt={product.name}
             width={400}
-            height={400}
+            height={430}
             decoding="async"
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
@@ -89,41 +89,31 @@ function ProductCard({
             className="w-full h-full object-cover object-center transition-transform duration-300 ease-out sm:group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="w-full h-full studio-stage flex flex-col items-center justify-center text-[#3a3a3a] gap-1.5 p-3 text-center">
+          <div className="w-full h-full studio-stage flex flex-col items-center justify-center text-[#3a3a42] gap-1.5 p-3 text-center">
             <ImageOff className="w-5 h-5" />
-            <span className="text-[10px] uppercase tracking-wider text-[#555555]">Нет фото</span>
+            <span className="text-[10px] uppercase tracking-wider text-[#555560]">Нет фото</span>
           </div>
         )}
 
-        {/* Seamless dark gradient fade into card body */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/30 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-11 bg-gradient-to-b from-black/45 to-transparent"
-        />
-
-        {/* Top Left: Single clean availability pill */}
+        {/* Top Left: Borderless Availability Badge */}
         <span
-          className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] tracking-wide uppercase border leading-none ${
+          className={`absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[9px] font-semibold tracking-wider uppercase leading-none backdrop-blur-md ${
             isSoldOutAll
-              ? 'bg-black/80 text-[#777777] border-[#333333] font-medium'
+              ? 'bg-black/75 text-[#888892]'
               : isInStock
-              ? 'bg-white text-black border-white font-bold shadow-sm'
-              : 'bg-black/65 text-[#f0f0f0] border-white/15 font-medium'
+              ? 'bg-black/65 text-white'
+              : 'bg-black/60 text-[#ececf0]'
           }`}
         >
           {isSoldOutAll ? 'Распродано' : isInStock ? 'В наличии' : 'Под заказ'}
         </span>
 
-        {/* Top Right: Wishlist button with live like counter */}
+        {/* Top Right: Borderless Wishlist Circle */}
         <button
           type="button"
           onClick={handleFavoriteClick}
           aria-label="В избранное"
-          className={`absolute top-1.5 right-1.5 h-8 rounded-full bg-black/65 border border-white/15 flex items-center justify-center text-[#c5c5c5] hover:text-white hover:border-white/70 active:scale-90 transition-[transform,border-color,color] duration-150 cursor-pointer ${
+          className={`absolute top-2 right-2 h-8 rounded-full bg-black/55 backdrop-blur-md hover:bg-black/75 flex items-center justify-center text-white/90 hover:text-white active:scale-90 transition-[transform,background-color,color] duration-150 cursor-pointer ${
             likesCount > 0 ? 'px-2.5 gap-1' : 'w-8'
           }`}
         >
@@ -139,16 +129,16 @@ function ProductCard({
           )}
         </button>
 
-        {/* Bottom Left on photo: Discount & Multi-photo indicators */}
+        {/* Bottom Left on photo: Discount & Multi-photo Pills (Borderless) */}
         {(hasDiscount || images.length > 1) && (
-          <div className="absolute bottom-2 left-2 flex items-center gap-1.5">
+          <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5">
             {hasDiscount && discountPercent >= 1 && (
-              <span className="px-2 py-0.5 rounded-full bg-white text-black text-[9px] font-bold tracking-tight leading-none shadow-sm">
+              <span className="px-2 py-1 rounded-full bg-white text-black text-[9.5px] font-bold tracking-tight leading-none">
                 -{discountPercent}%
               </span>
             )}
             {images.length > 1 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-black/70 border border-white/15 text-[9px] text-[#e0e0e0] inline-flex items-center gap-1 leading-none">
+              <span className="px-2 py-1 rounded-full bg-black/65 backdrop-blur-md text-[9.5px] text-white inline-flex items-center gap-1 leading-none">
                 <Layers className="w-2.5 h-2.5" />
                 <span>{images.length}</span>
               </span>
@@ -157,27 +147,27 @@ function ProductCard({
         )}
       </div>
 
-      {/* Compact Info & Price Footer */}
-      <div className="px-2.5 pt-1.5 pb-2.5 flex-1 flex flex-col justify-between gap-2 bg-[#0a0a0c]">
+      {/* Info & Price Body */}
+      <div className="px-3 pt-2.5 pb-3 flex-1 flex flex-col justify-between gap-2.5">
         <div className="space-y-0.5">
           {product.brand && (
-            <div className="text-[9px] font-medium uppercase tracking-[0.12em] text-[#777777] truncate leading-tight">
+            <div className="text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#7c7c85] truncate leading-tight">
               {product.brand}
             </div>
           )}
 
-          <h3 className="text-[12.5px] font-medium text-white leading-[1.25] line-clamp-2 group-hover:text-[#ececec] transition-colors">
+          <h3 className="text-[13px] font-medium text-white leading-[1.3] line-clamp-2 group-hover:text-[#ececf2] transition-colors">
             {product.name}
           </h3>
         </div>
 
         <div className="flex items-center justify-between gap-1.5">
           <div className="min-w-0 flex flex-wrap items-baseline gap-1.5">
-            <span className="text-[14px] font-bold tracking-tight text-white leading-none">
+            <span className="text-[15px] font-bold tracking-tight text-white leading-none tabular-nums">
               {formatPrice(priceNum)}
             </span>
             {hasDiscount && (
-              <span className="text-[10px] text-[#666666] line-through leading-none">
+              <span className="text-[10.5px] text-[#666670] line-through leading-none tabular-nums">
                 {formatPrice(oldPriceNum)}
               </span>
             )}
@@ -188,12 +178,12 @@ function ProductCard({
             disabled={isSoldOutAll}
             onClick={handleQuickAdd}
             aria-label={isSoldOutAll ? 'Нет в наличии' : 'Добавить в корзину'}
-            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center border transition-[transform,background-color,border-color,color] duration-150 ${
+            className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-[transform,background-color,color] duration-150 ${
               isSoldOutAll
-                ? 'bg-[#101012] border-[#1f1f22] text-[#444444] cursor-not-allowed'
+                ? 'bg-[#1a1a20] text-[#45454e] cursor-not-allowed'
                 : justAdded
-                ? 'bg-white text-black border-white scale-105 pill-active-glow active:scale-90 cursor-pointer'
-                : 'bg-[#161619] border-white/15 text-white hover:bg-white hover:text-black hover:border-white active:scale-90 cursor-pointer'
+                ? 'bg-white text-black scale-105 active:scale-90 cursor-pointer'
+                : 'bg-[#1e1e24] text-white hover:bg-white hover:text-black active:scale-90 cursor-pointer'
             }`}
           >
             {justAdded ? (
